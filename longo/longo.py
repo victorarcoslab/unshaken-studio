@@ -174,7 +174,12 @@ def history() -> list[dict]:
 def step_roteiro(day: str, d: Path, teste: bool) -> dict:
     out = d / "roteiro.json"
     if out.exists():
-        return jload(out)
+        old = jload(out)
+        w = sum(len(b.get("say", "").split()) for c in old.get("chapters", []) for b in c.get("beats", []))
+        if teste or WORDS_MIN * 0.93 <= w <= WORDS_MAX * 1.05:
+            return old
+        log(f"roteiro guardado com {w} palavras (ensaio antigo ou fora da faixa): refazendo")
+        out.unlink()
     hist = history()
     olds = [h["title"] for h in hist] + channel_titles()
     n_ch = 2 if teste else 7
