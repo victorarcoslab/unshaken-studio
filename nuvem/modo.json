@@ -1,0 +1,5 @@
+{
+ "ativo": false,
+ "publicar": false,
+ "nota": "Canal estoico (Unshaken Tales). ativo=false: rodadas agendadas não fazem nada. publicar=false: nada é postado (DRY_RUN). Ligar só depois de: canal autorizado no YouTube, TikTok no Zernio, visual novo entregue e segredos ESTOICO_* no repositório. Ver ../ESTOICO.md."
+}

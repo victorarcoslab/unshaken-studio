@@ -1,0 +1,8 @@
+anthropic>=2.0
+httpx
+numpy
+pillow
+pydantic
+bpy
+# sistema: ffmpeg (libx264 + libass); espeak-ng só para o demo
+skia-python   # motor 2D (anim); precisa de libegl1 no sistema

@@ -1,0 +1,113 @@
+name: studio
+# Runs the channel pipeline on GitHub Actions. Nothing the agents produce is committed here: state lives encrypted
+# on the `state` branch (nuvem/state.py), media in the Actions cache, credentials in one repository secret.
+# The public log shows only step names and timings; the full log goes into the encrypted state.
+on:
+  schedule:
+    - cron: "43 14 * * *"        # daily
+    - cron: "7 18,22 * * *"      # backup: only runs if today's daily has not finished
+    - cron: "28 2 * * *"         # tick
+  workflow_dispatch:
+    inputs:
+      mode: {description: "daily | drawer | tick | revisor", default: drawer}
+      dry_run: {description: "1 = publish nothing", default: "1"}
+
+concurrency: {group: studio, cancel-in-progress: false}
+permissions: {contents: write}
+defaults:
+  run: {working-directory: estoico}
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      DRY_RUN: ${{ inputs.dry_run || '0' }}
+      KOKORO_PYTHON: /opt/kokoro/bin/python
+      HF_HUB_DISABLE_XET: "1"
+      ANIM_X264_PRESET: veryfast
+      VIDEO_ENGINE: traco
+      TOON_PRESET: veryfast
+      ANIM_WORKERS: "2"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: estoico
+      - name: gate
+        id: gate
+        run: |
+          M="${{ inputs.mode }}"
+          if [ -z "$M" ]; then case "${{ github.event.schedule }}" in "43 14 * * *"|"7 18,22 * * *") M=daily;; *) M=tick;; esac; fi
+          echo "mode=$M" >> "$GITHUB_OUTPUT"
+          ATIVO=$(python3 -c "import json;print(int(json.load(open('nuvem/modo.json'))['ativo']))")
+          PUB=$(python3 -c "import json;print(int(json.load(open('nuvem/modo.json'))['publicar']))")
+          if [ "${{ github.event_name }}" = schedule ] && [ "$ATIVO" != 1 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "off"; fi
+          if [ "$PUB" != 1 ]; then echo "DRY_RUN=1" >> "$GITHUB_ENV"; fi
+          if [ "$M" = daily ] || [ "$M" = revisor ]; then echo "heavy=1" >> "$GITHUB_OUTPUT"; fi
+      - name: secrets and state
+        if: steps.gate.outputs.skip != '1'
+        id: st
+        env:
+          ENV_FILES: ${{ secrets.ENV_FILES }}
+        run: |
+          if [ -z "$ENV_FILES" ]; then echo "::error::secret ENV_FILES is missing"; exit 1; fi
+          sudo mkdir -p /mnt/project-files && sudo ln -sfn "$GITHUB_WORKSPACE/estoico" /mnt/project-files/estoico
+          echo "$ENV_FILES" | base64 -d | tar xz
+          python nuvem/state.py restore
+          if [ "${{ github.event_name }}" = schedule ] && [ "${{ steps.gate.outputs.mode }}" = daily ] \
+             && [ "$(cat nuvem/data/last_daily.txt 2>/dev/null)" = "$(date -u +%F)" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "daily already done today"; fi
+      - uses: actions/cache/restore@v4
+        if: steps.gate.outputs.heavy == '1' && steps.gate.outputs.skip != '1' && steps.st.outputs.skip != '1'
+        with:
+          path: estoico/media
+          key: media-${{ github.run_id }}
+          restore-keys: media-
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.heavy == '1' && steps.gate.outputs.skip != '1' && steps.st.outputs.skip != '1'
+        with:
+          path: |
+            /opt/kokoro
+            ~/.cache/huggingface
+            estoico/criador-de-videos/assets/music
+          key: kokoro-cpu-v1
+      - name: dependencies
+        if: steps.gate.outputs.skip != '1' && steps.st.outputs.skip != '1'
+        run: |
+          pip install -q pydantic requests httpx numpy
+          if [ "${{ steps.gate.outputs.heavy }}" = 1 ]; then
+            [ -d media ] && cp -a media/. ./ || true
+            sudo apt-get install -y -q ffmpeg libegl1 espeak-ng >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg libegl1 espeak-ng >/dev/null)
+            pip install -q pillow skia-python soundfile av opencv-python-headless edge-tts
+            python criador-de-videos/toon_patch.py > /dev/null
+            if [ ! -x /opt/kokoro/bin/python ]; then
+              sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+              sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
+              /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+              /opt/kokoro/bin/pip install -q --no-cache-dir "kokoro>=0.9.4" soundfile numpy \
+                "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+            fi
+          fi
+      - name: pipeline
+        if: steps.gate.outputs.skip != '1' && steps.st.outputs.skip != '1'
+        run: |
+          mkdir -p nuvem/data/logs
+          LOG="nuvem/data/logs/$(date -u +%FT%H%MZ)-${{ steps.gate.outputs.mode }}.log"
+          set +e
+          python nuvem/run.py ${{ steps.gate.outputs.mode }} > "$LOG" 2>&1
+          RC=$?
+          grep -E '^(=====|-----) [a-z-]+' "$LOG" | cut -c1-48 || true
+          echo "alerts open: $(grep -c '"resolved": false' nuvem/data/alertas.jsonl 2>/dev/null || echo 0)"
+          ls -t nuvem/data/logs/*.log | tail -n +40 | xargs -r rm -f
+          if [ $RC = 0 ] && [ "${{ steps.gate.outputs.mode }}" = daily ]; then date -u +%F > nuvem/data/last_daily.txt; fi
+          exit $RC
+      - name: save state (encrypted) and unposted media (cache)
+        if: always() && steps.gate.outputs.skip != '1' && steps.st.outputs.skip != '1' && steps.st.outcome == 'success'
+        run: |
+          [ "${{ steps.gate.outputs.heavy }}" = 1 ] && python nuvem/media.py pack > /dev/null
+          python nuvem/state.py save
+      - uses: actions/cache/save@v4
+        if: always() && steps.gate.outputs.heavy == '1' && steps.gate.outputs.skip != '1' && steps.st.outputs.skip != '1'
+        with:
+          path: estoico/media
+          key: media-${{ github.run_id }}

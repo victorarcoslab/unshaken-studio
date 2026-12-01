@@ -1,0 +1,1845 @@
+{
+  "schema_version": "1.0",
+  "agent": "narrator",
+  "date": "demo",
+  "mock": true,
+  "scripts_file": "scripts.json",
+  "voice": {
+    "engine": "espeak-ng (teste)"
+  },
+  "items": [
+    {
+      "slot": 1,
+      "title": "He saved $300 on Black Friday and lost $400",
+      "status": "ready",
+      "script_status": "ready",
+      "audio": "slot-1.wav",
+      "alignment": null,
+      "voice_id": "espeak",
+      "model_id": "espeak",
+      "duration_sec": 90.759,
+      "speech_start": 0.15,
+      "speech_end": 90.439,
+      "words": [
+        {
+          "i": 0,
+          "text": "This",
+          "clean": "This",
+          "start": 0.15,
+          "end": 0.46,
+          "beat": 0
+        },
+        {
+          "i": 1,
+          "text": "guy",
+          "clean": "guy",
+          "start": 0.49,
+          "end": 0.754,
+          "beat": 0
+        },
+        {
+          "i": 2,
+          "text": "saved",
+          "clean": "saved",
+          "start": 0.784,
+          "end": 1.206,
+          "beat": 0
+        },
+        {
+          "i": 3,
+          "text": "three",
+          "clean": "three",
+          "start": 1.236,
+          "end": 1.526,
+          "beat": 0
+        },
+        {
+          "i": 4,
+          "text": "hundred",
+          "clean": "hundred",
+          "start": 1.556,
+          "end": 2.051,
+          "beat": 0
+        },
+        {
+          "i": 5,
+          "text": "dollars",
+          "clean": "dollars",
+          "start": 2.081,
+          "end": 2.466,
+          "beat": 0
+        },
+        {
+          "i": 6,
+          "text": "on",
+          "clean": "on",
+          "start": 2.497,
+          "end": 2.787,
+          "beat": 0
+        },
+        {
+          "i": 7,
+          "text": "Black",
+          "clean": "Black",
+          "start": 2.817,
+          "end": 3.118,
+          "beat": 0
+        },
+        {
+          "i": 8,
+          "text": "Friday",
+          "clean": "Friday",
+          "start": 3.148,
+          "end": 3.581,
+          "beat": 0
+        },
+        {
+          "i": 9,
+          "text": "and",
+          "clean": "and",
+          "start": 3.611,
+          "end": 3.924,
+          "beat": 0
+        },
+        {
+          "i": 10,
+          "text": "still",
+          "clean": "still",
+          "start": 3.954,
+          "end": 4.3,
+          "beat": 0
+        },
+        {
+          "i": 11,
+          "text": "lost",
+          "clean": "lost",
+          "start": 4.33,
+          "end": 4.696,
+          "beat": 0
+        },
+        {
+          "i": 12,
+          "text": "money.",
+          "clean": "money",
+          "start": 4.726,
+          "end": 5.02,
+          "beat": 0
+        },
+        {
+          "i": 13,
+          "text": "Meet",
+          "clean": "Meet",
+          "start": 5.34,
+          "end": 5.642,
+          "beat": 1
+        },
+        {
+          "i": 14,
+          "text": "Max.",
+          "clean": "Max",
+          "start": 5.672,
+          "end": 6.083,
+          "beat": 1
+        },
+        {
+          "i": 15,
+          "text": "Max",
+          "clean": "Max",
+          "start": 6.403,
+          "end": 6.814,
+          "beat": 1
+        },
+        {
+          "i": 16,
+          "text": "had",
+          "clean": "had",
+          "start": 6.844,
+          "end": 7.178,
+          "beat": 1
+        },
+        {
+          "i": 17,
+          "text": "a",
+          "clean": "a",
+          "start": 7.208,
+          "end": 7.439,
+          "beat": 1
+        },
+        {
+          "i": 18,
+          "text": "plan:",
+          "clean": "plan",
+          "start": 7.469,
+          "end": 7.835,
+          "beat": 1
+        },
+        {
+          "i": 19,
+          "text": "buy",
+          "clean": "buy",
+          "start": 7.995,
+          "end": 8.282,
+          "beat": 1
+        },
+        {
+          "i": 20,
+          "text": "one",
+          "clean": "one",
+          "start": 8.312,
+          "end": 8.649,
+          "beat": 1
+        },
+        {
+          "i": 21,
+          "text": "TV,",
+          "clean": "TV",
+          "start": 8.679,
+          "end": 9.08,
+          "beat": 1
+        },
+        {
+          "i": 22,
+          "text": "spend",
+          "clean": "spend",
+          "start": 9.24,
+          "end": 9.636,
+          "beat": 1
+        },
+        {
+          "i": 23,
+          "text": "five",
+          "clean": "five",
+          "start": 9.666,
+          "end": 10.052,
+          "beat": 1
+        },
+        {
+          "i": 24,
+          "text": "hundred,",
+          "clean": "hundred",
+          "start": 10.082,
+          "end": 10.571,
+          "beat": 1
+        },
+        {
+          "i": 25,
+          "text": "done.",
+          "clean": "done",
+          "start": 10.731,
+          "end": 11.007,
+          "beat": 1
+        },
+        {
+          "i": 26,
+          "text": "But",
+          "clean": "But",
+          "start": 11.327,
+          "end": 11.589,
+          "beat": 1
+        },
+        {
+          "i": 27,
+          "text": "the",
+          "clean": "the",
+          "start": 11.619,
+          "end": 11.836,
+          "beat": 1
+        },
+        {
+          "i": 28,
+          "text": "store",
+          "clean": "store",
+          "start": 11.866,
+          "end": 12.214,
+          "beat": 1
+        },
+        {
+          "i": 29,
+          "text": "had",
+          "clean": "had",
+          "start": 12.244,
+          "end": 12.578,
+          "beat": 1
+        },
+        {
+          "i": 30,
+          "text": "a",
+          "clean": "a",
+          "start": 12.608,
+          "end": 12.839,
+          "beat": 1
+        },
+        {
+          "i": 31,
+          "text": "plan",
+          "clean": "plan",
+          "start": 12.869,
+          "end": 13.235,
+          "beat": 1
+        },
+        {
+          "i": 32,
+          "text": "too,",
+          "clean": "too",
+          "start": 13.265,
+          "end": 13.494,
+          "beat": 1
+        },
+        {
+          "i": 33,
+          "text": "three",
+          "clean": "three",
+          "start": 13.654,
+          "end": 13.944,
+          "beat": 1
+        },
+        {
+          "i": 34,
+          "text": "tricks,",
+          "clean": "tricks",
+          "start": 13.974,
+          "end": 14.379,
+          "beat": 1
+        },
+        {
+          "i": 35,
+          "text": "and",
+          "clean": "and",
+          "start": 14.539,
+          "end": 14.852,
+          "beat": 1
+        },
+        {
+          "i": 36,
+          "text": "the",
+          "clean": "the",
+          "start": 14.882,
+          "end": 15.099,
+          "beat": 1
+        },
+        {
+          "i": 37,
+          "text": "third",
+          "clean": "third",
+          "start": 15.129,
+          "end": 15.482,
+          "beat": 1
+        },
+        {
+          "i": 38,
+          "text": "one",
+          "clean": "one",
+          "start": 15.512,
+          "end": 15.849,
+          "beat": 1
+        },
+        {
+          "i": 39,
+          "text": "is",
+          "clean": "is",
+          "start": 15.879,
+          "end": 16.156,
+          "beat": 1
+        },
+        {
+          "i": 40,
+          "text": "the",
+          "clean": "the",
+          "start": 16.186,
+          "end": 16.403,
+          "beat": 1
+        },
+        {
+          "i": 41,
+          "text": "reason",
+          "clean": "reason",
+          "start": 16.433,
+          "end": 16.831,
+          "beat": 1
+        },
+        {
+          "i": 42,
+          "text": "shoppers",
+          "clean": "shoppers",
+          "start": 16.861,
+          "end": 17.358,
+          "beat": 1
+        },
+        {
+          "i": 43,
+          "text": "like",
+          "clean": "like",
+          "start": 17.388,
+          "end": 17.711,
+          "beat": 1
+        },
+        {
+          "i": 44,
+          "text": "Max",
+          "clean": "Max",
+          "start": 17.741,
+          "end": 18.153,
+          "beat": 1
+        },
+        {
+          "i": 45,
+          "text": "walk",
+          "clean": "walk",
+          "start": 18.183,
+          "end": 18.506,
+          "beat": 1
+        },
+        {
+          "i": 46,
+          "text": "out",
+          "clean": "out",
+          "start": 18.536,
+          "end": 18.803,
+          "beat": 1
+        },
+        {
+          "i": 47,
+          "text": "spending",
+          "clean": "spending",
+          "start": 18.833,
+          "end": 19.341,
+          "beat": 1
+        },
+        {
+          "i": 48,
+          "text": "way",
+          "clean": "way",
+          "start": 19.371,
+          "end": 19.669,
+          "beat": 1
+        },
+        {
+          "i": 49,
+          "text": "more",
+          "clean": "more",
+          "start": 19.699,
+          "end": 20.021,
+          "beat": 1
+        },
+        {
+          "i": 50,
+          "text": "than",
+          "clean": "than",
+          "start": 20.051,
+          "end": 20.373,
+          "beat": 1
+        },
+        {
+          "i": 51,
+          "text": "they",
+          "clean": "they",
+          "start": 20.403,
+          "end": 20.703,
+          "beat": 1
+        },
+        {
+          "i": 52,
+          "text": "meant",
+          "clean": "meant",
+          "start": 20.733,
+          "end": 21.106,
+          "beat": 1
+        },
+        {
+          "i": 53,
+          "text": "to.",
+          "clean": "to",
+          "start": 21.136,
+          "end": 21.374,
+          "beat": 1
+        },
+        {
+          "i": 54,
+          "text": "Trick",
+          "clean": "Trick",
+          "start": 21.694,
+          "end": 22.009,
+          "beat": 2
+        },
+        {
+          "i": 55,
+          "text": "one:",
+          "clean": "one",
+          "start": 22.039,
+          "end": 22.376,
+          "beat": 2
+        },
+        {
+          "i": 56,
+          "text": "the",
+          "clean": "the",
+          "start": 22.536,
+          "end": 22.753,
+          "beat": 2
+        },
+        {
+          "i": 57,
+          "text": "fake",
+          "clean": "fake",
+          "start": 22.783,
+          "end": 23.11,
+          "beat": 2
+        },
+        {
+          "i": 58,
+          "text": "anchor.",
+          "clean": "anchor",
+          "start": 23.14,
+          "end": 23.535,
+          "beat": 2
+        },
+        {
+          "i": 59,
+          "text": "Max",
+          "clean": "Max",
+          "start": 23.855,
+          "end": 24.267,
+          "beat": 2
+        },
+        {
+          "i": 60,
+          "text": "sees",
+          "clean": "sees",
+          "start": 24.297,
+          "end": 24.657,
+          "beat": 2
+        },
+        {
+          "i": 61,
+          "text": "the",
+          "clean": "the",
+          "start": 24.687,
+          "end": 24.904,
+          "beat": 2
+        },
+        {
+          "i": 62,
+          "text": "TV",
+          "clean": "TV",
+          "start": 24.934,
+          "end": 25.333,
+          "beat": 2
+        },
+        {
+          "i": 63,
+          "text": "marked",
+          "clean": "marked",
+          "start": 25.363,
+          "end": 25.801,
+          "beat": 2
+        },
+        {
+          "i": 64,
+          "text": "down",
+          "clean": "down",
+          "start": 25.831,
+          "end": 26.157,
+          "beat": 2
+        },
+        {
+          "i": 65,
+          "text": "from",
+          "clean": "from",
+          "start": 26.187,
+          "end": 26.55,
+          "beat": 2
+        },
+        {
+          "i": 66,
+          "text": "nine",
+          "clean": "nine",
+          "start": 26.58,
+          "end": 26.951,
+          "beat": 2
+        },
+        {
+          "i": 67,
+          "text": "ninety-nine",
+          "clean": "ninety-nine",
+          "start": 26.981,
+          "end": 27.65,
+          "beat": 2
+        },
+        {
+          "i": 68,
+          "text": "to",
+          "clean": "to",
+          "start": 27.68,
+          "end": 27.918,
+          "beat": 2
+        },
+        {
+          "i": 69,
+          "text": "four",
+          "clean": "four",
+          "start": 27.948,
+          "end": 28.278,
+          "beat": 2
+        },
+        {
+          "i": 70,
+          "text": "ninety-nine.",
+          "clean": "ninety-nine",
+          "start": 28.308,
+          "end": 28.977,
+          "beat": 2
+        },
+        {
+          "i": 71,
+          "text": "But",
+          "clean": "But",
+          "start": 29.297,
+          "end": 29.558,
+          "beat": 2
+        },
+        {
+          "i": 72,
+          "text": "that",
+          "clean": "that",
+          "start": 29.588,
+          "end": 29.905,
+          "beat": 2
+        },
+        {
+          "i": 73,
+          "text": "TV",
+          "clean": "TV",
+          "start": 29.935,
+          "end": 30.334,
+          "beat": 2
+        },
+        {
+          "i": 74,
+          "text": "barely",
+          "clean": "barely",
+          "start": 30.364,
+          "end": 30.698,
+          "beat": 2
+        },
+        {
+          "i": 75,
+          "text": "ever",
+          "clean": "ever",
+          "start": 30.728,
+          "end": 31.051,
+          "beat": 2
+        },
+        {
+          "i": 76,
+          "text": "sold",
+          "clean": "sold",
+          "start": 31.081,
+          "end": 31.504,
+          "beat": 2
+        },
+        {
+          "i": 77,
+          "text": "for",
+          "clean": "for",
+          "start": 31.534,
+          "end": 31.848,
+          "beat": 2
+        },
+        {
+          "i": 78,
+          "text": "nine",
+          "clean": "nine",
+          "start": 31.878,
+          "end": 32.249,
+          "beat": 2
+        },
+        {
+          "i": 79,
+          "text": "ninety-nine.",
+          "clean": "ninety-nine",
+          "start": 32.279,
+          "end": 32.947,
+          "beat": 2
+        },
+        {
+          "i": 80,
+          "text": "That",
+          "clean": "That",
+          "start": 33.267,
+          "end": 33.584,
+          "beat": 2
+        },
+        {
+          "i": 81,
+          "text": "crossed-out",
+          "clean": "crossed-out",
+          "start": 33.614,
+          "end": 34.16,
+          "beat": 2
+        },
+        {
+          "i": 82,
+          "text": "price",
+          "clean": "price",
+          "start": 34.19,
+          "end": 34.54,
+          "beat": 2
+        },
+        {
+          "i": 83,
+          "text": "is",
+          "clean": "is",
+          "start": 34.57,
+          "end": 34.848,
+          "beat": 2
+        },
+        {
+          "i": 84,
+          "text": "there",
+          "clean": "there",
+          "start": 34.878,
+          "end": 35.203,
+          "beat": 2
+        },
+        {
+          "i": 85,
+          "text": "for",
+          "clean": "for",
+          "start": 35.233,
+          "end": 35.547,
+          "beat": 2
+        },
+        {
+          "i": 86,
+          "text": "one",
+          "clean": "one",
+          "start": 35.577,
+          "end": 35.914,
+          "beat": 2
+        },
+        {
+          "i": 87,
+          "text": "reason:",
+          "clean": "reason",
+          "start": 35.944,
+          "end": 36.342,
+          "beat": 2
+        },
+        {
+          "i": 88,
+          "text": "to",
+          "clean": "to",
+          "start": 36.502,
+          "end": 36.741,
+          "beat": 2
+        },
+        {
+          "i": 89,
+          "text": "make",
+          "clean": "make",
+          "start": 36.771,
+          "end": 37.095,
+          "beat": 2
+        },
+        {
+          "i": 90,
+          "text": "the",
+          "clean": "the",
+          "start": 37.125,
+          "end": 37.342,
+          "beat": 2
+        },
+        {
+          "i": 91,
+          "text": "real",
+          "clean": "real",
+          "start": 37.372,
+          "end": 37.68,
+          "beat": 2
+        },
+        {
+          "i": 92,
+          "text": "price",
+          "clean": "price",
+          "start": 37.71,
+          "end": 38.06,
+          "beat": 2
+        },
+        {
+          "i": 93,
+          "text": "feel",
+          "clean": "feel",
+          "start": 38.09,
+          "end": 38.43,
+          "beat": 2
+        },
+        {
+          "i": 94,
+          "text": "tiny.",
+          "clean": "tiny",
+          "start": 38.46,
+          "end": 38.78,
+          "beat": 2
+        },
+        {
+          "i": 95,
+          "text": "Trick",
+          "clean": "Trick",
+          "start": 39.1,
+          "end": 39.415,
+          "beat": 3
+        },
+        {
+          "i": 96,
+          "text": "two:",
+          "clean": "two",
+          "start": 39.445,
+          "end": 39.679,
+          "beat": 3
+        },
+        {
+          "i": 97,
+          "text": "the",
+          "clean": "the",
+          "start": 39.839,
+          "end": 40.056,
+          "beat": 3
+        },
+        {
+          "i": 98,
+          "text": "countdown.",
+          "clean": "countdown",
+          "start": 40.086,
+          "end": 40.625,
+          "beat": 3
+        },
+        {
+          "i": 99,
+          "text": "Only",
+          "clean": "Only",
+          "start": 40.945,
+          "end": 41.304,
+          "beat": 3
+        },
+        {
+          "i": 100,
+          "text": "two",
+          "clean": "two",
+          "start": 41.334,
+          "end": 41.568,
+          "beat": 3
+        },
+        {
+          "i": 101,
+          "text": "left.",
+          "clean": "left",
+          "start": 41.598,
+          "end": 41.955,
+          "beat": 3
+        },
+        {
+          "i": 102,
+          "text": "Deal",
+          "clean": "Deal",
+          "start": 42.275,
+          "end": 42.551,
+          "beat": 3
+        },
+        {
+          "i": 103,
+          "text": "ends",
+          "clean": "ends",
+          "start": 42.581,
+          "end": 42.983,
+          "beat": 3
+        },
+        {
+          "i": 104,
+          "text": "in",
+          "clean": "in",
+          "start": 43.013,
+          "end": 43.269,
+          "beat": 3
+        },
+        {
+          "i": 105,
+          "text": "eleven",
+          "clean": "eleven",
+          "start": 43.299,
+          "end": 43.739,
+          "beat": 3
+        },
+        {
+          "i": 106,
+          "text": "minutes.",
+          "clean": "minutes",
+          "start": 43.769,
+          "end": 44.206,
+          "beat": 3
+        },
+        {
+          "i": 107,
+          "text": "Max's",
+          "clean": "Max's",
+          "start": 44.526,
+          "end": 45.038,
+          "beat": 3
+        },
+        {
+          "i": 108,
+          "text": "heart",
+          "clean": "heart",
+          "start": 45.068,
+          "end": 45.429,
+          "beat": 3
+        },
+        {
+          "i": 109,
+          "text": "races,",
+          "clean": "races",
+          "start": 45.459,
+          "end": 45.903,
+          "beat": 3
+        },
+        {
+          "i": 110,
+          "text": "and",
+          "clean": "and",
+          "start": 46.063,
+          "end": 46.376,
+          "beat": 3
+        },
+        {
+          "i": 111,
+          "text": "the",
+          "clean": "the",
+          "start": 46.405,
+          "end": 46.622,
+          "beat": 3
+        },
+        {
+          "i": 112,
+          "text": "voice",
+          "clean": "voice",
+          "start": 46.652,
+          "end": 47.042,
+          "beat": 3
+        },
+        {
+          "i": 113,
+          "text": "asking,",
+          "clean": "asking",
+          "start": 47.072,
+          "end": 47.521,
+          "beat": 3
+        },
+        {
+          "i": 114,
+          "text": "do",
+          "clean": "do",
+          "start": 47.681,
+          "end": 47.897,
+          "beat": 3
+        },
+        {
+          "i": 115,
+          "text": "I",
+          "clean": "I",
+          "start": 47.927,
+          "end": 48.17,
+          "beat": 3
+        },
+        {
+          "i": 116,
+          "text": "need",
+          "clean": "need",
+          "start": 48.2,
+          "end": 48.53,
+          "beat": 3
+        },
+        {
+          "i": 117,
+          "text": "this,",
+          "clean": "this",
+          "start": 48.56,
+          "end": 48.873,
+          "beat": 3
+        },
+        {
+          "i": 118,
+          "text": "goes",
+          "clean": "goes",
+          "start": 49.033,
+          "end": 49.379,
+          "beat": 3
+        },
+        {
+          "i": 119,
+          "text": "quiet.",
+          "clean": "quiet",
+          "start": 49.409,
+          "end": 49.814,
+          "beat": 3
+        },
+        {
+          "i": 120,
+          "text": "But",
+          "clean": "But",
+          "start": 50.134,
+          "end": 50.395,
+          "beat": 4
+        },
+        {
+          "i": 121,
+          "text": "the",
+          "clean": "the",
+          "start": 50.425,
+          "end": 50.642,
+          "beat": 4
+        },
+        {
+          "i": 122,
+          "text": "trick",
+          "clean": "trick",
+          "start": 50.672,
+          "end": 50.987,
+          "beat": 4
+        },
+        {
+          "i": 123,
+          "text": "that",
+          "clean": "that",
+          "start": 51.017,
+          "end": 51.334,
+          "beat": 4
+        },
+        {
+          "i": 124,
+          "text": "actually",
+          "clean": "actually",
+          "start": 51.364,
+          "end": 51.903,
+          "beat": 4
+        },
+        {
+          "i": 125,
+          "text": "drained",
+          "clean": "drained",
+          "start": 51.933,
+          "end": 52.291,
+          "beat": 4
+        },
+        {
+          "i": 126,
+          "text": "Max's",
+          "clean": "Max's",
+          "start": 52.322,
+          "end": 52.833,
+          "beat": 4
+        },
+        {
+          "i": 127,
+          "text": "account?",
+          "clean": "account",
+          "start": 52.863,
+          "end": 53.316,
+          "beat": 4
+        },
+        {
+          "i": 128,
+          "text": "He",
+          "clean": "He",
+          "start": 53.636,
+          "end": 53.876,
+          "beat": 4
+        },
+        {
+          "i": 129,
+          "text": "never",
+          "clean": "never",
+          "start": 53.906,
+          "end": 54.298,
+          "beat": 4
+        },
+        {
+          "i": 130,
+          "text": "even",
+          "clean": "even",
+          "start": 54.328,
+          "end": 54.669,
+          "beat": 4
+        },
+        {
+          "i": 131,
+          "text": "noticed",
+          "clean": "noticed",
+          "start": 54.699,
+          "end": 55.141,
+          "beat": 4
+        },
+        {
+          "i": 132,
+          "text": "it.",
+          "clean": "it",
+          "start": 55.171,
+          "end": 55.389,
+          "beat": 4
+        },
+        {
+          "i": 133,
+          "text": "Trick",
+          "clean": "Trick",
+          "start": 55.709,
+          "end": 56.023,
+          "beat": 5
+        },
+        {
+          "i": 134,
+          "text": "three:",
+          "clean": "three",
+          "start": 56.053,
+          "end": 56.343,
+          "beat": 5
+        },
+        {
+          "i": 135,
+          "text": "the",
+          "clean": "the",
+          "start": 56.503,
+          "end": 56.72,
+          "beat": 5
+        },
+        {
+          "i": 136,
+          "text": "threshold.",
+          "clean": "threshold",
+          "start": 56.75,
+          "end": 57.294,
+          "beat": 5
+        },
+        {
+          "i": 137,
+          "text": "Free",
+          "clean": "Free",
+          "start": 57.614,
+          "end": 57.898,
+          "beat": 5
+        },
+        {
+          "i": 138,
+          "text": "shipping",
+          "clean": "shipping",
+          "start": 57.928,
+          "end": 58.376,
+          "beat": 5
+        },
+        {
+          "i": 139,
+          "text": "over",
+          "clean": "over",
+          "start": 58.406,
+          "end": 58.75,
+          "beat": 5
+        },
+        {
+          "i": 140,
+          "text": "seventy-five",
+          "clean": "seventy-five",
+          "start": 58.78,
+          "end": 59.6,
+          "beat": 5
+        },
+        {
+          "i": 141,
+          "text": "dollars.",
+          "clean": "dollars",
+          "start": 59.63,
+          "end": 60.015,
+          "beat": 5
+        },
+        {
+          "i": 142,
+          "text": "So",
+          "clean": "So",
+          "start": 60.335,
+          "end": 60.638,
+          "beat": 5
+        },
+        {
+          "i": 143,
+          "text": "Max",
+          "clean": "Max",
+          "start": 60.668,
+          "end": 61.079,
+          "beat": 5
+        },
+        {
+          "i": 144,
+          "text": "adds",
+          "clean": "adds",
+          "start": 61.109,
+          "end": 61.467,
+          "beat": 5
+        },
+        {
+          "i": 145,
+          "text": "a",
+          "clean": "a",
+          "start": 61.497,
+          "end": 61.728,
+          "beat": 5
+        },
+        {
+          "i": 146,
+          "text": "soundbar.",
+          "clean": "soundbar",
+          "start": 61.758,
+          "end": 62.328,
+          "beat": 5
+        },
+        {
+          "i": 147,
+          "text": "Then",
+          "clean": "Then",
+          "start": 62.648,
+          "end": 63.001,
+          "beat": 5
+        },
+        {
+          "i": 148,
+          "text": "a",
+          "clean": "a",
+          "start": 63.031,
+          "end": 63.262,
+          "beat": 5
+        },
+        {
+          "i": 149,
+          "text": "cute",
+          "clean": "cute",
+          "start": 63.292,
+          "end": 63.59,
+          "beat": 5
+        },
+        {
+          "i": 150,
+          "text": "lamp.",
+          "clean": "lamp",
+          "start": 63.62,
+          "end": 64.034,
+          "beat": 5
+        },
+        {
+          "i": 151,
+          "text": "All",
+          "clean": "All",
+          "start": 64.354,
+          "end": 64.62,
+          "beat": 5
+        },
+        {
+          "i": 152,
+          "text": "to",
+          "clean": "to",
+          "start": 64.65,
+          "end": 64.889,
+          "beat": 5
+        },
+        {
+          "i": 153,
+          "text": "unlock",
+          "clean": "unlock",
+          "start": 64.919,
+          "end": 65.323,
+          "beat": 5
+        },
+        {
+          "i": 154,
+          "text": "a",
+          "clean": "a",
+          "start": 65.353,
+          "end": 65.584,
+          "beat": 5
+        },
+        {
+          "i": 155,
+          "text": "reward.",
+          "clean": "reward",
+          "start": 65.614,
+          "end": 66.079,
+          "beat": 5
+        },
+        {
+          "i": 156,
+          "text": "That's",
+          "clean": "That's",
+          "start": 66.399,
+          "end": 66.815,
+          "beat": 5
+        },
+        {
+          "i": 157,
+          "text": "where",
+          "clean": "where",
+          "start": 66.845,
+          "end": 67.165,
+          "beat": 5
+        },
+        {
+          "i": 158,
+          "text": "the",
+          "clean": "the",
+          "start": 67.195,
+          "end": 67.411,
+          "beat": 5
+        },
+        {
+          "i": 159,
+          "text": "extra",
+          "clean": "extra",
+          "start": 67.441,
+          "end": 67.867,
+          "beat": 5
+        },
+        {
+          "i": 160,
+          "text": "four",
+          "clean": "four",
+          "start": 67.897,
+          "end": 68.227,
+          "beat": 5
+        },
+        {
+          "i": 161,
+          "text": "hundred",
+          "clean": "hundred",
+          "start": 68.257,
+          "end": 68.752,
+          "beat": 5
+        },
+        {
+          "i": 162,
+          "text": "went.",
+          "clean": "went",
+          "start": 68.782,
+          "end": 69.155,
+          "beat": 5
+        },
+        {
+          "i": 163,
+          "text": "So",
+          "clean": "So",
+          "start": 69.475,
+          "end": 69.777,
+          "beat": 6
+        },
+        {
+          "i": 164,
+          "text": "here's",
+          "clean": "here's",
+          "start": 69.807,
+          "end": 70.213,
+          "beat": 6
+        },
+        {
+          "i": 165,
+          "text": "what",
+          "clean": "what",
+          "start": 70.243,
+          "end": 70.532,
+          "beat": 6
+        },
+        {
+          "i": 166,
+          "text": "Max",
+          "clean": "Max",
+          "start": 70.562,
+          "end": 70.974,
+          "beat": 6
+        },
+        {
+          "i": 167,
+          "text": "does",
+          "clean": "does",
+          "start": 71.004,
+          "end": 71.304,
+          "beat": 6
+        },
+        {
+          "i": 168,
+          "text": "now.",
+          "clean": "now",
+          "start": 71.334,
+          "end": 71.657,
+          "beat": 6
+        },
+        {
+          "i": 169,
+          "text": "Before",
+          "clean": "Before",
+          "start": 71.977,
+          "end": 72.378,
+          "beat": 6
+        },
+        {
+          "i": 170,
+          "text": "he",
+          "clean": "he",
+          "start": 72.408,
+          "end": 72.648,
+          "beat": 6
+        },
+        {
+          "i": 171,
+          "text": "buys",
+          "clean": "buys",
+          "start": 72.678,
+          "end": 73.05,
+          "beat": 6
+        },
+        {
+          "i": 172,
+          "text": "anything,",
+          "clean": "anything",
+          "start": 73.08,
+          "end": 73.55,
+          "beat": 6
+        },
+        {
+          "i": 173,
+          "text": "he",
+          "clean": "he",
+          "start": 73.71,
+          "end": 73.95,
+          "beat": 6
+        },
+        {
+          "i": 174,
+          "text": "asks",
+          "clean": "asks",
+          "start": 73.98,
+          "end": 74.377,
+          "beat": 6
+        },
+        {
+          "i": 175,
+          "text": "one",
+          "clean": "one",
+          "start": 74.407,
+          "end": 74.743,
+          "beat": 6
+        },
+        {
+          "i": 176,
+          "text": "question:",
+          "clean": "question",
+          "start": 74.773,
+          "end": 75.28,
+          "beat": 6
+        },
+        {
+          "i": 177,
+          "text": "would",
+          "clean": "would",
+          "start": 75.44,
+          "end": 75.737,
+          "beat": 6
+        },
+        {
+          "i": 178,
+          "text": "I",
+          "clean": "I",
+          "start": 75.767,
+          "end": 76.01,
+          "beat": 6
+        },
+        {
+          "i": 179,
+          "text": "buy",
+          "clean": "buy",
+          "start": 76.04,
+          "end": 76.326,
+          "beat": 6
+        },
+        {
+          "i": 180,
+          "text": "this",
+          "clean": "this",
+          "start": 76.356,
+          "end": 76.666,
+          "beat": 6
+        },
+        {
+          "i": 181,
+          "text": "at",
+          "clean": "at",
+          "start": 76.696,
+          "end": 76.944,
+          "beat": 6
+        },
+        {
+          "i": 182,
+          "text": "full",
+          "clean": "full",
+          "start": 76.974,
+          "end": 77.252,
+          "beat": 6
+        },
+        {
+          "i": 183,
+          "text": "price",
+          "clean": "price",
+          "start": 77.282,
+          "end": 77.633,
+          "beat": 6
+        },
+        {
+          "i": 184,
+          "text": "in",
+          "clean": "in",
+          "start": 77.663,
+          "end": 77.919,
+          "beat": 6
+        },
+        {
+          "i": 185,
+          "text": "March?",
+          "clean": "March",
+          "start": 77.949,
+          "end": 78.361,
+          "beat": 6
+        },
+        {
+          "i": 186,
+          "text": "If",
+          "clean": "If",
+          "start": 78.681,
+          "end": 78.916,
+          "beat": 6
+        },
+        {
+          "i": 187,
+          "text": "not,",
+          "clean": "not",
+          "start": 78.946,
+          "end": 79.271,
+          "beat": 6
+        },
+        {
+          "i": 188,
+          "text": "it's",
+          "clean": "it's",
+          "start": 79.431,
+          "end": 79.746,
+          "beat": 6
+        },
+        {
+          "i": 189,
+          "text": "not",
+          "clean": "not",
+          "start": 79.776,
+          "end": 80.1,
+          "beat": 6
+        },
+        {
+          "i": 190,
+          "text": "a",
+          "clean": "a",
+          "start": 80.13,
+          "end": 80.361,
+          "beat": 6
+        },
+        {
+          "i": 191,
+          "text": "deal.",
+          "clean": "deal",
+          "start": 80.391,
+          "end": 80.667,
+          "beat": 6
+        },
+        {
+          "i": 192,
+          "text": "It's",
+          "clean": "It's",
+          "start": 80.987,
+          "end": 81.302,
+          "beat": 6
+        },
+        {
+          "i": 193,
+          "text": "a",
+          "clean": "a",
+          "start": 81.332,
+          "end": 81.563,
+          "beat": 6
+        },
+        {
+          "i": 194,
+          "text": "trap",
+          "clean": "trap",
+          "start": 81.593,
+          "end": 81.963,
+          "beat": 6
+        },
+        {
+          "i": 195,
+          "text": "with",
+          "clean": "with",
+          "start": 81.993,
+          "end": 82.33,
+          "beat": 6
+        },
+        {
+          "i": 196,
+          "text": "a",
+          "clean": "a",
+          "start": 82.36,
+          "end": 82.591,
+          "beat": 6
+        },
+        {
+          "i": 197,
+          "text": "discount",
+          "clean": "discount",
+          "start": 82.621,
+          "end": 83.089,
+          "beat": 6
+        },
+        {
+          "i": 198,
+          "text": "sticker.",
+          "clean": "sticker",
+          "start": 83.119,
+          "end": 83.518,
+          "beat": 6
+        },
+        {
+          "i": 199,
+          "text": "Comment",
+          "clean": "Comment",
+          "start": 83.838,
+          "end": 84.263,
+          "beat": 7
+        },
+        {
+          "i": 200,
+          "text": "the",
+          "clean": "the",
+          "start": 84.293,
+          "end": 84.51,
+          "beat": 7
+        },
+        {
+          "i": 201,
+          "text": "one",
+          "clean": "one",
+          "start": 84.54,
+          "end": 84.876,
+          "beat": 7
+        },
+        {
+          "i": 202,
+          "text": "thing",
+          "clean": "thing",
+          "start": 84.906,
+          "end": 85.275,
+          "beat": 7
+        },
+        {
+          "i": 203,
+          "text": "you're",
+          "clean": "you're",
+          "start": 85.305,
+          "end": 85.641,
+          "beat": 7
+        },
+        {
+          "i": 204,
+          "text": "planning",
+          "clean": "planning",
+          "start": 85.671,
+          "end": 86.083,
+          "beat": 7
+        },
+        {
+          "i": 205,
+          "text": "to",
+          "clean": "to",
+          "start": 86.113,
+          "end": 86.351,
+          "beat": 7
+        },
+        {
+          "i": 206,
+          "text": "buy",
+          "clean": "buy",
+          "start": 86.381,
+          "end": 86.668,
+          "beat": 7
+        },
+        {
+          "i": 207,
+          "text": "this",
+          "clean": "this",
+          "start": 86.698,
+          "end": 87.008,
+          "beat": 7
+        },
+        {
+          "i": 208,
+          "text": "week,",
+          "clean": "week",
+          "start": 87.038,
+          "end": 87.34,
+          "beat": 7
+        },
+        {
+          "i": 209,
+          "text": "and",
+          "clean": "and",
+          "start": 87.5,
+          "end": 87.812,
+          "beat": 7
+        },
+        {
+          "i": 210,
+          "text": "I'll",
+          "clean": "I'll",
+          "start": 87.842,
+          "end": 88.138,
+          "beat": 7
+        },
+        {
+          "i": 211,
+          "text": "tell",
+          "clean": "tell",
+          "start": 88.168,
+          "end": 88.45,
+          "beat": 7
+        },
+        {
+          "i": 212,
+          "text": "you",
+          "clean": "you",
+          "start": 88.48,
+          "end": 88.751,
+          "beat": 7
+        },
+        {
+          "i": 213,
+          "text": "if",
+          "clean": "if",
+          "start": 88.781,
+          "end": 89.017,
+          "beat": 7
+        },
+        {
+          "i": 214,
+          "text": "it's",
+          "clean": "it's",
+          "start": 89.047,
+          "end": 89.362,
+          "beat": 7
+        },
+        {
+          "i": 215,
+          "text": "really",
+          "clean": "really",
+          "start": 89.392,
+          "end": 89.743,
+          "beat": 7
+        },
+        {
+          "i": 216,
+          "text": "on",
+          "clean": "on",
+          "start": 89.773,
+          "end": 90.063,
+          "beat": 7
+        },
+        {
+          "i": 217,
+          "text": "sale.",
+          "clean": "sale",
+          "start": 90.093,
+          "end": 90.439,
+          "beat": 7
+        }
+      ],
+      "beats": [
+        {
+          "index": 0,
+          "section": "hook",
+          "start": 0.15,
+          "end": 5.34,
+          "voiceover": "This guy saved three hundred dollars on Black Friday and still lost money.",
+          "on_screen_text": "",
+          "visual": "Max on his couch at night, grinning at his phone showing 'YOU SAVED $300', camera pushes in fast"
+        },
+        {
+          "index": 1,
+          "section": "setup",
+          "start": 5.34,
+          "end": 21.694,
+          "voiceover": "Meet Max. Max had a plan: buy one TV, spend five hundred, done. But the store had a plan too, three tricks, and the third one is the reason shoppers like Max walk out spending way more than they meant to.",
+          "on_screen_text": "",
+          "visual": "Max writes '1 TV - $500' on a sticky note; cut to The Store rubbing its hands, three glowing cards floating above it"
+        },
+        {
+          "index": 2,
+          "section": "body",
+          "start": 21.694,
+          "end": 39.1,
+          "voiceover": "Trick one: the fake anchor. Max sees the TV marked down from nine ninety-nine to four ninety-nine. But that TV barely ever sold for nine ninety-nine. That crossed-out price is there for one reason: to make the real price feel tiny.",
+          "on_screen_text": "fake anchor",
+          "visual": "Giant price tag in a bright 3D aisle, $999 slashed with a red line, Max's eyes turn into hearts"
+        },
+        {
+          "index": 3,
+          "section": "body",
+          "start": 39.1,
+          "end": 50.134,
+          "voiceover": "Trick two: the countdown. Only two left. Deal ends in eleven minutes. Max's heart races, and the voice asking, do I need this, goes quiet.",
+          "on_screen_text": "",
+          "visual": "Huge ticking clock over Max, sweat drops flying, a tiny thinking cloud above his head pops like a bubble"
+        },
+        {
+          "index": 4,
+          "section": "rehook",
+          "start": 50.134,
+          "end": 55.709,
+          "voiceover": "But the trick that actually drained Max's account? He never even noticed it.",
+          "on_screen_text": "",
+          "visual": "Max's bank app balance slowly melting like ice cream, camera orbits around him"
+        },
+        {
+          "index": 5,
+          "section": "body",
+          "start": 55.709,
+          "end": 69.475,
+          "voiceover": "Trick three: the threshold. Free shipping over seventy-five dollars. So Max adds a soundbar. Then a cute lamp. All to unlock a reward. That's where the extra four hundred went.",
+          "on_screen_text": "the threshold",
+          "visual": "Shopping cart filling item by item, progress bar to 'REWARD UNLOCKED' glowing, The Store giggling in the background"
+        },
+        {
+          "index": 6,
+          "section": "payoff",
+          "start": 69.475,
+          "end": 83.838,
+          "voiceover": "So here's what Max does now. Before he buys anything, he asks one question: would I buy this at full price in March? If not, it's not a deal. It's a trap with a discount sticker.",
+          "on_screen_text": "",
+          "visual": "Max on a calm snowy March street, holding the sticky note, confidently walking past The Store as it frowns"
+        },
+        {
+          "index": 7,
+          "section": "cta",
+          "start": 83.838,
+          "end": 90.759,
+          "voiceover": "Comment the one thing you're planning to buy this week, and I'll tell you if it's really on sale.",
+          "on_screen_text": "",
+          "visual": "Max turns to camera and points down at a bouncing comment bubble"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+requests>=2.31
+pydantic>=2.6
+anthropic>=2.14
+playwright>=1.45   # só para o TikTok Creative Center; depois: python -m playwright install chromium

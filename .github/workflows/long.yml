@@ -1,0 +1,87 @@
+name: long
+# One long-form video per day. Same private-state design as studio.yml: nothing produced is committed here.
+on:
+  schedule:
+    - cron: "11 16 * * *"
+    - cron: "11 20,23 * * *"     # backup: only works if a video is still missing
+  workflow_dispatch:
+    inputs:
+      date: {description: "YYYY-MM-DD (empty = next missing)", default: ""}
+      teste: {description: "1 = short test, never published", default: "1"}
+
+concurrency: {group: studio, cancel-in-progress: false}   # same group as studio.yml: one run at a time (shared state)
+permissions: {contents: write}
+defaults:
+  run: {working-directory: estoico}
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      KOKORO_PYTHON: /opt/kokoro/bin/python
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: estoico
+      - name: gate
+        id: gate
+        run: |
+          ATIVO=$(python3 -c "import json;print(int(json.load(open('longo/modo.json'))['ativo']))")
+          if [ "${{ github.event_name }}" = schedule ] && [ "$ATIVO" != 1 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "off"; fi
+      - name: secrets and state
+        if: steps.gate.outputs.skip != '1'
+        id: st
+        env:
+          ENV_FILES: ${{ secrets.ENV_FILES }}
+        run: |
+          if [ -z "$ENV_FILES" ]; then echo "::error::secret ENV_FILES is missing"; exit 1; fi
+          echo "$ENV_FILES" | base64 -d | tar xz
+          python nuvem/state.py restore
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.skip != '1'
+        with:
+          path: |
+            /opt/kokoro
+            ~/.cache/huggingface
+          key: kokoro-cpu-long-v1
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.skip != '1'
+        with:
+          path: estoico/longo/media
+          key: long-media-${{ github.run_id }}
+          restore-keys: long-media-
+      - name: dependencies
+        if: steps.gate.outputs.skip != '1'
+        run: |
+          pip install -q requests numpy pillow skia-python
+          sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libegl1 >/dev/null)
+          which ffmpeg >/dev/null || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          sudo apt-get install -y -q espeak-ng >/dev/null 2>&1 || true
+          if [ ! -x /opt/kokoro/bin/python ]; then
+            sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
+            /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+            /opt/kokoro/bin/pip install -q --no-cache-dir "kokoro>=0.9.4" soundfile numpy \
+              "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+          fi
+      - name: long video
+        if: steps.gate.outputs.skip != '1'
+        run: |
+          ARGS=""
+          [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
+          [ "${{ inputs.teste }}" = "1" ] && ARGS="$ARGS --teste"
+          mkdir -p nuvem/data/logs
+          LOG="nuvem/data/logs/$(date -u +%FT%H%MZ)-long.log"
+          set +e
+          python longo/longo.py run $ARGS > "$LOG" 2>&1
+          RC=$?
+          echo "exit $RC, $(wc -l < "$LOG") log lines (full log is in the encrypted state)"
+          exit $RC
+      - name: save state (encrypted)
+        if: always() && steps.gate.outputs.skip != '1' && steps.st.outcome == 'success'
+        run: |
+          find longo/media -mindepth 1 -maxdepth 1 -type d -mtime +3 -exec rm -rf {} + 2>/dev/null || true
+          rm -rf longo/media/*/clips
+          python nuvem/state.py save

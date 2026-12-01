@@ -1,0 +1,127 @@
+{
+ "schema_version": "1.1",
+ "agent": "scriptwriter",
+ "date": "2026-11-27",
+ "generated_at": "2026-11-27T16:00:00+00:00",
+ "language": "en",
+ "source_handoff": "fixture",
+ "words_per_sec_assumed": 2.7,
+ "scripts": [
+  {
+   "title": "He saved $300 on Black Friday and lost $400",
+   "hook_type": "story_cold_open",
+   "structure": "story_lesson",
+   "hook": "This guy saved three hundred dollars on Black Friday and still lost money.",
+   "characters": [
+    {
+     "name": "Max, the shopper",
+     "look": "Round white head, messy brown hair, orange capsule body, green beanie, holds a phone"
+    },
+    {
+     "name": "The Store",
+     "look": "Smiling storefront building with neon SALE sign eyes and a sliding-door mouth"
+    }
+   ],
+   "beats": [
+    {
+     "section": "hook",
+     "voiceover": "This guy saved three hundred dollars on Black Friday and still lost money.",
+     "on_screen_text": "",
+     "visual": "Max on his couch at night, grinning at his phone showing 'YOU SAVED $300', camera pushes in fast",
+     "emotion": "amused, quick"
+    },
+    {
+     "section": "setup",
+     "voiceover": "Meet Max. Max had a plan: buy one TV, spend five hundred, done. But the store had a plan too, three tricks, and the third one is the reason shoppers like Max walk out spending way more than they meant to.",
+     "on_screen_text": "",
+     "visual": "Max writes '1 TV - $500' on a sticky note; cut to The Store rubbing its hands, three glowing cards floating above it",
+     "emotion": "conspiratorial"
+    },
+    {
+     "section": "body",
+     "voiceover": "Trick one: the fake anchor. Max sees the TV marked down from nine ninety-nine to four ninety-nine. But that TV barely ever sold for nine ninety-nine. That crossed-out price is there for one reason: to make the real price feel tiny.",
+     "on_screen_text": "fake anchor",
+     "visual": "Giant price tag in a bright 3D aisle, $999 slashed with a red line, Max's eyes turn into hearts",
+     "emotion": "mock-impressed"
+    },
+    {
+     "section": "body",
+     "voiceover": "Trick two: the countdown. Only two left. Deal ends in eleven minutes. Max's heart races, and the voice asking, do I need this, goes quiet.",
+     "on_screen_text": "",
+     "visual": "Huge ticking clock over Max, sweat drops flying, a tiny thinking cloud above his head pops like a bubble",
+     "emotion": "tense, faster"
+    },
+    {
+     "section": "rehook",
+     "voiceover": "But the trick that actually drained Max's account? He never even noticed it.",
+     "on_screen_text": "",
+     "visual": "Max's bank app balance slowly melting like ice cream, camera orbits around him",
+     "emotion": "low, slower"
+    },
+    {
+     "section": "body",
+     "voiceover": "Trick three: the threshold. Free shipping over seventy-five dollars. So Max adds a soundbar. Then a cute lamp. All to unlock a reward. That's where the extra four hundred went.",
+     "on_screen_text": "the threshold",
+     "visual": "Shopping cart filling item by item, progress bar to 'REWARD UNLOCKED' glowing, The Store giggling in the background",
+     "emotion": "building, playful"
+    },
+    {
+     "section": "payoff",
+     "voiceover": "So here's what Max does now. Before he buys anything, he asks one question: would I buy this at full price in March? If not, it's not a deal. It's a trap with a discount sticker.",
+     "on_screen_text": "",
+     "visual": "Max on a calm snowy March street, holding the sticky note, confidently walking past The Store as it frowns",
+     "emotion": "calm, sincere"
+    },
+    {
+     "section": "cta",
+     "voiceover": "Comment the one thing you're planning to buy this week, and I'll tell you if it's really on sale.",
+     "on_screen_text": "",
+     "visual": "Max turns to camera and points down at a bouncing comment bubble",
+     "emotion": "friendly"
+    }
+   ],
+   "cta": {
+    "type": "comment_prompt",
+    "text": "Comment the one thing you're planning to buy this week, and I'll tell you if it's really on sale.",
+    "reason": "Shopping-week topic invites concrete replies; comments boost reach on both platforms."
+   },
+   "retention_devices": [
+    "Paradox hook: saved money and lost money",
+    "Open loop at ~0:07: 'the third one is the reason', closed at ~0:50",
+    "Numbered tricks act as a countdown",
+    "Re-hook before trick three",
+    "Character arc: Max fooled, then Max wise"
+   ],
+   "caption": "Max saved $300 on Black Friday and still lost money. Here are the 3 tricks that got him.",
+   "hashtags": [
+    "blackfriday",
+    "moneytips",
+    "personalfinance",
+    "budgeting",
+    "shoppinghacks",
+    "savemoney"
+   ],
+   "disclaimer": "",
+   "fact_checks": [
+    "'extra $400' is a story figure, not a statistic: keep it framed as Max's story",
+    "Anchor pricing: inflated 'was' prices are common, not universal"
+   ],
+   "novelty_note": "Black Friday told as one character's story, with The Store as a playful villain and the costliest trick held back.",
+   "takeaway": "Before buying any 'deal', ask if you'd pay that price in March; if not, the discount is the trap.",
+   "story_type": "character_story",
+   "delivery": {
+    "tone": "playful",
+    "pace": "fast",
+    "note": "Light, teasing read; slow down only on the payoff question."
+   },
+   "slot": 1,
+   "topic_title": "fixture",
+   "full_voiceover": "This guy saved three hundred dollars on Black Friday and still lost money. Meet Max. Max had a plan: buy one TV, spend five hundred, done. But the store had a plan too, three tricks, and the third one is the reason shoppers like Max walk out spending way more than they meant to. Trick one: the fake anchor. Max sees the TV marked down from nine ninety-nine to four ninety-nine. But that TV barely ever sold for nine ninety-nine. That crossed-out price is there for one reason: to make the real price feel tiny. Trick two: the countdown. Only two left. Deal ends in eleven minutes. Max's heart races, and the voice asking, do I need this, goes quiet. But the trick that actually drained Max's account? He never even noticed it. Trick three: the threshold. Free shipping over seventy-five dollars. So Max adds a soundbar. Then a cute lamp. All to unlock a reward. That's where the extra four hundred went. So here's what Max does now. Before he buys anything, he asks one question: would I buy this at full price in March? If not, it's not a deal. It's a trap with a discount sticker. Comment the one thing you're planning to buy this week, and I'll tell you if it's really on sale.",
+   "word_count": 218,
+   "est_duration_sec": 80.7,
+   "similarity_max": 0.1,
+   "status": "ready",
+   "review_notes": []
+  }
+ ]
+}

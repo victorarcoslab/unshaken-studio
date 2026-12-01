@@ -1,0 +1,285 @@
+{
+ "collected_at": "",
+ "source_status": {
+  "youtube": "ok (sample data)",
+  "tiktok": "ok (sample data)"
+ },
+ "videos": [
+  {
+   "platform": "youtube",
+   "id": "SAMPLE00",
+   "url": "https://youtube.com/shorts/SAMPLE00",
+   "title": "I tried the 50/30/20 budget for 30 days",
+   "channel": "(sample)",
+   "views": 2400000,
+   "likes": 103087,
+   "comments": 6248,
+   "duration_sec": 38,
+   "hashtags": [
+    "budgeting",
+    "moneytips",
+    "personalfinance",
+    "savingmoney"
+   ],
+   "views_per_hour": 109090.9,
+   "engagement_rate": 0.0456
+  },
+  {
+   "platform": "youtube",
+   "id": "SAMPLE01",
+   "url": "https://youtube.com/shorts/SAMPLE01",
+   "title": "Why your $70k salary feels broke in 2026",
+   "channel": "(sample)",
+   "views": 1800000,
+   "likes": 59215,
+   "comments": 7458,
+   "duration_sec": 58,
+   "hashtags": [
+    "personalfinance",
+    "inflation",
+    "salary",
+    "moneytips"
+   ],
+   "views_per_hour": 100000.0,
+   "engagement_rate": 0.037
+  },
+  {
+   "platform": "youtube",
+   "id": "SAMPLE02",
+   "url": "https://youtube.com/shorts/SAMPLE02",
+   "title": "3 side hustles you can start tonight with $0",
+   "channel": "(sample)",
+   "views": 3100000,
+   "likes": 165265,
+   "comments": 17480,
+   "duration_sec": 48,
+   "hashtags": [
+    "sidehustle",
+    "makemoneyonline",
+    "passiveincome"
+   ],
+   "views_per_hour": 103333.3,
+   "engagement_rate": 0.059
+  },
+  {
+   "platform": "youtube",
+   "id": "SAMPLE03",
+   "url": "https://youtube.com/shorts/SAMPLE03",
+   "title": "The 'loud budgeting' trend explained",
+   "channel": "(sample)",
+   "views": 950000,
+   "likes": 29924,
+   "comments": 3547,
+   "duration_sec": 39,
+   "hashtags": [
+    "loudbudgeting",
+    "budgeting",
+    "frugal"
+   ],
+   "views_per_hour": 79166.7,
+   "engagement_rate": 0.0352
+  },
+  {
+   "platform": "youtube",
+   "id": "SAMPLE04",
+   "url": "https://youtube.com/shorts/SAMPLE04",
+   "title": "Black Friday: how stores trick you into spending",
+   "channel": "(sample)",
+   "views": 2700000,
+   "likes": 106991,
+   "comments": 11351,
+   "duration_sec": 38,
+   "hashtags": [
+    "blackfriday",
+    "moneytips",
+    "frugal",
+    "personalfinance"
+   ],
+   "views_per_hour": 180000.0,
+   "engagement_rate": 0.0438
+  },
+  {
+   "platform": "youtube",
+   "id": "SAMPLE05",
+   "url": "https://youtube.com/shorts/SAMPLE05",
+   "title": "How I'd invest my first $1,000",
+   "channel": "(sample)",
+   "views": 1200000,
+   "likes": 75688,
+   "comments": 2994,
+   "duration_sec": 49,
+   "hashtags": [
+    "investing",
+    "stockmarket",
+    "investingforbeginners"
+   ],
+   "views_per_hour": 46153.8,
+   "engagement_rate": 0.0656
+  },
+  {
+   "platform": "youtube",
+   "id": "SAMPLE06",
+   "url": "https://youtube.com/shorts/SAMPLE06",
+   "title": "Small business owner explains real profit margins",
+   "channel": "(sample)",
+   "views": 640000,
+   "likes": 35344,
+   "comments": 2772,
+   "duration_sec": 38,
+   "hashtags": [
+    "smallbusiness",
+    "entrepreneur",
+    "business"
+   ],
+   "views_per_hour": 32000.0,
+   "engagement_rate": 0.0596
+  },
+  {
+   "platform": "youtube",
+   "id": "SAMPLE07",
+   "url": "https://youtube.com/shorts/SAMPLE07",
+   "title": "Roth IRA vs 401k in 45 seconds",
+   "channel": "(sample)",
+   "views": 880000,
+   "likes": 46714,
+   "comments": 3156,
+   "duration_sec": 49,
+   "hashtags": [
+    "rothira",
+    "retirement",
+    "investing",
+    "personalfinance"
+   ],
+   "views_per_hour": 26666.7,
+   "engagement_rate": 0.0567
+  },
+  {
+   "platform": "youtube",
+   "id": "SAMPLE08",
+   "url": "https://youtube.com/shorts/SAMPLE08",
+   "title": "He turned a $40 vending machine into a business",
+   "channel": "(sample)",
+   "views": 1500000,
+   "likes": 47794,
+   "comments": 8150,
+   "duration_sec": 53,
+   "hashtags": [
+    "sidehustle",
+    "entrepreneur",
+    "vendingmachine"
+   ],
+   "views_per_hour": 53571.4,
+   "engagement_rate": 0.0373
+  },
+  {
+   "platform": "youtube",
+   "id": "SAMPLE09",
+   "url": "https://youtube.com/shorts/SAMPLE09",
+   "title": "Credit card holiday debt trap",
+   "channel": "(sample)",
+   "views": 720000,
+   "likes": 33671,
+   "comments": 2997,
+   "duration_sec": 71,
+   "hashtags": [
+    "creditcard",
+    "debtfree",
+    "blackfriday"
+   ],
+   "views_per_hour": 72000.0,
+   "engagement_rate": 0.0509
+  },
+  {
+   "platform": "tiktok",
+   "id": "bf1",
+   "url": "https://www.tiktok.com/video/bf1",
+   "title": "Black Friday deals that are actually scams #blackfriday #moneytips",
+   "hashtags": [
+    "blackfriday",
+    "moneytips"
+   ]
+  },
+  {
+   "platform": "tiktok",
+   "id": "sh1",
+   "url": "https://www.tiktok.com/video/sh1",
+   "title": "POV: you start a side hustle in college #sidehustle #entrepreneur",
+   "hashtags": [
+    "sidehustle",
+    "entrepreneur"
+   ]
+  },
+  {
+   "platform": "tiktok",
+   "id": "ns1",
+   "url": "https://www.tiktok.com/video/ns1",
+   "title": "No-spend December challenge starts now #budgeting #nospendchallenge",
+   "hashtags": [
+    "budgeting",
+    "nospendchallenge"
+   ]
+  }
+ ],
+ "hashtags": [
+  {
+   "platform": "tiktok",
+   "tag": "blackfriday",
+   "rank": 3,
+   "posts": 812000
+  },
+  {
+   "platform": "tiktok",
+   "tag": "sidehustle",
+   "rank": 11,
+   "posts": 240000
+  },
+  {
+   "platform": "tiktok",
+   "tag": "budgeting",
+   "rank": 19,
+   "posts": 150000
+  },
+  {
+   "platform": "tiktok",
+   "tag": "moneytips",
+   "rank": 24,
+   "posts": 320000
+  },
+  {
+   "platform": "tiktok",
+   "tag": "loudbudgeting",
+   "rank": 31,
+   "posts": 41000
+  },
+  {
+   "platform": "tiktok",
+   "tag": "smallbusiness",
+   "rank": 37,
+   "posts": 210000
+  },
+  {
+   "platform": "tiktok",
+   "tag": "investing",
+   "rank": 45,
+   "posts": 98000
+  },
+  {
+   "platform": "tiktok",
+   "tag": "debtfree",
+   "rank": 58,
+   "posts": 65000
+  },
+  {
+   "platform": "tiktok",
+   "tag": "christmasgifts",
+   "rank": 5,
+   "posts": 500000
+  },
+  {
+   "platform": "tiktok",
+   "tag": "fyp",
+   "rank": 1,
+   "posts": 9000000
+  }
+ ]
+}
