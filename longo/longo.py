@@ -24,7 +24,8 @@ DATA, MEDIA = HERE / "data", HERE / "media"
 MODO = json.loads((HERE / "modo.json").read_text())
 CANAL = json.loads((HERE / "canal.json").read_text())      # tudo que é próprio do canal (tema, tom, textos fixos)
 W, H, FPS = 1920, 1080, 30
-WORDS_MIN, WORDS_MAX = 1300, 1750          # ~8,5 a 11 min na voz Michael (~160 palavras/min com pausas)
+WORDS_MIN, WORDS_MAX = CANAL.get("palavras", [1300, 1750])   # próprio do canal: depende da velocidade da voz
+# padrão          # ~8,5 a 11 min na voz Michael (~160 palavras/min com pausas)
 BANNED = CANAL.get("proibido", []) + ["free money", "get rich quick", "guaranteed return", "guaranteed profit", "risk-free", "risk free",
           "can't lose", "cannot lose", "double your money", "financial advice from", "100% safe"]
 STYLE = CANAL["estilo"]
@@ -308,7 +309,7 @@ def step_narracao(script: dict, m: Path) -> dict:
     if wav.exists() and meta.exists():
         return jload(meta)
     beats = flat_beats(script)
-    segs = [{"text": b["say"], "speed": 1.0, "pause_after": 0.75 if b["last"] else 0.28} for b in beats]
+    segs = [{"text": b["say"], "speed": CANAL.get("velocidade", 1.0), "pause_after": 0.75 if b["last"] else 0.28} for b in beats]
     py = os.environ.get("KOKORO_PYTHON", "")
     if py and Path(py).exists():
         cfg = m / "voz.cfg.json"
