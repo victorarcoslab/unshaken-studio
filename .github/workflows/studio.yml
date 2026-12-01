@@ -55,6 +55,7 @@ jobs:
           sudo mkdir -p /mnt/project-files && sudo ln -sfn "$GITHUB_WORKSPACE/estoico" /mnt/project-files/estoico
           echo "$ENV_FILES" | base64 -d | tar xz
           python nuvem/state.py restore
+          mkdir -p nuvem/data && cat */.env | sha256sum | cut -c1-12 > nuvem/data/env_fingerprint.txt   # private (goes into the encrypted state): tells which secret version ran
           if [ "${{ github.event_name }}" = schedule ] && [ "${{ steps.gate.outputs.mode }}" = daily ] \
              && [ "$(cat nuvem/data/last_daily.txt 2>/dev/null)" = "$(date -u +%F)" ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "daily already done today"; fi
       - uses: actions/cache/restore@v4

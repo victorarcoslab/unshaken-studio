@@ -40,6 +40,7 @@ jobs:
           if [ -z "$ENV_FILES" ]; then echo "::error::secret ENV_FILES is missing"; exit 1; fi
           echo "$ENV_FILES" | base64 -d | tar xz
           python nuvem/state.py restore
+          mkdir -p nuvem/data && cat */.env | sha256sum | cut -c1-12 > nuvem/data/env_fingerprint.txt   # private (goes into the encrypted state): tells which secret version ran
       - uses: actions/cache@v4
         if: steps.gate.outputs.skip != '1'
         with:
