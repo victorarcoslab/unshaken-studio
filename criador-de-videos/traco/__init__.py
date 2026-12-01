@@ -46,34 +46,81 @@ def _default_xs(n):
     return fixed[n] if n in fixed else [(-0.9 + 1.8 * i / (n - 1)) for i in range(n)]
 
 
+def _s(v):
+    """Whatever the LLM sent -> a plain lowercase string or None ({"type": "idea"}, ["idea"], 3 ...)."""
+    if isinstance(v, (list, tuple)):
+        v = v[0] if v else None
+    if isinstance(v, dict):
+        for k in ("type", "name", "id", "value", "kind", "fx", "text"):
+            if isinstance(v.get(k), str):
+                v = v[k]
+                break
+        else:
+            return None
+    if isinstance(v, bool) or v is None:
+        return None
+    if isinstance(v, (int, float)):
+        return str(v)
+    return v.strip().lower().replace(" ", "_").replace("-", "_") if isinstance(v, str) else None
+
+
+def _num(v):
+    if isinstance(v, bool):
+        return None
+    if isinstance(v, (int, float)):
+        return float(v)
+    try:
+        return float(v) if isinstance(v, str) else None
+    except ValueError:
+        return None
+
+
+def _list(v):
+    if v is None or v is False:
+        return []
+    return list(v) if isinstance(v, (list, tuple)) else [v]
+
+
+_ITEM_ALIAS = {"invoice": "paper", "bill": "paper", "contract": "paper", "receipt": "paper", "document": "paper",
+               "letter": "paper", "money": "cash", "bills": "cash", "coffee": "cup", "mug": "cup",
+               "credit_card": "card", "piggy_bank": "piggy", "keys": "key", "shopping_bag": "bag"}
+
+
 def normalize(beat):
-    """Fill defaults and clamp unknown values, so any beat renders."""
-    b = dict(beat or {})
-    b["scene"] = b.get("scene") if b.get("scene") in cenas.SCENES else "studio"
-    b["time"] = b.get("time") if b.get("time") in ("day", "sunset", "night") else "day"
-    b["framing"] = b.get("framing") if b.get("framing") in ("wide", "medium", "close") else "wide"
-    actors = [dict(a) for a in (b.get("actors") or [])][:4]
+    """Fill defaults, coerce types and drop unknown values, so ANY input renders (LLM output is not trusted)."""
+    b = dict(beat) if isinstance(beat, dict) else {}
+    sc, tm, fr = _s(b.get("scene")), _s(b.get("time")), _s(b.get("framing"))
+    b["scene"] = sc if sc in cenas.SCENES else "studio"
+    b["time"] = tm if tm in ("day", "sunset", "night") else "day"
+    b["framing"] = fr if fr in ("wide", "medium", "close") else "wide"
+    b["anchor"] = _s(b.get("anchor")) if _s(b.get("anchor")) in ("left", "right") else None
+    b["focus"] = b["focus"] if isinstance(b.get("focus"), str) else None
+    actors = []
+    for a in _list(b.get("actors"))[:4]:
+        if isinstance(a, str):
+            a = {"name": a}
+        if isinstance(a, dict):
+            actors.append(dict(a))
     xs = _default_xs(len(actors)) if actors else []
     for i, a in enumerate(actors):
-        a.setdefault("name", "Person %d" % (i + 1))
-        if a.get("pose") not in POSES:
-            a["pose"] = "stand"
-        if a.get("expr") not in EXPR:
-            a["expr"] = "neutral"
-        if not isinstance(a.get("x"), (int, float)):
-            a["x"] = xs[i]
-        a["x"] = max(-1.2, min(1.2, float(a["x"])))
-        f = a.get("facing")
-        if f in ("left", -1):
+        if not isinstance(a.get("name"), str) or not a["name"].strip():
+            a["name"] = "Person %d" % (i + 1)
+        pose, expr, item = _s(a.get("pose")), _s(a.get("expr")), _s(a.get("item"))
+        a["pose"] = pose if pose in POSES else "stand"
+        a["expr"] = expr if expr in EXPR else "neutral"
+        x = _num(a.get("x"))
+        a["x"] = max(-1.2, min(1.2, xs[i] if x is None else x))
+        f = _s(a.get("facing"))
+        if f in ("left", "-1", "-1.0"):
             a["facing"] = -1
-        elif f in ("right", 1):
+        elif f in ("right", "1", "1.0"):
             a["facing"] = 1
         else:
             a["facing"] = 1 if (a["x"] < 0 or (len(actors) == 1 and a["x"] == 0)) else -1
-        a["item"] = {"invoice": "paper", "bill": "paper", "contract": "paper", "receipt": "paper", "money": "cash",
-                     "coffee": "cup", "credit_card": "card"}.get(a.get("item"), a.get("item"))
-        if a.get("item") not in objetos.ITEMS:
-            a["item"] = None
+        item = _ITEM_ALIAS.get(item, item)
+        a["item"] = item if item in objetos.ITEMS else None
+        a["gender"] = _s(a.get("gender")) if _s(a.get("gender")) in ("m", "f") else None
+        a["seat"] = _s(a.get("seat")) or "chair"
         if a["item"] and a["pose"] in ("stand", "hips", "pockets", "crossed", "slump"):
             a["pose"] = "hold"
         if a["pose"] == "phone":
@@ -83,32 +130,40 @@ def normalize(beat):
     b["actors"] = actors
     props = []
     seated = any(POSES[a["pose"]].get("sit") for a in actors)
-    for p in (b.get("props") or [])[:4]:
-        if isinstance(p, str):
-            p = {"type": p}
-        if not isinstance(p, dict) or p.get("type") not in objetos.PROPS:
+    for p in _list(b.get("props"))[:6]:
+        t = _s(p)
+        if t not in objetos.PROPS or (seated and t in ("table", "chair")):
             continue
-        if seated and p["type"] in ("table", "chair"):
-            continue
-        p = dict(p)
-        if not isinstance(p.get("x"), (int, float)):
+        src = p if isinstance(p, dict) else {}
+        q = {"type": t, "front": src.get("front") is True, "flip": src.get("flip") is True}
+        if isinstance(src.get("color"), (list, tuple)) and len(src["color"]) >= 3 and \
+                all(_num(c) is not None for c in src["color"][:3]):
+            q["color"] = tuple(int(_num(c)) for c in src["color"][:3])
+        sc_ = _num(src.get("scale"))
+        q["scale"] = max(0.4, min(2.0, sc_)) if sc_ else 1.0
+        x = _num(src.get("x"))
+        if x is None:
             # free side of the frame: right first, then left, away from the actors
-            p["x"] = [1.0, -1.0, 0.45, -0.45][len(props) % 4] if actors else [0.0, -0.8, 0.8, 0.4][len(props) % 4]
-        props.append(p)
-    props = props[:2]
-    b["props"] = props
+            x = [1.0, -1.0, 0.45, -0.45][len(props) % 4] if actors else [0.0, -0.8, 0.8, 0.4][len(props) % 4]
+        q["x"] = max(-1.6, min(1.6, x))
+        props.append(q)
+    b["props"] = props[:2]
     lab = b.get("label")
-    if isinstance(lab, str):
-        lab = {"text": lab}
-    if lab and str(lab.get("text", "")).strip():
-        lab = dict(lab)
-        lab["text"] = str(lab["text"]).strip().upper()[:28]
-        if lab.get("style") not in LABEL_STYLES:
-            lab["style"] = "money" if "$" in lab["text"] else "yellow"
-        b["label"] = lab
+    if isinstance(lab, (str, int, float)) and not isinstance(lab, bool):
+        lab = {"text": str(lab)}
+    if isinstance(lab, dict) and isinstance(lab.get("text"), (str, int, float)) and str(lab["text"]).strip():
+        st = _s(lab.get("style"))
+        txt = str(lab["text"]).strip().upper()[:28]
+        b["label"] = {"text": txt, "style": st if st in LABEL_STYLES else ("money" if "$" in txt else "yellow")}
     else:
         b["label"] = None
-    b["fx"] = [f for f in (b.get("fx") or []) if f in FX][:3]
+    fx = []
+    for f in _list(b.get("fx")):
+        f = _s(f)
+        if f in FX and f not in fx:
+            fx.append(f)
+    b["fx"] = fx[:3]
+    b["foreground"] = b.get("foreground") is not False
     return b
 
 
@@ -375,7 +430,7 @@ def render(beat, W, H, characters=None, seed=0):
     gw = G(canvas, ow=5, ink=INK)
     order = sorted(actors, key=lambda a: (a is focus, a["wx"]))
     for a in order:
-        if POSES[a["pose"]].get("sit") and a.get("seat", "chair") != "none":
+        if POSES[a["pose"]].get("sit") and a.get("seat") != "none":
             objetos.chair(gw, a["wx"] - 30 * a["facing"], gy, a["sc"] * 1.0, facing=a["facing"])
     for a in order:
         draw_actor(canvas, a["wx"], gy, a["look"], a["pose"], a["expr"], a["facing"], ACTOR_SCALE,

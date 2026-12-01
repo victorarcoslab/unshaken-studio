@@ -328,14 +328,20 @@ def direct(beats, characters, ask_json=None, chunk=30, log=None, genders=None):
                             if isinstance(cm, dict) and _short(str(cm.get("name", ""))) == _short(n) and \
                                     cm.get("gender") in ("m", "f"):
                                 genders.setdefault(n, cm["gender"])
-                for r in rows:
+                for r in rows if isinstance(rows, list) else []:
+                    if not isinstance(r, dict):
+                        continue
                     i = r.get("i")
+                    if isinstance(i, str) and i.strip().isdigit():
+                        i = int(i)
+                    if not isinstance(r.get("actors"), list):
+                        continue
                     if isinstance(i, int) and 0 <= i < len(beats) and r.get("actors"):
                         ok = []
                         for x in r["actors"]:
                             if not isinstance(x, dict):
                                 continue
-                            xn = str(x.get("name", "")).lower()
+                            xn = str(x.get("name") or "").lower()
                             for n in names:
                                 if xn == n.lower() or _short(xn) == _short(n):
                                     x["name"] = n

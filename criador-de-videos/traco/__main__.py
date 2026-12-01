@@ -41,6 +41,18 @@ def selftest():
     render({}, 320, 180)
     render({"scene": "nope", "actors": [{"pose": "nope", "expr": "nope", "item": "nope"}], "props": ["nope"],
             "fx": ["nope"], "label": {"text": ""}}, 320, 180)
+    # hostile input, as an LLM may send it: wrong types everywhere must still render
+    bad = [None, [], "x", 7, {"actors": "Marco"}, {"actors": [None, 3, "Lena", {"name": None, "pose": {"type": "run"},
+           "expr": ["joy"], "item": {"name": "cash"}, "x": "0.4", "facing": {"a": 1}}]},
+           {"scene": {"name": "bank"}, "time": 5, "framing": ["close"], "fx": [{"type": "idea"}, {"x": 1}, ["storm"], 3, None],
+            "props": [{"type": {"type": "car"}, "x": "left", "scale": "big"}, None, 4, ["safe"], {"type": "atm", "x": "0.5"}],
+            "label": {"text": 12000, "style": {"s": 1}}, "focus": {"n": 1}, "anchor": 3,
+            "actors": [{"name": "A", "pose": None, "expr": 1, "seat": []}]},
+           {"fx": "idea", "props": "car", "label": 450000, "actors": {"name": "A"}}, {"label": ["x"], "fx": {"type": "shine"}}]
+    for x in bad:
+        render(x, 320, 180)
+        render(x, 180, 320)
+        n += 2
     print("selftest ok: %d stills in %.1fs" % (n, time.time() - t))
 
 
