@@ -168,6 +168,7 @@ def ttfill():
     for day in [d.strip() for d in os.environ.get("TTFILL_DAYS", "").split(",") if d.strip()]:
         for c in (agent.AG / "criador-de-videos/data/claims").glob(f"{day}*"):
             c.unlink(missing_ok=True)
+        (agent.AG / f"publicador/tiktok-manual/{day}/kit.json").unlink(missing_ok=True)   # kit manual de quando não havia conta
         produce(day)
         step("revisor", agent.revisor)
         publish(day)

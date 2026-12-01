@@ -214,7 +214,7 @@ they are spoken is not needed: write $4,200 and 12%); "scene" = what the still i
 drawable: who (by name), doing what, where, with which object and facial expression, max 30 words, no text in
 the picture; "label" = optional short on-screen figure or phrase (max 4 words, e.g. "$4,200 debt"), only when a
 number or key term is spoken, else "". Vary places and actions: never two beats in a row with the same scene.
-Each chapter has about {per} words (9 to 11 beats)."""
+Each chapter has {int(per * 1.12)} to {int(per * 1.25)} words (10 to 12 beats); count them, shorter chapters are rejected."""
     chapters, prev = [], ""
     groups = [[-1, 0, 1, 2], [3, 4], [5, 6]] if not teste else [[-1, 0, 1]]
     for g in groups:
