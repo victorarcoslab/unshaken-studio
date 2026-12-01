@@ -192,7 +192,7 @@ Recent titles on the channel, including shorts (avoid the same story or angle):
 Answer JSON: {{"topic": "the core idea in 6-10 words", "title": "YouTube title, max 65 chars, curiosity + clear
 benefit, no clickbait lies, no ALL CAPS words", "premise": "3 sentences", "characters": [{{"name": "...",
 "look": "one visual trait that makes this stick figure recognisable, e.g. red scarf, round glasses"}}]
-(1 to 3 characters, the first is the protagonist), "numbers": "the key figures of the story with the math",
+(1 to 3 characters, the first is the protagonist), "numbers": "a month-by-month or step-by-step ledger of every figure the story will mention, with running balances, so that all of it adds up exactly",
 "hook": "what the cold open shows and says", "chapters": [{{"title": "max 5 words", "goal": "what happens and
 what the viewer learns", "open_loop": "the question left hanging"}}]}}""", temperature=1.0)
         clash = too_similar(outline.get("title", ""), olds) or too_similar(outline.get("topic", ""), [h.get("topic", "") for h in hist])
@@ -230,17 +230,28 @@ Keep continuity with the story so far, do not recap it. {'The last chapter ends 
 {fb}
 Answer JSON: {{"parts": [{{"title": "HOOK or the chapter title", "beats": [{{"say": "...", "scene": "...", "label": ""}}]}}]}}""", temperature=0.9)
             parts = part.get("parts", [])
+            for p in parts:                              # beat vazio some; frase curtinha ("Let's go back.") junta no beat anterior
+                merged = []
+                for b in p.get("beats", []):
+                    say = str(b.get("say", "")).strip()
+                    if not say:
+                        continue
+                    if len(say.split()) < 8 and merged and len(merged[-1]["say"].split()) + len(say.split()) <= 36:
+                        merged[-1]["say"] += " " + say
+                    else:
+                        merged.append({**b, "say": say})
+                p["beats"] = merged
             problems = []
             if len(parts) != len(g):
                 problems.append(f"expected {len(g)} parts, got {len(parts)}")
             for p, i in zip(parts, g):
                 wc = sum(len(b.get("say", "").split()) for b in p.get("beats", []))
-                lo, hi = (45, 110) if i < 0 else (per * 0.72, per * 1.3)
+                lo, hi = (35, 120) if i < 0 else (per * 0.66, per * 1.35)
                 if not lo <= wc <= hi:
                     problems.append(f'part "{p.get("title")}" has {wc} words, needs {int(lo)} to {int(hi)}')
                 for b in p.get("beats", []):
                     n = len(b.get("say", "").split())
-                    if n < 8 or n > 38 or not b.get("scene"):
+                    if n < 5 or n > 38 or not b.get("scene"):
                         problems.append(f'beat "{b.get("say", "")[:40]}" has {n} words or no scene (16 to 26 words each)')
                     low = b.get("say", "").lower()
                     problems += [f'forbidden phrase "{x}"' for x in BANNED if x in low]
@@ -257,7 +268,7 @@ Answer JSON: {{"parts": [{{"title": "HOOK or the chapter title", "beats": [{{"sa
         numbered = [f"{ci}.{bi} {b['say']}" for ci, c in enumerate(chapters) for bi, b in enumerate(c["beats"])]
         rev = ask_json("You are a meticulous fact, logic and math checker for a YouTube channel.", f"""Check this narration line by line.
 Planned figures: {outline.get('numbers')}\nLines (chapter.beat text):\n""" + "\n".join(numbered) + """\n
-Find ONLY real errors: arithmetic that does not add up, figures that contradict an earlier line, a character or
+First rebuild the money ledger yourself: starting amount, every income and cost in order, running balance after each line that mentions a figure. Then find ONLY real errors: a balance or total that your ledger does not reproduce, costs that exceed the money available without the story saying where it came from, arithmetic that does not add up, figures that contradict an earlier line, a character or
 fact that changes without explanation, a forbidden promise of returns. For each, rewrite the line so the story
 stays the same but is correct (same length, 16 to 26 words).
 Answer JSON: {"fixes": [{"id": "chapter.beat", "problem": "...", "say": "corrected line"}]} (empty list if all good)""", temperature=0.2)
@@ -384,6 +395,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     path.write_text(ass)
 
 
+_CTX: dict = {}
 MOVES = ["in", "left", "out", "right", "in_tl", "out_br"]
 
 
@@ -411,8 +423,10 @@ def step_montagem(script: dict, voz: dict, m: Path) -> Path:
     ends = starts[1:] + [total]
     stills = m / "stills"; stills.mkdir(exist_ok=True)
     t = time.time()
-    ctx = {"script": script, "dir": stills, "size": (W, H)}
-    visual.prepare(ctx)
+    ctx = {"script": script, "dir": stills, "size": (W, H), "log": log}
+    _CTX.update(ctx)
+    if any(not (stills / f"{i:03d}.jpg").exists() for i in range(len(beats))):
+        visual.prepare(ctx); _CTX.update(ctx)
     for i, b in enumerate(beats):
         p = stills / f"{i:03d}.jpg"
         if not p.exists():
@@ -495,9 +509,14 @@ def step_capa(script: dict, seo: dict, m: Path) -> Path:
     beats = flat_beats(script)
     key = " ".join(seo.get("thumb_beat", "").lower().split()[:5])
     idx = next((i for i, b in enumerate(beats) if key and key in b["say"].lower()), 0)
-    ctx = {"script": script, "dir": m / "stills", "size": (1280, 720)}
-    base = visual.render_thumb({**beats[idx], "index": idx}, ctx, m / "stills" / f"{idx:03d}.jpg") if hasattr(visual, "render_thumb") else None
-    im = (base or Image.open(m / "stills" / f"{idx:03d}.jpg")).convert("RGB").resize((1280, 720))
+    src = m / "stills" / f"{idx:03d}.jpg"
+    if hasattr(visual, "render_thumb"):                 # o motor desenha uma base própria para a capa (sem rótulo)
+        try:
+            visual.render_thumb({**beats[idx], "index": idx}, {**_CTX, "script": script, "dir": m / "stills", "size": (1280, 720)}, m / "capa_base.jpg")
+            src = m / "capa_base.jpg"
+        except Exception as e:
+            log("capa: base do motor falhou, usando a imagem do beat:", type(e).__name__, e)
+    im = Image.open(src).convert("RGB").resize((1280, 720))
     im = ImageEnhance.Color(im).enhance(1.15)
     dr = ImageDraw.Draw(im)
     text = seo["thumb_text"].upper()

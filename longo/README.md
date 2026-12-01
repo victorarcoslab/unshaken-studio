@@ -1,4 +1,4 @@
-> CANAL ESTOICO (Unshaken Tales): cópia de `longo/` do ramo claude/project-thread-vyitig do private-studio (commit ff80216, 2026-12-01).
+> CANAL ESTOICO (Unshaken Tales): cópia de `longo/` do ramo claude/project-thread-vyitig do private-studio (commit 02d7ad8, 2026-12-01; motor_traco.py aqui é próprio: usa criador-de-videos/traco e tem reserva por regras).
 > Só `canal.json` é deste canal. Para atualizar: copiar a pasta de novo, menos `canal.json`, `modo.json` e `data/`.
 > No repositório público roda por `.github/workflows/long.yml` (de `nuvem/workflow.long.public.yml`), com o estado criptografado do canal.
 
