@@ -100,6 +100,7 @@ def publish(day: str):
 
 
 def drawer(n: int = 1):
+    step("collect", lambda: sh(["trend_hunter.py", "collect"], "cacador-de-tendencias"))
     for _ in range(n):
         _, d = sh(["buffer.py", "drawer-next"], ".")
         d = d.strip().splitlines()[0] if d.strip() else ""

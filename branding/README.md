@@ -1,5 +1,5 @@
 # Branding — Unshaken Tales (canal de estoicismo)
-- Nome: **Unshaken Tales**. Handles, em ordem de preferência: YouTube @UnshakenTales, @UnshakenTalesHQ, @UnshakenTalesTV. TikTok @unshakentales, @unshakentales.tv, @unshakentaleshq.
+- Nome: **Unshaken Tales**. Handle no YouTube: @unshakentaleshq (definido em 2026-12-01). Sugestões antigas: @UnshakenTales, @UnshakenTalesHQ, @UnshakenTalesTV. TikTok @unshakentales, @unshakentales.tv, @unshakentaleshq.
 - Conceito: histórias curtas de gente comum em momentos difíceis (chefe difícil, término, dívida, ansiedade), resolvidas com UM princípio estoico. Nunca canal de frases/estátuas.
 - perfil-oficial.png: 1000x1000, seguro para recorte circular. banner-youtube.png: 2560x1440, texto na área segura.
 - Paleta: teal #1F4E5F, contorno #22303C, creme #F4EBD8, ouro #E3B23C, faixa #B5473C, raio #FFD84D. Fonte Montserrat Black.

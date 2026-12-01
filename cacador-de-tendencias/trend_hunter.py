@@ -229,8 +229,8 @@ def select(use_claude: bool = False, pub_date: str | None = None) -> DailyHandof
 
 def _signals_for_prompt():
     snaps = load_recent_snapshots()
-    if not snaps:
-        sys.exit("nenhuma coleta nas últimas 24h; rode `collect` antes")
+    if not snaps:      # canal estoico: nicho evergreen, segue sem sinais
+        return [], [], [], {"youtube": "no data collected", "tiktok": "no data collected"}
     ranked, vids, status = aggregate(snaps)
     top_videos = [{"platform": v.platform, "url": v.url, "title": v.title, "views": v.views,
                    "views_per_hour": v.views_per_hour, "engagement_rate": v.engagement_rate,
