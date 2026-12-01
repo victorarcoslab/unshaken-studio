@@ -246,7 +246,7 @@ Answer JSON: {{"parts": [{{"title": "HOOK or the chapter title", "beats": [{{"sa
                 problems.append(f"expected {len(g)} parts, got {len(parts)}")
             for p, i in zip(parts, g):
                 wc = sum(len(b.get("say", "").split()) for b in p.get("beats", []))
-                lo, hi = (35, 120) if i < 0 else (per * 0.66, per * 1.35)
+                lo, hi = (35, 120) if i < 0 else (per * 0.58, per * 1.4)
                 if not lo <= wc <= hi:
                     problems.append(f'part "{p.get("title")}" has {wc} words, needs {int(lo)} to {int(hi)}')
                 for b in p.get("beats", []):

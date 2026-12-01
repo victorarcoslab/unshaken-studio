@@ -473,7 +473,7 @@ def check_anim_standard(c: Ctx) -> list[dict]:
     if c.vitem.get("engine") not in ("anim2d", "toon", "traco"):
         return out
     m = anim_metrics(c.vjson.get("shot_list") or [])
-    need_g = max(3, round(m["shots"] * 0.2))
+    need_g = 1   # canal de histórias: quase não há contas; basta um rótulo/gráfico quando houver número
     out.append(R("explica com gráficos", m["graphics"] >= need_g,
                  f"{m['graphics']} gráficos animados em {m['shots']} tomadas (mín. {need_g}): cada número/conta/comparação "
                  "falado precisa aparecer como counter/equation/bars/compare/checklist/stamp", fix="replan"))
