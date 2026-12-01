@@ -5,7 +5,40 @@ import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().par
 from traco import motor_traco as _mt
 from traco.auto import beat_from_text as _rules
 
-NAME, DRAWS_LABELS, prepare = _mt.NAME, _mt.DRAWS_LABELS, _mt.prepare
+NAME, DRAWS_LABELS = _mt.NAME, _mt.DRAWS_LABELS
+
+
+def _flat(v):
+    """Gemini às vezes devolve {"type": "idea"} onde o desenhista espera "idea"."""
+    if isinstance(v, dict):
+        for k in ("type", "name", "value", "id"):
+            if isinstance(v.get(k), str):
+                return v[k]
+        return next((x for x in v.values() if isinstance(x, str)), None)
+    return v
+
+
+def _clean(b):
+    if not isinstance(b, dict):
+        return b
+    for k in ("scene", "time", "framing"):
+        b[k] = _flat(b.get(k))
+    fx = b.get("fx") or []
+    b["fx"] = [f for f in (_flat(x) for x in (fx if isinstance(fx, list) else [fx])) if isinstance(f, str)]
+    pr = b.get("props") or []
+    b["props"] = [x if isinstance(x, dict) and isinstance(x.get("type"), str) else {"type": _flat(x)}
+                  for x in (pr if isinstance(pr, list) else [pr]) if _flat(x)]
+    for a in b.get("actors") or []:
+        if isinstance(a, dict):
+            for k in ("pose", "expr", "item", "facing"):
+                if k in a:
+                    a[k] = _flat(a[k])
+    return b
+
+
+def prepare(ctx):
+    _mt.prepare(ctx)
+    ctx["traco_plan"] = [_clean(b) for b in (ctx.get("traco_plan") or [])]
 
 
 def _safe(fn, beat, ctx, out_path):
