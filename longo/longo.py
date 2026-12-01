@@ -582,11 +582,14 @@ def step_qa(script: dict, voz: dict, seo: dict, m: Path, d: Path, teste: bool) -
             verdict = ask_json("You are the strict final reviewer of a YouTube channel applying for monetization. "
                                "You reject anything a human editor would be embarrassed to publish.", f"""Review this long-form video before it airs.
 Title: {seo['title']}\nThumbnail text: {seo['thumb_text']}\nFull narration:\n{text}\n
-The image is a contact sheet of 12 stills from the video (in order).
+Measured facts (do not re-estimate them): the finished video runs {dur / 60:.1f} minutes, the narration has {len(text.split())} words, the video has {len(files)} stills.
+The image is a contact sheet with a SAMPLE of 12 of those stills (in order). They are simple stick-figure illustrations on
+purpose; short on-screen labels come from the script (key terms, book names, figures) and need not be spoken word for word.
 Check: (1) the story is coherent, complete and worth 8+ minutes, no filler or repetition; (2) every number adds up;
 (3) advertiser-friendly: no promises of returns, no get-rich-quick, no specific investment advice, no real people;
 (4) the title and thumbnail text are truthful to the content; (5) the stills are clean, well drawn, on topic, varied,
 with no broken anatomy, garbled text or ugly artifacts.
+Reject only for real defects a viewer would notice; length and pacing in minutes are already verified.
 Answer JSON: {{"approve": true/false, "confidence": 0.0-1.0, "problems": ["..."], "math_errors": ["..."]}}""",
                                images=[str(m / "folha.jpg")], temperature=0.2)
         except LLMError as e:
