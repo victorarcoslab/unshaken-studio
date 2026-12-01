@@ -11,6 +11,7 @@ on:
     inputs:
       mode: {description: "daily | drawer | tick | revisor", default: drawer}
       dry_run: {description: "1 = publish nothing", default: "1"}
+      days: {description: "ttfill only: dates, comma separated", default: ""}
 
 concurrency: {group: studio, cancel-in-progress: false}
 permissions: {contents: write}
@@ -45,7 +46,7 @@ jobs:
           PUB=$(python3 -c "import json;print(int(json.load(open('nuvem/modo.json'))['publicar']))")
           if [ "${{ github.event_name }}" = schedule ] && [ "$ATIVO" != 1 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "off"; fi
           if [ "$PUB" != 1 ]; then echo "DRY_RUN=1" >> "$GITHUB_ENV"; fi
-          if [ "$M" = daily ] || [ "$M" = revisor ]; then echo "heavy=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "$M" = daily ] || [ "$M" = revisor ] || [ "$M" = ttfill ]; then echo "heavy=1" >> "$GITHUB_OUTPUT"; fi
       - name: secrets and state
         if: steps.gate.outputs.skip != '1'
         id: st
@@ -92,6 +93,8 @@ jobs:
           fi
       - name: pipeline
         if: steps.gate.outputs.skip != '1' && steps.st.outputs.skip != '1'
+        env:
+          TTFILL_DAYS: ${{ inputs.days }}
         run: |
           mkdir -p nuvem/data/logs
           LOG="nuvem/data/logs/$(date -u +%FT%H%MZ)-${{ steps.gate.outputs.mode }}.log"

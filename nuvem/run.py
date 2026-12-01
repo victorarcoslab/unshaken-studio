@@ -162,6 +162,18 @@ def restyle(day: str):
     sh(["status.py"], "escritorio")
 
 
+def ttfill():
+    """Dias já agendados no YouTube antes de o TikTok existir: refaz a mídia que a nuvem descartou (mesmo roteiro e plano),
+    passa de novo por QA e Revisor e agenda só o que falta (o YouTube já agendado é pulado pelo Publicador)."""
+    for day in [d.strip() for d in os.environ.get("TTFILL_DAYS", "").split(",") if d.strip()]:
+        for c in (agent.AG / "criador-de-videos/data/claims").glob(f"{day}*"):
+            c.unlink(missing_ok=True)
+        produce(day)
+        step("revisor", agent.revisor)
+        publish(day)
+    step("buffer", lambda: sh(["buffer.py"], "."))
+
+
 def tick():
     step("collect", lambda: sh(["trend_hunter.py", "collect"], "cacador-de-tendencias"))
     if not DRY:
@@ -173,4 +185,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "restyle":
         restyle(sys.argv[2])
     else:
-        {"daily": daily, "drawer": drawer, "tick": tick, "revisor": lambda: step("revisor", agent.revisor)}[sys.argv[1]]()
+        {"daily": daily, "drawer": drawer, "tick": tick, "ttfill": ttfill, "revisor": lambda: step("revisor", agent.revisor)}[sys.argv[1]]()
