@@ -8,6 +8,7 @@ on:
     inputs:
       date: {description: "YYYY-MM-DD (empty = next missing)", default: ""}
       teste: {description: "1 = short test, never published", default: "1"}
+      mover: {description: "FROM,TO: free a date whose video aired early", default: ""}
 
 concurrency: {group: studio, cancel-in-progress: false}   # same group as studio.yml: one run at a time (shared state)
 permissions: {contents: write}
@@ -73,6 +74,7 @@ jobs:
           ARGS=""
           [ -n "${{ inputs.date }}" ] && ARGS="$ARGS --date ${{ inputs.date }}"
           [ "${{ inputs.teste }}" = "1" ] && ARGS="$ARGS --teste"
+          [ -n "${{ inputs.mover }}" ] && ARGS="--mover ${{ inputs.mover }}"
           mkdir -p nuvem/data/logs
           LOG="nuvem/data/logs/$(date -u +%FT%H%MZ)-long.log"
           set +e

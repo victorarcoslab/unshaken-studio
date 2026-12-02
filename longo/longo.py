@@ -488,6 +488,10 @@ will learn. No hashtags, no links, no timestamps.", "tags": ["12 to 18 search ph
 "hashtags": ["3 hashtags without #"], "thumb_text": "2 to 4 words, a punchy number or tension, different words
 from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)"}}""", temperature=0.7)
     title = seo.get("title", script["title"]).strip()
+    if title == title.lower():                 # o Gemini às vezes devolve tudo em minúsculas
+        small = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "as"}
+        ws = title.split()
+        title = " ".join(w if (i and w in small) else w[:1].upper() + w[1:] for i, w in enumerate(ws))
     if len(title) > 70 or too_similar(title, [h["title"] for h in history()]):
         title = script["title"][:70]
     ch = chapters_list(script, voz)
@@ -601,6 +605,24 @@ Answer JSON: {{"approve": true/false, "confidence": 0.0-1.0, "problems": ["..."]
     return res
 
 
+def mover(de: str, para: str) -> int:
+    """Um vídeo agendado para `de` foi ao ar antes (publicado à mão): libera a data para outro vídeo."""
+    hist = history()
+    if any(h["date"] == para for h in hist) or (DATA / para).exists() and any((DATA / para).iterdir()):
+        log(f"mover: {para} já está ocupada"); return 1
+    hit = [h for h in hist if h["date"] == de]
+    if not hit:
+        log(f"mover: nada em {de}"); return 1
+    hit[0]["date"] = para
+    hit[0]["publish_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    jsave(DATA / "historico.json", hist)
+    if (DATA / para).exists():
+        (DATA / para).rmdir()
+    if (DATA / de).exists():
+        (DATA / de).rename(DATA / para)
+    log(f"mover: {de} -> {para}"); return 0
+
+
 # ---------------------------------------------------------------- rodada
 def next_date() -> str | None:
     done = {h["date"] for h in history()}
@@ -666,7 +688,10 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["run"])
     ap.add_argument("--date")
     ap.add_argument("--teste", action="store_true")
+    ap.add_argument("--mover", default="", help="DE,PARA: muda a data de um vídeo já publicado")
     a = ap.parse_args()
     if not MODO.get("ativo") and not a.date and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
         log("desligado em longo/modo.json"); sys.exit(0)
+    if a.mover:
+        sys.exit(mover(*a.mover.split(",")))
     sys.exit(run(a.date, a.teste))
