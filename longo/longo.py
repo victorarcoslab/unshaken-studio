@@ -108,6 +108,58 @@ def channel_titles() -> list[str]:
         return []
 
 
+def _iso_dur(s: str) -> int:
+    m = re.fullmatch(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", s or "")
+    return sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
+
+
+def short_vencedor(hist: list[dict]) -> dict | None:
+    """Método das 4.000 horas, item 5: um Short do canal dos últimos 7 dias com views >= 3x a mediana dos últimos 30
+    Shorts públicos vira a semente do próximo longo (mesma pergunta no título e na capa). Sem vencedor: None."""
+    try:
+        ch = requests.get(f"{API}/channels", params={"part": "contentDetails", "mine": "true"}, headers=yt_headers(), timeout=30).json()
+        pl = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        ids, tok = [], None
+        for _ in range(3):
+            r = requests.get(f"{API}/playlistItems", headers=yt_headers(), timeout=30, params={
+                "part": "contentDetails", "playlistId": pl, "maxResults": 50, **({"pageToken": tok} if tok else {})}).json()
+            ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+            tok = r.get("nextPageToken")
+            if not tok:
+                break
+        vids = []
+        for k in range(0, len(ids), 50):
+            vids += requests.get(f"{API}/videos", headers=yt_headers(), timeout=30, params={
+                "part": "snippet,statistics,contentDetails,status", "id": ",".join(ids[k:k + 50])}).json().get("items", [])
+        now = datetime.now(timezone.utc)
+        shorts = sorted((v for v in vids if v["status"].get("privacyStatus") == "public"
+                         and 0 < _iso_dur(v["contentDetails"].get("duration", "")) <= 180),
+                        key=lambda v: v["snippet"]["publishedAt"], reverse=True)[:30]
+        if len(shorts) < 10:
+            return None
+        views = sorted(int(v["statistics"].get("viewCount", 0)) for v in shorts)
+        med = (views[len(views) // 2] + views[(len(views) - 1) // 2]) / 2
+        used = {h.get("origem_short") for h in hist}
+        cands = [v for v in shorts if v["id"] not in used
+                 and int(v["statistics"].get("viewCount", 0)) >= max(3 * med, 500)      # piso: 3x de quase nada não é sinal
+                 and now - datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00")) <= timedelta(days=7)]
+        if not cands:
+            return None
+        v = max(cands, key=lambda v: int(v["statistics"].get("viewCount", 0)))
+        seed = {"id": v["id"], "title": v["snippet"]["title"], "views": int(v["statistics"]["viewCount"]), "median": med,
+                "mold": "", "script": v["snippet"].get("description", "")[:600]}
+        key = _tokens(seed["title"])
+        for f in sorted((HERE.parent / "roteirista" / "data" / "scripts").glob("*.json"), reverse=True)[:40]:   # roteiro do Short, se este repositório o tiver
+            for sc in jload(f, {}).get("scripts", []):
+                t = _tokens(sc.get("title", ""))
+                if t and key and len(t & key) / len(t | key) >= 0.8:
+                    seed.update(mold=sc.get("mold", ""), script=str(sc.get("full_voiceover", ""))[:1800])
+        return seed
+    except Exception as e:
+        log("short vencedor: sem dados:", type(e).__name__)
+        return None
+
+
 def yt_upload(video: Path, title: str, description: str, tags: list[str], publish_at: datetime) -> str:
     body = {"snippet": {"title": title[:100], "description": description[:5000], "tags": tags, "categoryId": "27",
                         "defaultLanguage": "en-US", "defaultAudioLanguage": "en-US"},
@@ -183,6 +235,17 @@ def step_roteiro(day: str, d: Path, teste: bool) -> dict:
     hist = history()
     olds = [h["title"] for h in hist] + channel_titles()
     n_ch = 2 if teste else 7
+    seed = None if teste else short_vencedor(hist)
+    seed_txt = ""
+    if seed:
+        log(f"semente: Short {seed['id']} '{seed['title']}' com {seed['views']} views (mediana {seed['median']:.0f})")
+        olds = [o for o in olds if not too_similar(seed["title"], [o])]
+        seed_txt = f"""THIS video grows from the channel's best recent Short, which viewers already proved they want.
+Short title: "{seed['title']}"{' (format: ' + seed['mold'] + ')' if seed['mold'] else ''}
+Short narration: {seed['script']}
+Keep the SAME question or claim in the long title (same key words), the same protagonist and situation, and the same
+structure stretched out: more time jumps, more reversals, deeper consequences. The cold open starts by saying the
+title sentence itself. Do not just repeat the Short: it becomes the first act."""
     feedback = ""
     for attempt in range(3):
         outline = ask_json(STYLE, f"""Plan ONE long-form video (8 to 10 minutes) for {day}.
@@ -194,6 +257,7 @@ payoff and a clear takeaway. Long-form topics already used on this channel (neve
 {json.dumps([h.get('topic') or h['title'] for h in hist][-60:])}
 Recent titles on the channel, including shorts (avoid the same story or angle):
 {json.dumps(olds[:120])}
+{seed_txt}
 {feedback}
 Answer JSON: {{"topic": "the core idea in 6-10 words", "title": "YouTube title, max 65 chars, curiosity + clear
 benefit, no clickbait lies, no ALL CAPS words", "premise": "3 sentences", "characters": [{{"name": "...",
@@ -295,6 +359,8 @@ Answer JSON: {"fixes": [{"id": "chapter.beat", "problem": "...", "say": "correct
         raise RuntimeError(f"roteiro com {words} palavras, fora de {WORDS_MIN}-{WORDS_MAX}")
     script = {"date": day, **{k: outline.get(k) for k in ("topic", "title", "premise", "characters", "numbers")},
               "words": words, "chapters": chapters}
+    if seed:
+        script["origem_short"] = {k: seed[k] for k in ("id", "title", "views", "median", "mold")}
     jsave(out, script)
     log(f"roteiro: {outline['title']!r}, {words} palavras, {sum(len(c['beats']) for c in chapters)} beats")
     return script
@@ -480,8 +546,12 @@ def step_seo(script: dict, voz: dict, d: Path) -> dict:
     out = d / "seo.json"
     if out.exists():
         return jload(out)
+    seed_rule = ""
+    if script.get("origem_short"):
+        seed_rule = (f"\nThis video extends the Short \"{script['origem_short']['title']}\": the title and the thumbnail text must "
+                     "keep that same question or claim (same key words), so viewers of the Short recognise it.")
     seo = ask_json(STYLE, f"""Write the YouTube metadata for this long-form video.
-Title idea: {script['title']}\nPremise: {script['premise']}\nChapters: {[c['title'] for c in script['chapters']]}
+Title idea: {script['title']}{seed_rule}\nPremise: {script['premise']}\nChapters: {[c['title'] for c in script['chapters']]}
 Answer JSON: {{"title": "max 65 characters, curiosity + clear benefit, truthful, at most one capitalised word",
 "description": "2 short paragraphs: first sentence repeats the promise with the main keyword, then what the viewer
 will learn. No hashtags, no links, no timestamps.", "tags": ["12 to 18 search phrases people type, lower case"],
@@ -691,6 +761,8 @@ def run(day: str | None, teste: bool):
         if publish and visual.NAME not in MODO.get("motores_aprovados", []):
             alert(day, "publicar", f"motor visual '{visual.NAME}' não está aprovado para ir ao ar (modo.json)"); publish = False
         entry = {"date": day, "title": seo["title"], "topic": script["topic"], "duration": qa["duration"], "motor": visual.NAME}
+        if script.get("origem_short"):
+            entry["origem_short"] = script["origem_short"]["id"]
         if publish:
             step = "publicar"
             when = datetime.fromisoformat(day).replace(hour=int(MODO.get("hora_utc", 20)), tzinfo=timezone.utc)
