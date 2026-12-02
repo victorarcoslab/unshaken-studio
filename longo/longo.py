@@ -9,7 +9,7 @@ Tudo fica em longo/data/<data>/ (JSON, vai para o git) e longo/media/<data>/ (m�
 Liga/desliga em longo/modo.json. Nada é publicado se o QA reprovar ou se o motor visual não estiver aprovado.
 """
 from __future__ import annotations
-import argparse, hashlib, json, os, re, subprocess, sys, time, wave
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, time, wave
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -505,7 +505,7 @@ from the title", "thumb_beat": "the 'say' text of the single most visual, dramat
         t = str(t).strip().lower()
         if t and n + len(t) + 1 <= 450:
             tags.append(t); n += len(t) + 1
-    res = {"title": title, "description": desc, "tags": tags, "thumb_text": str(seo.get("thumb_text", ""))[:28],
+    res = {"title": title, "description": desc, "tags": tags, "thumb_text": _cut(str(seo.get("thumb_text", "")), 28),
            "thumb_beat": seo.get("thumb_beat", ""), "chapters": ch}
     jsave(out, res)
     return res
@@ -605,6 +605,23 @@ Answer JSON: {{"approve": true/false, "confidence": 0.0-1.0, "problems": ["..."]
     return res
 
 
+def _cut(t: str, n: int) -> str:
+    """Corta em palavra inteira (texto da capa cortado no meio foi reprovado pelo revisor)."""
+    t = " ".join(t.split())
+    while len(t) > n and " " in t:
+        t = t.rsplit(" ", 1)[0]
+    return t[:n]
+
+
+def refazer(day: str) -> int:
+    """Tira a data do histórico para o vídeo ser montado e enviado de novo (o roteiro fica)."""
+    jsave(DATA / "historico.json", [h for h in history() if h["date"] != day])
+    for f in ("qa.json", "pronto.json", "seo.json"):
+        (DATA / day / f).unlink(missing_ok=True)
+    shutil.rmtree(MEDIA / day, ignore_errors=True)
+    log(f"refazer: {day} liberado"); return 0
+
+
 def mover(de: str, para: str) -> int:
     """Um vídeo agendado para `de` foi ao ar antes (publicado à mão): libera a data para outro vídeo."""
     hist = history()
@@ -620,6 +637,9 @@ def mover(de: str, para: str) -> int:
         (DATA / para).rmdir()
     if (DATA / de).exists():
         (DATA / de).rename(DATA / para)
+    shutil.rmtree(MEDIA / para, ignore_errors=True)
+    if (MEDIA / de).exists():
+        (MEDIA / de).rename(MEDIA / para)
     log(f"mover: {de} -> {para}"); return 0
 
 
@@ -644,6 +664,14 @@ def run(day: str | None, teste: bool):
     step = "início"
     try:
         step = "roteiro"; script = step_roteiro(day, d, teste)
+        sig = hashlib.md5(json.dumps(script, sort_keys=True).encode()).hexdigest()   # mídia guardada só vale para ESTE roteiro
+        if (m / "roteiro.md5").exists() and (m / "roteiro.md5").read_text() == sig:
+            pass
+        else:
+            shutil.rmtree(m, ignore_errors=True); m.mkdir(parents=True, exist_ok=True)
+            for f in ("seo.json", "qa.json", "pronto.json"):
+                (d / f).unlink(missing_ok=True)
+            (m / "roteiro.md5").write_text(sig)
         step = "narração"; voz = step_narracao(script, m)
         step = "montagem"; step_montagem(script, voz, m)
         step = "seo"; seo = step_seo(script, voz, d)
@@ -693,5 +721,5 @@ if __name__ == "__main__":
     if not MODO.get("ativo") and not a.date and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
         log("desligado em longo/modo.json"); sys.exit(0)
     if a.mover:
-        sys.exit(mover(*a.mover.split(",")))
+        sys.exit(refazer(a.mover.split(",")[0]) if a.mover.endswith(",refazer") else mover(*a.mover.split(",")))
     sys.exit(run(a.date, a.teste))
