@@ -82,6 +82,13 @@ jobs:
           RC=$?
           echo "exit $RC, $(wc -l < "$LOG") log lines (full log is in the encrypted state)"
           exit $RC
+      - name: re-post long video stuck at 0 views
+        if: steps.gate.outputs.skip != '1' && (success() || failure())
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p nuvem/data/logs
+          python longo/reenvio_longo.py > "nuvem/data/logs/$(date -u +%FT%H%MZ)-reenvio.log" 2>&1 || echo "re-post step failed (see encrypted log)"
       - name: save state (encrypted)
         if: always() && steps.gate.outputs.skip != '1' && steps.st.outcome == 'success'
         run: |
