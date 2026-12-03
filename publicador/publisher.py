@@ -297,6 +297,8 @@ def cmd_run(day: str, report: list[str], now: bool = False, slots: set[int] | No
                 report.append(f"tiktok slot {it['slot']}: na fila para {t['local'][11:16]} (Nova York)")
             posts = [p for p in posts if p["key"] != rec["key"]] + [rec]
             save_posts(posts)
+    import reenvio_canal   # guarda os vídeos postados para poder repostar quem ficar em 0 views
+    reenvio_canal.guardar_videos(posts, report)
     tick(posts, report, measure=False)
 
 
@@ -427,6 +429,9 @@ def tick(posts: list[dict] | None = None, report: list[str] | None = None, measu
         save_posts(posts)
     if measure:
         collect_metrics(posts, report)
+        import reenvio_canal   # regra do dono: 0 views depois de horas no ar -> repostar com textos novos
+        if reenvio_canal.rodar(posts, report):
+            save_posts(posts)
 
 
 def collect_metrics(posts: list[dict], report: list[str]) -> None:
@@ -745,6 +750,7 @@ def main() -> None:
     r.add_argument("--now", action="store_true", help="posta já (manual), sem sortear horário")
     r.add_argument("--slot", type=int, action="append", help="só esses slots")
     sub.add_parser("tick")
+    sub.add_parser("reenvio")
     sub.add_parser("studio-pending")
     sd = sub.add_parser("studio-done"); sd.add_argument("ids", nargs="+")
     pl = sub.add_parser("pull"); pl.add_argument("--date", required=True); pl.add_argument("--slot", type=int, required=True)
@@ -786,6 +792,11 @@ def main() -> None:
         return
     elif args.cmd == "kit":
         cmd_kit(args.date, report)
+    elif args.cmd == "reenvio":
+        import reenvio_canal
+        posts = load_posts()
+        if reenvio_canal.rodar(posts, report):
+            save_posts(posts)
     elif args.cmd == "tick":
         tick(report=report)
     elif args.cmd == "metrics":

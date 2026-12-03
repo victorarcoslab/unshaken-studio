@@ -32,6 +32,9 @@ jobs:
       ANIM_WORKERS: "2"
       MAX_DATES: "2"           # two publish dates per run until the 7-day buffer is full
       PYTHONUNBUFFERED: "1"
+      GH_TOKEN: ${{ github.token }}   # re-post routine: keeps final videos for a few days in the "reenvio" release
+      CANAL_NOME: Unshaken Tales
+      CANAL_CONTEXTO: "Short illustrated stories of ordinary people solving everyday problems with a Stoic principle."
     steps:
       - uses: actions/checkout@v4
         with:
