@@ -179,6 +179,8 @@ def tick():
     step("collect", lambda: sh(["trend_hunter.py", "collect"], "cacador-de-tendencias"))
     if not DRY:
         step("publisher-tick", lambda: sh(["publisher.py", "tick"], "publicador"))
+        # a cada 3 dias: título novo em todo vídeo no ar (YouTube) e nos posts agendados do TikTok (titulos.py)
+        step("titulos", lambda: sh(["titulos.py", "run"], "publicador", 900))
     sh(["status.py"], "escritorio")
 
 

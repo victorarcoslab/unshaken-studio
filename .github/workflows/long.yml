@@ -58,7 +58,7 @@ jobs:
       - name: dependencies
         if: steps.gate.outputs.skip != '1'
         run: |
-          pip install -q requests numpy pillow skia-python
+          pip install -q requests numpy pillow skia-python opencv-python-headless
           sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libegl1 >/dev/null)
           which ffmpeg >/dev/null || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
           sudo apt-get install -y -q espeak-ng >/dev/null 2>&1 || true
@@ -82,6 +82,14 @@ jobs:
           RC=$?
           echo "exit $RC, $(wc -l < "$LOG") log lines (full log is in the encrypted state)"
           exit $RC
+      - name: covers and titles rotation (every 3 days a new cover design and title on every published long video)
+        if: always() && steps.gate.outputs.skip != '1' && steps.st.outcome == 'success' && inputs.teste != '1'
+        run: |
+          mkdir -p nuvem/data/logs
+          LOG="nuvem/data/logs/$(date -u +%FT%H%MZ)-covers.log"
+          python longo/longo.py capas > "$LOG" 2>&1; RC=$?
+          python longo/longo.py titulos >> "$LOG" 2>&1 || RC=$?
+          echo "exit $RC (log in the encrypted state)"; exit 0
       - name: save state (encrypted)
         if: always() && steps.gate.outputs.skip != '1' && steps.st.outcome == 'success'
         run: |

@@ -297,9 +297,19 @@ def _foreground(canvas, W, H, scene, time, seed):
 
 
 def _label(canvas, W, H, lab, cx, cy):
+    from . import draw as _draw, estilos
     g = G(canvas, ow=0, ink=INK)
     u = min(W, H) / 1080.0
-    bg, fg, edge = LABEL_STYLES[lab["style"]]
+    bg, fg, edge = estilos.rotulo_cores(lab["style"], LABEL_STYLES[lab["style"]])
+    keep = _draw._FONT
+    _draw._FONT = estilos.typeface_rotulo() or keep
+    try:
+        _label_draw(canvas, g, u, W, H, lab, cx, cy, bg, fg, edge)
+    finally:
+        _draw._FONT = keep
+
+
+def _label_draw(canvas, g, u, W, H, lab, cx, cy, bg, fg, edge):
     size = 128 * u
     txt = lab["text"]
     maxw = (W * 0.8) if W < H else W * 0.38
@@ -313,7 +323,10 @@ def _label(canvas, W, H, lab, cx, cy):
     g.shadow(0, bh * 0.16, bw * 0.52, bh * 0.5, 90, 16 * u)
     g.rect(-bw / 2, -bh / 2, bw, bh, bg, r=26 * u, ow=9 * u, ink=edge)
     g.rect(-bw / 2 + 12 * u, -bh / 2 + 12 * u, bw - 24 * u, bh * 0.34, WHITE, r=16 * u, ow=0, a=26)
-    g.text(txt, 0, size * 0.385, size, fg, ow=0)
+    from . import draw as _draw
+    cap = skia.Font(_draw.typeface(), size).getMetrics().fCapHeight
+    base = size * 0.385 if not cap or _draw._FONT is None else cap / 2
+    g.text(txt, 0, base, size, fg, ow=0)
     canvas.restore()
 
 
@@ -460,12 +473,23 @@ def render(beat, W, H, characters=None, seed=0):
                                         colors=[col((0, 0, 20), 0), col((0, 0, 20), 0), col((0, 0, 20), 86)],
                                         positions=[0.0, 0.62, 1.0])
     canvas.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=sh))
+    # rodízio de estilos a cada 3 dias (traco/estilos.py; traco = sem mudança). O rótulo é desenhado por cima da
+    # imagem já repintada, com cores e fonte do próprio estilo, para continuar legível.
+    from . import estilos
+    after = estilos.rotulo_depois()
+    if after:
+        img = estilos.finish_skia(surf.makeImageSnapshot(), seed)
+        surf = skia.Surface(W, H)
+        canvas = surf.getCanvas()
+        canvas.drawImage(img, 0, 0)
     if lab:
         if side_label:
             _label(canvas, W, H, lab, W * (0.69 if sx < 0.5 else 0.31), H * 0.36)
         else:
             _label(canvas, W, H, lab, W / 2, H * (0.15 if land else 0.165))
-    return surf.makeImageSnapshot()
+    if after:
+        return surf.makeImageSnapshot()
+    return estilos.finish_skia(surf.makeImageSnapshot(), seed)
 
 
 def render_beat(beat, out_base, characters=None, sizes=SIZES, quality=92, seed=0):

@@ -19,6 +19,8 @@ sys.path.insert(0, str(HERE))
 import requests
 from llm import ask_json, LLMError
 import visual
+import rodizio                                     # rodízio a cada 3 dias: estilo, legendas e capa
+_ESTILO = {"v": "traco"}
 
 DATA, MEDIA = HERE / "data", HERE / "media"
 MODO = json.loads((HERE / "modo.json").read_text())
@@ -443,9 +445,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{font},66,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,0,0,1,5,2,2,120,120,70,1
-Style: Chap,Anton,54,&H0030D5FF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,4,2,7,70,70,60,1
-Style: Lab,Anton,96,&H0030D5FF,&H00FFFFFF,&H00101010,&H96000000,0,0,0,0,100,100,1,0,1,6,3,9,90,90,70,1
+{rodizio.ass_styles(_ESTILO['v'])}
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -493,6 +493,8 @@ def step_montagem(script: dict, voz: dict, m: Path) -> Path:
     total = segs[-1]["end"] + 1.2
     starts = [0.0] + [s["start"] - 0.12 for s in segs[1:]]
     ends = starts[1:] + [total]
+    _ESTILO["v"] = rodizio.estilo_do_video(m.name, DATA / m.name, m)
+    rodizio.estilos.usar(_ESTILO["v"]); log(f"estilo visual do dia {m.name}: {_ESTILO['v']}")
     stills = m / "stills"; stills.mkdir(exist_ok=True)
     t = time.time()
     ctx = {"script": script, "dir": stills, "size": (W, H), "log": log}
@@ -503,7 +505,8 @@ def step_montagem(script: dict, voz: dict, m: Path) -> Path:
         p = stills / f"{i:03d}.jpg"
         if not p.exists():
             visual.render_still({**b, "index": i, "chapter_title": script["chapters"][b["chapter"]]["title"]}, ctx, p)
-    log(f"imagens ({visual.NAME}): {len(beats)} em {time.time() - t:.0f}s")
+    rodizio.estilos.usar("traco")
+    log(f"imagens ({visual.NAME}, {_ESTILO['v']}): {len(beats)} em {time.time() - t:.0f}s")
     ass = m / "legendas.ass"; build_ass(script, voz, ass, total)
     clips = m / "clips"; clips.mkdir(exist_ok=True)
     preset = os.environ.get("LONGO_PRESET", "veryfast")
@@ -581,35 +584,116 @@ from the title", "thumb_beat": "the 'say' text of the single most visual, dramat
     return res
 
 
+def _thumb_idx(script: dict, seo: dict) -> int:
+    beats = flat_beats(script)
+    key = " ".join(seo.get("thumb_beat", "").lower().split()[:5])
+    return next((i for i, b in enumerate(beats) if key and key in b["say"].lower()), 0)
+
+
+def _capa(script: dict, seo: dict, stills: Path, out: Path, ctx: dict) -> dict:
+    """Capa no desenho do bloco de 3 dias de hoje (rodizio.py): ilustração própria + texto no layout do bloco."""
+    beats = flat_beats(script)
+    idx = _thumb_idx(script, seo)
+    des = rodizio.desenho_capa()
+    src = stills / f"{idx:03d}.jpg"
+    if hasattr(visual, "render_thumb"):                 # o motor desenha uma base própria para a capa (sem rótulo)
+        base = out.with_name("capa_base.jpg")
+        try:
+            rodizio.estilos.usar(des["estilo"])
+            visual.render_thumb({**beats[idx], "index": idx}, {**ctx, "script": script, "size": (1280, 720)}, base)
+            src = base
+        except Exception as e:
+            log("capa: base do motor falhou, usando a imagem do beat:", type(e).__name__, e)
+        finally:
+            rodizio.estilos.usar("traco")
+    rodizio.compor_capa(src, seo.get("thumb_text", ""), des, out)
+    return des
+
+
 def step_capa(script: dict, seo: dict, m: Path) -> Path:
     out = m / "capa.jpg"
     if out.exists():
         return out
-    from PIL import Image, ImageDraw, ImageFont, ImageEnhance
-    beats = flat_beats(script)
-    key = " ".join(seo.get("thumb_beat", "").lower().split()[:5])
-    idx = next((i for i, b in enumerate(beats) if key and key in b["say"].lower()), 0)
-    src = m / "stills" / f"{idx:03d}.jpg"
-    if hasattr(visual, "render_thumb"):                 # o motor desenha uma base própria para a capa (sem rótulo)
-        try:
-            visual.render_thumb({**beats[idx], "index": idx}, {**_CTX, "script": script, "dir": m / "stills", "size": (1280, 720)}, m / "capa_base.jpg")
-            src = m / "capa_base.jpg"
-        except Exception as e:
-            log("capa: base do motor falhou, usando a imagem do beat:", type(e).__name__, e)
-    im = Image.open(src).convert("RGB").resize((1280, 720))
-    im = ImageEnhance.Color(im).enhance(1.15)
-    dr = ImageDraw.Draw(im)
-    text = seo["thumb_text"].upper()
-    if text:
-        size = 150
-        while size > 60:
-            f = ImageFont.truetype(str(HERE / "fonts" / "Anton-Regular.ttf"), size)
-            if dr.textlength(text, font=f) <= 1280 * 0.62:
-                break
-            size -= 6
-        dr.text((60, 720 - size - 80), text, font=f, fill=(255, 213, 48), stroke_width=max(8, size // 12), stroke_fill=(16, 16, 16))
-    im.save(out, quality=92)
+    des = _capa(script, seo, m / "stills", out, {**_CTX, "script": script, "dir": m / "stills"})
+    jsave(DATA / m.name / "capa_design.json", des)
     return out
+
+
+def trocar_capas(limite: int = int(os.environ.get("CAPAS_MAX", "30"))) -> int:
+    """A cada 3 dias, troca a capa de todos os vídeos já publicados pelo desenho novo do bloco (cota: 50 por capa)."""
+    des = rodizio.desenho_capa()
+    feitas = 0
+    os.environ["TRACO_NO_LLM"] = "1"                     # base da capa pelas regras: sem gastar o Gemini
+    for h in sorted(history(), key=lambda x: x.get("date", ""), reverse=True):
+        vid, day = h.get("video_id"), h.get("date")
+        if not vid or not day:
+            continue
+        d = DATA / day
+        if jload(d / "capa_design.json", {}).get("chave") == des["chave"]:
+            continue
+        script, seo = jload(d / "roteiro.json"), jload(d / "seo.json")
+        if not script or not seo:
+            continue
+        if feitas >= limite:
+            log(f"capas: limite de {limite} nesta rodada; o resto troca na próxima"); break
+        m = MEDIA / day / "capa-rodizio"; m.mkdir(parents=True, exist_ok=True)
+        try:
+            got = _capa(script, seo, MEDIA / day / "stills", m / "capa.jpg", {"script": script, "dir": m, "log": log})
+            yt_thumbnail(vid, m / "capa.jpg")
+            jsave(d / "capa_design.json", got)
+            feitas += 1
+            log(f"capa trocada: {day} {vid} -> {got['layout']}/{got['estilo']}")
+        except Exception as e:
+            alert(day, "capa-rodizio", f"{type(e).__name__}: {str(e)[:200]}")
+            if "quota" in str(e).lower():
+                break
+    log(f"capas: {feitas} trocadas para o desenho {des['chave']}")
+    return 0
+
+
+def trocar_titulos(limite: int = int(os.environ.get("TITULOS_MAX", "30"))) -> int:
+    """A cada 3 dias, título novo (fórmula do bloco, titulos.py) em todo vídeo longo já no ar. 50 unidades de cota cada."""
+    import titulos as T
+    stf = DATA / "titulos.json"
+    st = jload(stf, {})
+    b = T.bloco()
+    form = T.formula(3 if rodizio.CANAL == "unshaken" else 0)
+    now = datetime.now(timezone.utc)
+    vivos = []
+    for h in sorted(history(), key=lambda x: x.get("date", ""), reverse=True):
+        try:
+            when = datetime.fromisoformat(h.get("publish_at", ""))
+        except ValueError:
+            continue
+        if h.get("video_id") and when < now and st.get(h["video_id"], {}).get("bloco") != b and not st.get(h["video_id"], {}).get("sumiu"):
+            vivos.append(h)
+    vivos = vivos[:limite]
+    log(f"títulos: bloco {b}, fórmula '{form[0]}', {len(vivos)} vídeos para renomear")
+    items = [{"id": h["video_id"], "title": st.get(h["video_id"], {}).get("atual") or h.get("title", ""),
+              "about": h.get("topic", ""), "used": st.get(h["video_id"], {}).get("usados", [])[-6:]} for h in vivos]
+    new = T.novos_titulos(items, form, lambda sy, us: ask_json(sy, us, temperature=0.8), CANAL.get("nome", "")) if items else {}
+    feitos = 0
+    for h in vivos:
+        t = new.get(h["video_id"])
+        if not t:
+            continue
+        s = st.setdefault(h["video_id"], {"usados": [h.get("title", "")]})
+        try:
+            if not T.yt_set_title(h["video_id"], t, yt_headers()):
+                s["sumiu"] = True
+                continue
+        except Exception as e:
+            alert(h.get("date", ""), "titulo-rodizio", str(e)[:200])
+            if "quota" in str(e).lower():
+                break
+            continue
+        s.update(bloco=b, atual=t, formula=form[0], quando=now.isoformat())
+        s.setdefault("usados", []).append(t)
+        feitos += 1
+        log(f"título: {h['date']} {h['video_id']} -> {t}")
+    jsave(stf, st)
+    log(f"títulos: {feitos} trocados")
+    return 0
 
 
 # ---------------------------------------------------------------- QA
@@ -785,13 +869,17 @@ def run(day: str | None, teste: bool):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run"])
+    ap.add_argument("cmd", choices=["run", "capas", "titulos"])
     ap.add_argument("--date")
     ap.add_argument("--teste", action="store_true")
     ap.add_argument("--mover", default="", help="DE,PARA: muda a data de um vídeo já publicado")
     a = ap.parse_args()
     if not MODO.get("ativo") and not a.date and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
         log("desligado em longo/modo.json"); sys.exit(0)
+    if a.cmd == "capas":
+        sys.exit(trocar_capas())
+    if a.cmd == "titulos":
+        sys.exit(trocar_titulos())
     if a.mover:
         sys.exit(refazer(a.mover.split(",")[0]) if a.mover.endswith(",refazer") else mover(*a.mover.split(",")))
     sys.exit(run(a.date, a.teste))
