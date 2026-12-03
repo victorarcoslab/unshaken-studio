@@ -110,8 +110,9 @@ def run(maximo: int, dry: bool) -> int:
     st = json.loads(STATE.read_text()) if STATE.exists() else {}
     b = bloco()
     cj = HERE.parent / "longo" / "canal.json"
-    canal = os.environ.get("CANAL_NOME") or (json.loads(cj.read_text()).get("nome") if cj.exists() else "Cashflow Tales")
-    form = formula(int(os.environ.get("TITULOS_OFFSET", "3" if "unshaken" in canal.lower() else "0")))
+    cjd = json.loads(cj.read_text()) if cj.exists() else {}
+    canal = os.environ.get("CANAL_NOME") or cjd.get("nome") or "this channel"
+    form = formula(int(os.environ.get("TITULOS_OFFSET", "3" if cjd.get("rodizio") == "c2" else "0")))
     now = datetime.now(timezone.utc)
     sys.path.insert(0, str(HERE.parent / "nuvem"))
     from llm import ask_json                                  # nuvem/llm.py (Gemini grátis)

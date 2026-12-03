@@ -2,7 +2,7 @@
 Mudança radical"). Tudo em CPU, sem serviço de imagem: o traco desenha a cena e o estilo a repinta inteira.
 
     from traco import estilos
-    nome = estilos.do_dia("2026-12-11", "cashflow")   # estilo do bloco de 3 dias daquela data, para aquele canal
+    nome = estilos.do_dia("2026-12-11", "c1")   # estilo do bloco de 3 dias daquela data, para aquele canal
     estilos.usar(nome)                                  # daqui em diante render()/render_still() saem nesse estilo
     estilos.legenda_ass(nome)                           # linha "Style: Cap,..." das legendas dos Shorts
 
@@ -26,7 +26,7 @@ import os
 EPOCH = _dt.date(2026, 12, 4)          # 04-06/12 = bloco 0, 07-09/12 = bloco 1, ...
 DIAS = 3
 ORDEM = ["traco", "noir", "neon", "giz", "aquarela", "pixel", "lapis"]
-OFFSET = {"cashflow": 6, "unshaken": 0}   # canal novo: escolha um número que ainda não está aqui
+OFFSET = {"c1": 6, "c2": 0}   # canal novo: escolha um número que ainda não está aqui
 
 # legenda dos Shorts (ASS, cores &HAABBGGRR). Alinhamento 5 (centro), posição vem do ASS do narrador.
 LEGENDA = {
@@ -62,7 +62,7 @@ def bloco(data) -> int:
     return (data - EPOCH).days // DIAS
 
 
-def do_dia(data, canal: str = "cashflow") -> str:
+def do_dia(data, canal: str = "c1") -> str:
     if os.environ.get("TRACO_ESTILO") in ORDEM:
         return os.environ["TRACO_ESTILO"]
     return ORDEM[(bloco(data) + OFFSET.get(canal, 0)) % len(ORDEM)]

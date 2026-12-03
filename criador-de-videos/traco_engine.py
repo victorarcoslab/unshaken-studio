@@ -12,7 +12,7 @@ import config as C  # noqa: E402
 
 ZOOM = 1.25                      # o still é desenhado 25% maior que o quadro: sobra para o zoom/pan
 SW, SH = int(C.WIDTH * ZOOM), int(C.HEIGHT * ZOOM)
-CANAL = os.environ.get("TRACO_CANAL", "unshaken")   # chave do rodízio de estilos (traco/estilos.py OFFSET)
+CANAL = os.environ.get("TRACO_CANAL", "c2")   # chave do rodízio de estilos (traco/estilos.py OFFSET)
 MOVES = ["in", "out", "in_left", "out", "in_right", "in", "pan_up", "out"]
 _MONEY = re.compile(r"\$|%|¢|/mo|/yr")
 

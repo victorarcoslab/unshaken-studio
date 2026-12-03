@@ -657,7 +657,7 @@ def trocar_titulos(limite: int = int(os.environ.get("TITULOS_MAX", "30"))) -> in
     stf = DATA / "titulos.json"
     st = jload(stf, {})
     b = T.bloco()
-    form = T.formula(3 if rodizio.CANAL == "unshaken" else 0)
+    form = T.formula(3 if rodizio.CANAL == "c2" else 0)
     now = datetime.now(timezone.utc)
     vivos = []
     for h in sorted(history(), key=lambda x: x.get("date", ""), reverse=True):

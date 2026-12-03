@@ -18,8 +18,7 @@ for _p in (HERE, HERE.parent / "criador-de-videos"):       # traco fica em longo
         sys.path.insert(0, str(_p))
 from traco import estilos  # noqa: E402
 
-_NOME = json.loads((HERE / "canal.json").read_text()).get("nome", "")
-CANAL = "unshaken" if "unshaken" in _NOME.lower() else "cashflow"
+CANAL = json.loads((HERE / "canal.json").read_text()).get("rodizio", "c1")   # chave do canal no rodízio
 
 
 def fontfile(estilo: str) -> str:
@@ -66,7 +65,7 @@ def ass_styles(estilo: str) -> str:
 # ------------------------------------------------------------------ capas
 # desenho = (layout, estilo da ilustração). Um desenho novo a cada 3 dias, sempre diferente do anterior.
 LAYOUTS = ["tarja", "painel", "caixas", "manchete", "neon", "circulo", "classico"]
-OFF_CAPA = {"cashflow": 1, "unshaken": 4}
+OFF_CAPA = {"c1": 1, "c2": 4}
 
 
 def desenho_capa(day: str | None = None) -> dict:
