@@ -24,8 +24,10 @@ reject a script outside that range. Hit the length with substance (a concrete ex
 number, a mini story, a second insight), never with filler or repetition.
 
 ## What a magnetic script does
-1. The hook (first 1-3 seconds, one sentence, ideally under 12 words) earns the next 10 \
-seconds. It creates a gap the viewer needs closed: a contrarian claim, a specific \
+1. The hook (one sentence, at most 9 words, fully spoken within the first 2 seconds; most \
+TikTok viewers leave after 5-10 s) earns the next 10 seconds. Its first 3 words already carry \
+the surprise: a number, a loss, a conflict or a mistake the viewer makes. The on-screen hook \
+text is at most 4 words and teases the gap instead of repeating the spoken line. It creates a gap the viewer needs closed: a contrarian claim, a specific \
 surprising number, a story dropped in mid-action, a mistake the viewer is probably making. \
 No greetings, no "in this video", no channel name, no throat-clearing. Use the Trend \
 Hunter's hook options as raw material, not as the final line; you may write a better one.

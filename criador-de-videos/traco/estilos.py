@@ -31,12 +31,12 @@ OFFSET = {"c1": 6, "c2": 0}   # canal novo: escolha um número que ainda não es
 # legenda dos Shorts (ASS, cores &HAABBGGRR). Alinhamento 5 (centro), posição vem do ASS do narrador.
 LEGENDA = {
     "traco": "Style: Cap,Anton,150,&H0030D8FF,&H0030D8FF,&H00101010,&H78000000,0,0,0,0,100,100,1,0,1,10,3,5,60,60,0,1",
-    "noir": "Style: Cap,Special Elite,118,&H00F4F4F4,&H00F4F4F4,&H00141414,&H00141414,1,0,0,0,100,100,0,0,3,14,0,5,60,60,0,1",
-    "neon": "Style: Cap,Audiowide,118,&H00FFFFFF,&H00FFFFFF,&H00C838FF,&H96FFE85A,0,0,0,0,100,100,2,0,1,7,5,5,60,60,0,1",
-    "giz": "Style: Cap,Cabin Sketch,140,&H00FFFFFF,&H00FFFFFF,&H00141E18,&H8C000000,1,0,0,0,100,100,1,0,1,11,4,5,60,60,0,1",
+    "noir": "Style: Cap,Special Elite,98,&H00F4F4F4,&H00F4F4F4,&H00141414,&H00141414,1,0,0,0,100,100,0,0,3,14,0,5,60,60,0,1",
+    "neon": "Style: Cap,Audiowide,100,&H00FFFFFF,&H00FFFFFF,&H00C838FF,&H96FFE85A,0,0,0,0,100,100,2,0,1,7,5,5,60,60,0,1",
+    "giz": "Style: Cap,Cabin Sketch,128,&H00FFFFFF,&H00FFFFFF,&H00141E18,&H8C000000,1,0,0,0,100,100,1,0,1,11,4,5,60,60,0,1",
     "aquarela": "Style: Cap,Chewy,150,&H00285A8C,&H00285A8C,&H00E6F4FA,&H5A30486A,0,0,0,0,100,100,1,0,1,11,3,5,60,60,0,1",
-    "pixel": "Style: Cap,Press Start 2P,78,&H00FFFFFF,&H00FFFFFF,&H00301814,&H00301814,0,0,0,0,100,100,0,0,1,8,7,5,60,60,0,1",
-    "lapis": "Style: Cap,Permanent Marker,124,&H00302828,&H00302828,&H0060F0FF,&H0060F0FF,0,0,0,0,100,100,0,0,3,16,0,5,60,60,0,1",
+    "pixel": "Style: Cap,Press Start 2P,58,&H00FFFFFF,&H00FFFFFF,&H00301814,&H00301814,0,0,0,0,100,100,0,0,1,8,7,5,60,60,0,1",
+    "lapis": "Style: Cap,Permanent Marker,108,&H00302828,&H00302828,&H0060F0FF,&H0060F0FF,0,0,0,0,100,100,0,0,3,16,0,5,60,60,0,1",
 }
 # a mesma ideia para o vídeo longo (horizontal, embaixo): fonte, cor do texto, cor do contorno (RGB)
 FONTE = {"traco": ("Anton-Regular.ttf", "Anton"), "noir": ("SpecialElite-Regular.ttf", "Special Elite"),

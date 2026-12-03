@@ -138,6 +138,10 @@ def caption_style(ass_text: str, estilo: str = "traco") -> str:
 
 def _box(move: str, p: float) -> tuple:
     """Janela (em px do still) no instante p (0..1). Zoom lento e linear, no máximo ~9% por tomada."""
+    if move == "punch":                                    # gancho: aproximação rápida no começo (freia no fim)
+        z = 1.0 + 0.14 * (1 - (1 - min(1.0, p * 1.6)) ** 3)
+        w, h = SW * 0.98 / z, SH * 0.98 / z
+        return (SW / 2 - w / 2, SH / 2 - h / 2, SW / 2 + w / 2, SH / 2 + h / 2)
     z0, z1 = {"in": (1.0, 1.09), "out": (1.09, 1.0), "in_left": (1.0, 1.08), "in_right": (1.0, 1.08),
               "pan_up": (1.06, 1.06)}[move]
     z = z0 + (z1 - z0) * p
@@ -176,6 +180,19 @@ def render(shots: list[dict], plan_file: Path, characters: list, duration: float
         f = sdir / f"{s['index']:03d}.jpg"
         render_still(p["traco"], str(f), SW, SH, cast, seed=s["index"])
         stills.append(f)
+    # gancho dos 2 primeiros segundos (no TikTok a média assiste 5-10 s): a 1ª tomada entra com aproximação rápida
+    # e, se for longa, corta em ~1,1 s para um close do protagonista na mesma cena (movimento + corte cedo)
+    hook2 = None
+    if shots and shots[0]["end"] - shots[0]["start"] > 1.6:
+        tb = dict(by[shots[0]["index"]]["traco"])
+        if tb.get("actors"):
+            tb["framing"] = "medium" if tb.get("framing") == "close" else "close"
+            hook2 = sdir / "000-gancho.jpg"
+            try:
+                render_still(tb, str(hook2), SW, SH, cast, seed=shots[0]["index"] + 7)
+            except Exception as e:  # noqa: BLE001
+                log(f"[traco] close do gancho falhou ({str(e)[:80]}); segue sem o corte")
+                hook2 = None
     x = C.X264
     cap = out_mp4.parent / f".{out_mp4.stem}.cap.ass"
     cap.write_text(caption_style(ass.read_text(), estilo))
@@ -194,12 +211,18 @@ def render(shots: list[dict], plan_file: Path, characters: list, duration: float
             import cv2, numpy as np
         except ImportError:
             cv2 = None
+        segs = []
         for k, s in enumerate(shots):
-            im = Image.open(stills[k]).convert("RGB")
-            arr = np.asarray(im) if cv2 else None
             a = int(round(s["start"] * C.FPS))
             b = nframes if k == len(shots) - 1 else int(round(s["end"] * C.FPS))
-            move = MOVES[(k + len(shots)) % len(MOVES)]
+            if k == 0 and hook2 is not None:
+                cut = a + int(round(min(1.1, (s["end"] - s["start"]) * 0.5) * C.FPS))
+                segs += [(stills[0], a, cut, "punch"), (hook2, cut, b, "in")]
+            else:
+                segs.append((stills[k], a, b, "punch" if k == 0 else MOVES[(k + len(shots)) % len(MOVES)]))
+        for still, a, b, move in segs:
+            im = Image.open(still).convert("RGB")
+            arr = np.asarray(im) if cv2 else None
             n = max(1, b - a)
             while fi < b:
                 p = (fi - a) / n
