@@ -288,7 +288,8 @@ def rodar(headers, tag: str, canal: str, contexto: str = "", ids: list[str] | No
                 c.rename(c2)
                 guardar_lista.append(c2)
             try:
-                guardar(tag, guardar_lista)
+                if os.environ.get("REENVIO_GUARDAR", "1") != "0":
+                    guardar(tag, guardar_lista)
             except Exception as e:
                 log("não guardou o arquivo do novo vídeo:", e)
             trocados = 0
