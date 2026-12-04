@@ -12,6 +12,7 @@ import config as C  # noqa: E402
 
 ZOOM = 1.25                      # o still é desenhado 25% maior que o quadro: sobra para o zoom/pan
 SW, SH = int(C.WIDTH * ZOOM), int(C.HEIGHT * ZOOM)
+CANAL = os.environ.get("TRACO_CANAL", "c2")   # chave do rodízio de estilos (traco/estilos.py OFFSET)
 MOVES = ["in", "out", "in_left", "out", "in_right", "in", "pan_up", "out"]
 _MONEY = re.compile(r"\$|%|¢|/mo|/yr")
 
@@ -99,12 +100,32 @@ def apply_to_plan(plan_file: Path, ask_json=None, log=print) -> bool:
     return not fell
 
 
-def caption_style(ass_text: str) -> str:
-    """Legenda no padrão da amostra aprovada: Anton, MAIÚSCULAS, amarela com contorno preto grosso."""
+def style_for(day_dir: Path, slot_mp4: Path | None = None) -> str:
+    """Estilo visual do dia (rodízio a cada 3 dias, traco/estilos.py). Um dia que já tem vídeo pronto mantém o estilo
+    dele (refazer um slot não mistura estilos no mesmo dia; vídeos de antes do rodízio = traco)."""
+    from traco import estilos
+    for f in sorted(day_dir.glob("slot-*.json")):
+        if f.name.endswith(".plan.json") or (slot_mp4 is not None and f.stem == slot_mp4.stem.split(".")[0]):
+            continue
+        try:
+            j = json.loads(f.read_text())
+        except Exception:  # noqa: BLE001
+            continue
+        if j.get("engine") == "traco" and j.get("video"):
+            return j.get("estilo") or "traco"
+    try:
+        return estilos.do_dia(day_dir.name, CANAL)
+    except ValueError:
+        return "traco"
+
+
+def caption_style(ass_text: str, estilo: str = "traco") -> str:
+    """Legenda: MAIÚSCULAS, 1-3 palavras; fonte e cores do estilo do dia (traco = Anton amarela, a da amostra aprovada)."""
+    from traco import estilos
     out = []
     for line in ass_text.splitlines():
         if line.startswith("Style: Cap,"):
-            line = ("Style: Cap,Anton,150,&H0030D8FF,&H0030D8FF,&H00101010,&H78000000,0,0,0,0,100,100,1,0,1,10,3,5,60,60,0,1")
+            line = estilos.legenda_ass(estilo)
         elif line.startswith("Dialogue:"):
             head, text = line.rsplit(",,", 1) if ",," in line else (line, "")
             i = text.rfind("}") + 1 if text.startswith("{") else 0
@@ -117,6 +138,10 @@ def caption_style(ass_text: str) -> str:
 
 def _box(move: str, p: float) -> tuple:
     """Janela (em px do still) no instante p (0..1). Zoom lento e linear, no máximo ~9% por tomada."""
+    if move == "punch":                                    # gancho: aproximação rápida no começo (freia no fim)
+        z = 1.0 + 0.14 * (1 - (1 - min(1.0, p * 1.6)) ** 3)
+        w, h = SW * 0.98 / z, SH * 0.98 / z
+        return (SW / 2 - w / 2, SH / 2 - h / 2, SW / 2 + w / 2, SH / 2 + h / 2)
     z0, z1 = {"in": (1.0, 1.09), "out": (1.09, 1.0), "in_left": (1.0, 1.08), "in_right": (1.0, 1.08),
               "pan_up": (1.06, 1.06)}[move]
     z = z0 + (z1 - z0) * p
@@ -134,8 +159,10 @@ def _box(move: str, p: float) -> tuple:
 def render(shots: list[dict], plan_file: Path, characters: list, duration: float, ass: Path, audio_path: Path,
            out_mp4: Path, log=print) -> dict:
     from PIL import Image
-    from traco import render_still
+    from traco import render_still, estilos
     from traco.auto import looks_from_cast
+    estilo = estilos.usar(style_for(out_mp4.parent, out_mp4))
+    log(f"[traco] estilo do dia {out_mp4.parent.name}: {estilo}")
     plan = json.loads(plan_file.read_text()) if plan_file.exists() else {}
     if len(plan.get("shots") or []) != len(shots) or not all(isinstance(s.get("traco"), dict) for s in plan.get("shots") or []):
         apply_to_plan(plan_file, None, log)
@@ -153,9 +180,22 @@ def render(shots: list[dict], plan_file: Path, characters: list, duration: float
         f = sdir / f"{s['index']:03d}.jpg"
         render_still(p["traco"], str(f), SW, SH, cast, seed=s["index"])
         stills.append(f)
+    # gancho dos 2 primeiros segundos (no TikTok a média assiste 5-10 s): a 1ª tomada entra com aproximação rápida
+    # e, se for longa, corta em ~1,1 s para um close do protagonista na mesma cena (movimento + corte cedo)
+    hook2 = None
+    if shots and shots[0]["end"] - shots[0]["start"] > 1.6:
+        tb = dict(by[shots[0]["index"]]["traco"])
+        if tb.get("actors"):
+            tb["framing"] = "medium" if tb.get("framing") == "close" else "close"
+            hook2 = sdir / "000-gancho.jpg"
+            try:
+                render_still(tb, str(hook2), SW, SH, cast, seed=shots[0]["index"] + 7)
+            except Exception as e:  # noqa: BLE001
+                log(f"[traco] close do gancho falhou ({str(e)[:80]}); segue sem o corte")
+                hook2 = None
     x = C.X264
     cap = out_mp4.parent / f".{out_mp4.stem}.cap.ass"
-    cap.write_text(caption_style(ass.read_text()))
+    cap.write_text(caption_style(ass.read_text(), estilo))
     vf = (f"ass={cap.as_posix()}:fontsdir={(HERE / 'traco' / 'fonts').as_posix()},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p")
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{C.WIDTH}x{C.HEIGHT}", "-r", str(C.FPS),
            "-i", "-", "-i", str(audio_path), "-vf", vf, "-c:v", "libx264", "-preset", os.environ.get("ANIM_X264_PRESET", "medium"),
@@ -171,12 +211,18 @@ def render(shots: list[dict], plan_file: Path, characters: list, duration: float
             import cv2, numpy as np
         except ImportError:
             cv2 = None
+        segs = []
         for k, s in enumerate(shots):
-            im = Image.open(stills[k]).convert("RGB")
-            arr = np.asarray(im) if cv2 else None
             a = int(round(s["start"] * C.FPS))
             b = nframes if k == len(shots) - 1 else int(round(s["end"] * C.FPS))
-            move = MOVES[(k + len(shots)) % len(MOVES)]
+            if k == 0 and hook2 is not None:
+                cut = a + int(round(min(1.1, (s["end"] - s["start"]) * 0.5) * C.FPS))
+                segs += [(stills[0], a, cut, "punch"), (hook2, cut, b, "in")]
+            else:
+                segs.append((stills[k], a, b, "punch" if k == 0 else MOVES[(k + len(shots)) % len(MOVES)]))
+        for still, a, b, move in segs:
+            im = Image.open(still).convert("RGB")
+            arr = np.asarray(im) if cv2 else None
             n = max(1, b - a)
             while fi < b:
                 p = (fi - a) / n
@@ -196,5 +242,6 @@ def render(shots: list[dict], plan_file: Path, characters: list, duration: float
     import shutil
     shutil.rmtree(sdir, ignore_errors=True)
     cap.unlink(missing_ok=True)
-    log(f"[traco] {out_mp4.name}: {len(shots)} ilustrações em {time.time() - t0:.0f}s")
-    return {"stills": len(shots)}
+    log(f"[traco] {out_mp4.name}: {len(shots)} ilustrações ({estilo}) em {time.time() - t0:.0f}s")
+    estilos.usar("traco")
+    return {"stills": len(shots), "estilo": estilo}
