@@ -220,3 +220,17 @@ def compor_capa(base_jpg: Path, text: str, des: dict, out: Path) -> Path:
                 y += size * 1.15
     im.save(out, quality=92)
     return out
+
+
+# fontes legíveis em letra gigante para a capa de clique (capa_ctr): uma por bloco, junto com a cor
+_FONTES_CTR = ["Anton-Regular.ttf", "PermanentMarker-Regular.ttf", "Chewy-Regular.ttf", "Audiowide-Regular.ttf",
+               "SpecialElite-Regular.ttf", "CabinSketch-Bold.ttf", "Anton-Regular.ttf"]
+
+
+def variante_ctr(n_cores: int, day: str | None = None) -> tuple[int, Path]:
+    """(variante de cor, arquivo de fonte) do bloco: consecutivos nunca repetem a cor nem a fonte."""
+    import datetime as dt
+    day = day or dt.datetime.now(dt.timezone.utc).date().isoformat()
+    b = estilos.bloco(day) + OFF_CAPA.get(CANAL, 0)
+    f = _FONTES_CTR[(b * 2) % len(_FONTES_CTR)]
+    return b % n_cores, HERE / "fonts" / f
