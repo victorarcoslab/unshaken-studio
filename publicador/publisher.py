@@ -285,7 +285,9 @@ def cmd_run(day: str, report: list[str], now: bool = False, slots: set[int] | No
             elif C.zernio_ready() and not C.MOCK:   # TikTok agendado pelo Zernio (publica sozinho na hora)
                 try:
                     from platforms import zernio as zn
-                    res = zn.schedule(it["video"], it["tt_caption"], t["publish_at_utc"])
+                    import tiktok_variante   # versão TikTok: ritmo 1,08x, gancho escrito nos 3,5 s iniciais, barra de progresso
+                    tt_video = tiktok_variante.preparar(Path(it["video"]), it.get("yt_title", ""))
+                    res = zn.schedule(tt_video, it["tt_caption"], t["publish_at_utc"])
                     rec.update(state="scheduled", platform_id=None, zernio_id=res["id"], via="zernio",
                                caption=it["tt_caption"])
                     report.append(f"tiktok slot {it['slot']}: agendado via Zernio para {t['local'][11:16]} (Nova York)")

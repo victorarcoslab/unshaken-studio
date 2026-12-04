@@ -229,6 +229,28 @@ def yt_playlist_add(pl: str, video_id: str):
     log("playlist:", "vídeo incluído" if r.status_code == 200 else f"falhou {r.status_code}")
 
 
+def yt_comentar(video_id: str, texto: str) -> bool:
+    """Comentário do próprio canal no vídeo (pergunta + links): puxa comentários e leva para o próximo vídeo.
+    A API não fixa comentário; o do dono já aparece no topo para quem abre. Precisa do escopo youtube."""
+    try:
+        r = requests.post(f"{API}/commentThreads", params={"part": "snippet"}, headers=yt_headers(), timeout=30,
+                          json={"snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": texto[:9000]}}}})
+        log("comentário:", "ok" if r.status_code == 200 else f"falhou {r.status_code} {r.text[:150]}")
+        return r.status_code == 200
+    except Exception as e:
+        log("comentário:", type(e).__name__); return False
+
+
+def texto_comentario(seo: dict, prev: dict | None, pl: str | None) -> str:
+    perg = seo.get("pergunta") or "Be honest: what would you have done in this situation? Tell me below."
+    t = perg
+    if prev:
+        t += f"\n\nWatch next: {prev['title']} https://youtu.be/{prev['video_id']}"
+    if pl:
+        t += f"\n\nEvery full episode: https://www.youtube.com/playlist?list={pl}"
+    return t
+
+
 def yt_thumbnail(video_id: str, jpg: Path):
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", params={"videoId": video_id},
                       headers={**yt_headers(), "Content-Type": "image/jpeg"}, data=jpg.read_bytes(), timeout=120)
@@ -594,7 +616,8 @@ Answer JSON: {{"title": "max 65 characters, curiosity + clear benefit, truthful,
 "description": "2 short paragraphs: first sentence repeats the promise with the main keyword, then what the viewer
 will learn. No hashtags, no links, no timestamps.", "tags": ["12 to 18 search phrases people type, lower case"],
 "hashtags": ["3 hashtags without #"], "thumb_text": "2 to 4 SHORT words (max 18 characters), huge-font hook: a dollar amount or number plus a shock word,
-or a blunt tension, different words from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)"}}""", temperature=0.7)
+or a blunt tension, different words from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)",
+"pergunta": "one short question to the viewer about a choice in this story that makes them want to answer in the comments"}}""", temperature=0.7)
     title = seo.get("title", script["title"]).strip()
     if title == title.lower():                 # o Gemini às vezes devolve tudo em minúsculas
         small = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "as"}
@@ -617,7 +640,8 @@ or a blunt tension, different words from the title", "thumb_beat": "the 'say' te
         if t and n + len(t) + 1 <= 450:
             tags.append(t); n += len(t) + 1
     res = {"title": title, "description": desc, "tags": tags, "thumb_text": _cut(str(seo.get("thumb_text", "")), 28),
-           "thumb_beat": seo.get("thumb_beat", ""), "chapters": ch}
+           "thumb_beat": seo.get("thumb_beat", ""), "chapters": ch,
+           "pergunta": str(seo.get("pergunta", ""))[:300]}
     jsave(out, res)
     return res
 
@@ -922,6 +946,7 @@ def run(day: str | None, teste: bool):
                 yt_thumbnail(vid, m / "capa.jpg")
             except Exception as e:
                 alert(day, "capa", str(e))
+            yt_comentar(vid, texto_comentario(seo, prev[-1] if prev else None, pl))
             hist = history() + [entry]; jsave(DATA / "historico.json", hist)
             log(f"agendado no YouTube: https://youtu.be/{vid} para {when.isoformat()}")
         else:
@@ -994,6 +1019,7 @@ def repostar(limite: int = int(os.environ.get("REPOSTAR_MAX", "12"))) -> int:
                     yt_playlist_add(pl, vid)
                 except Exception as e:
                     log("playlist:", e)
+            yt_comentar(vid, texto_comentario(seo, prev[-1] if prev else None, pl))
             privado = False
             try:
                 privado = yt_privar(old)
