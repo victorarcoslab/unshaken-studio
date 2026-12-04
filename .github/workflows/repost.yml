@@ -1,0 +1,73 @@
+name: repost
+# Re-uploads ALL long videos as new uploads (new title, description, tags and CTR cover), public within minutes.
+# Trigger: change the first word of longo/repostar.txt (the "wave") and push to main.
+on:
+  push:
+    branches: [main]
+    paths: [longo/repostar.txt]
+
+concurrency: {group: studio, cancel-in-progress: false}   # same group as studio.yml: one run at a time (shared state)
+permissions: {contents: write}
+defaults:
+  run: {working-directory: estoico}
+
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      # chave Gemini própria do canal (projeto Google separado = cota separada); vazia → usa a do .env
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      KOKORO_PYTHON: /opt/kokoro/bin/python
+      HF_HUB_DISABLE_XET: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: estoico
+      - name: secrets and state
+        id: st
+        env:
+          ENV_FILES: ${{ secrets.ENV_FILES }}
+        run: |
+          if [ -z "$ENV_FILES" ]; then echo "::error::secret ENV_FILES is missing"; exit 1; fi
+          echo "$ENV_FILES" | base64 -d | tar xz
+          python nuvem/state.py restore
+          mkdir -p nuvem/data && cat */.env | sha256sum | cut -c1-12 > nuvem/data/env_fingerprint.txt   # private (goes into the encrypted state): tells which secret version ran
+      - uses: actions/cache@v4
+        with:
+          path: |
+            /opt/kokoro
+            ~/.cache/huggingface
+          key: kokoro-cpu-long-v1
+      - uses: actions/cache@v4
+        with:
+          path: estoico/longo/media
+          key: long-media-${{ github.run_id }}
+          restore-keys: long-media-
+      - name: dependencies
+        run: |
+          pip install -q requests numpy pillow skia-python opencv-python-headless
+          sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libegl1 >/dev/null)
+          which ffmpeg >/dev/null || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          sudo apt-get install -y -q espeak-ng >/dev/null 2>&1 || true
+          if [ ! -x /opt/kokoro/bin/python ]; then
+            sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
+            /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+            /opt/kokoro/bin/pip install -q --no-cache-dir "kokoro>=0.9.4" soundfile numpy \
+              "en_core_web_sm@https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+          fi
+      - name: repost all long videos
+        run: |
+          mkdir -p nuvem/data/logs
+          LOG="nuvem/data/logs/$(date -u +%FT%H%MZ)-repost.log"
+          set +e
+          python longo/longo.py repostar > "$LOG" 2>&1; RC=$?
+          grep -E "repostado|repostar:" "$LOG" | sed -E 's#https://youtu.be/[A-Za-z0-9_-]+#<link>#g' || true
+          echo "exit $RC (full log in the encrypted state)"; exit $RC
+      - name: save state (encrypted)
+        if: always() && steps.st.outcome == 'success'
+        run: |
+          find longo/media -mindepth 1 -maxdepth 1 -type d -mtime +3 -exec rm -rf {} + 2>/dev/null || true
+          rm -rf longo/media/*/clips
+          python nuvem/state.py save

@@ -576,27 +576,34 @@ def chapters_list(script: dict, voz: dict) -> list[tuple[int, str]]:
     return out
 
 
-def step_seo(script: dict, voz: dict, d: Path) -> dict:
+def step_seo(script: dict, voz: dict, d: Path, evitar: list[str] | None = None) -> dict:
     out = d / "seo.json"
     if out.exists():
         return jload(out)
+    evitar = [e for e in (evitar or []) if e]
     seed_rule = ""
     if script.get("origem_short"):
         seed_rule = (f"\nThis video extends the Short \"{script['origem_short']['title']}\": the title and the thumbnail text must "
                      "keep that same question or claim (same key words), so viewers of the Short recognise it.")
+    if evitar:                                   # repostagem: tudo novo, nada parecido com o que já foi ao ar
+        seed_rule += ("\nThis video is being re-released with completely NEW packaging. The title must use different words "
+                      f"and a different angle from these old titles: {evitar}. The thumb_text must also be new.")
     seo = ask_json(STYLE, f"""Write the YouTube metadata for this long-form video.
 Title idea: {script['title']}{seed_rule}\nPremise: {script['premise']}\nChapters: {[c['title'] for c in script['chapters']]}
 Answer JSON: {{"title": "max 65 characters, curiosity + clear benefit, truthful, at most one capitalised word",
 "description": "2 short paragraphs: first sentence repeats the promise with the main keyword, then what the viewer
 will learn. No hashtags, no links, no timestamps.", "tags": ["12 to 18 search phrases people type, lower case"],
-"hashtags": ["3 hashtags without #"], "thumb_text": "2 to 4 words, a punchy number or tension, different words
-from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)"}}""", temperature=0.7)
+"hashtags": ["3 hashtags without #"], "thumb_text": "2 to 4 SHORT words (max 18 characters), huge-font hook: a dollar amount or number plus a shock word,
+or a blunt tension, different words from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)"}}""", temperature=0.7)
     title = seo.get("title", script["title"]).strip()
     if title == title.lower():                 # o Gemini às vezes devolve tudo em minúsculas
         small = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "as"}
         ws = title.split()
         title = " ".join(w if (i and w in small) else w[:1].upper() + w[1:] for i, w in enumerate(ws))
-    if len(title) > 70 or too_similar(title, [h["title"] for h in history()]):
+    if evitar:
+        if len(title) > 70 or title.lower() in {e.lower() for e in evitar}:
+            title = (seo.get("thumb_text", "").title() + ": " + script["title"])[:70]
+    elif len(title) > 70 or too_similar(title, [h["title"] for h in history()]):
         title = script["title"][:70]
     ch = chapters_list(script, voz)
     stamp = lambda s: f"{s // 60}:{s % 60:02d}"
@@ -637,7 +644,14 @@ def _capa(script: dict, seo: dict, stills: Path, out: Path, ctx: dict) -> dict:
             log("capa: base do motor falhou, usando a imagem do beat:", type(e).__name__, e)
         finally:
             rodizio.estilos.usar("traco")
-    rodizio.compor_capa(src, seo.get("thumb_text", ""), des, out)
+    import capa_ctr                                   # formato de clique: close enorme + painel de cor + 2-4 palavras gigantes
+    var = int(hashlib.md5(des["chave"].encode()).hexdigest(), 16) % len(capa_ctr.CORES)
+    try:
+        capa_ctr.compor(src, seo.get("thumb_text", ""), out, HERE / "fonts" / "Anton-Regular.ttf", var)
+        des = {**des, "layout": f"ctr{var}"}
+    except Exception as e:
+        log("capa ctr falhou, usando o layout do rodízio:", type(e).__name__, e)
+        rodizio.compor_capa(src, seo.get("thumb_text", ""), des, out)
     return des
 
 
@@ -919,9 +933,93 @@ def run(day: str | None, teste: bool):
         return 1
 
 
+# ---------------------------------------------------------------- repostagem (pedido do Victor, 04/12)
+def _hist_salvar(day: str, entry: dict):
+    if (DATA / "historico.json").exists():
+        jsave(DATA / "historico.json", [entry if h.get("date") == day else h for h in history()])
+    else:
+        jsave(DATA / day / "publicado.json", entry)
+
+
+def yt_privar(video_id: str) -> bool:
+    r = requests.put(f"{API}/videos", params={"part": "status"}, headers=yt_headers(), timeout=30,
+                     json={"id": video_id, "status": {"privacyStatus": "private"}})
+    return r.status_code == 200
+
+
+def repostar(limite: int = int(os.environ.get("REPOSTAR_MAX", "12"))) -> int:
+    """Reenvia TODOS os longos já enviados (no ar ou agendados) como vídeos novos, públicos em minutos, com título,
+    descrição, tags e capa CTR novos. O antigo fica privado (ou, se o token não deixa, anotado para tirar no Studio).
+    Rodada única por 'onda' (longo/repostar.txt); um vídeo já repostado nesta onda não volta."""
+    onda = (HERE / "repostar.txt").read_text().split()[0] if (HERE / "repostar.txt").exists() else "1"
+    regf = DATA / "repostados.json"
+    reg = jload(regf, {})
+    alvo = [h for h in sorted(history(), key=lambda x: x.get("date", "")) if h.get("video_id") and h.get("onda") != onda]
+    log(f"repostar: onda {onda}, {len(alvo)} vídeos")
+    pl = yt_playlist()
+    feitos = 0
+    for h in alvo[:limite]:
+        day, old = h["date"], h["video_id"]
+        d, m = DATA / day, MEDIA / day
+        m.mkdir(parents=True, exist_ok=True)
+        try:
+            script, seo_old = jload(d / "roteiro.json"), jload(d / "seo.json", {})
+            if not script:
+                log(f"repostar {day}: sem roteiro, pulando"); continue
+            voz = step_narracao(script, m)
+            step_montagem(script, voz, m)
+            ts = int(time.time())
+            if (d / "seo.json").exists():
+                (d / "seo.json").rename(d / f"seo.json.antigo-{ts}")
+            usados = [h.get("title", ""), seo_old.get("title", "")] + list(h.get("titulos_antigos", []))
+            seo = step_seo(script, voz, d, evitar=usados)
+            for f in (m / "capa.jpg", m / "capa_base.jpg"):
+                f.unlink(missing_ok=True)
+            step_capa(script, seo, m)
+            shutil.copy(m / "capa.jpg", d / "capa.jpg")
+            desc = seo["description"]
+            prev = [x for x in history() if x.get("video_id") and x.get("date", "") < day]
+            if prev:
+                desc += f"\n\nWatch next: {prev[-1]['title']} https://youtu.be/{prev[-1]['video_id']}"
+            if pl:
+                desc += f"\n\nAll full episodes: https://www.youtube.com/playlist?list={pl}"
+            when = (datetime.now(timezone.utc) + timedelta(minutes=12)).replace(second=0, microsecond=0)
+            vid = yt_upload(m / "video.mp4", seo["title"], desc[:5000], seo["tags"], when)
+            try:
+                yt_thumbnail(vid, m / "capa.jpg")
+            except Exception as e:
+                alert(day, "repostar-capa", str(e)[:200])
+            if pl:
+                try:
+                    yt_playlist_add(pl, vid)
+                except Exception as e:
+                    log("playlist:", e)
+            privado = False
+            try:
+                privado = yt_privar(old)
+            except Exception:
+                pass
+            entry = {**h, "title": seo["title"], "video_id": vid, "publish_at": when.isoformat(), "onda": onda,
+                     "substitui": old, "titulos_antigos": [t for t in usados if t]}
+            _hist_salvar(day, entry)
+            reg[old] = {"novo": vid, "data": day, "quando": datetime.now(timezone.utc).isoformat(), "privado": privado,
+                        "titulo_antigo": h.get("title", ""), "titulo_novo": seo["title"]}
+            jsave(regf, reg)
+            feitos += 1
+            log(f"repostado {day}: {old} -> https://youtu.be/{vid} '{seo['title']}' (antigo {'privado' if privado else 'AINDA NO AR: tirar no Studio'})")
+        except Exception as e:
+            import traceback
+            where = " | ".join(f"{Path(fr.filename).name}:{fr.lineno}" for fr in traceback.extract_tb(e.__traceback__)[-3:])
+            alert(day, "repostar", f"{type(e).__name__}: {str(e)[:200]} [{where}]")
+            if "quota" in str(e).lower():
+                break
+    log(f"repostar: {feitos} feitos")
+    return 0
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "capas", "titulos"])
+    ap.add_argument("cmd", choices=["run", "capas", "titulos", "repostar"])
     ap.add_argument("--date")
     ap.add_argument("--teste", action="store_true")
     ap.add_argument("--mover", default="", help="DE,PARA: muda a data de um vídeo já publicado")
@@ -932,6 +1030,8 @@ if __name__ == "__main__":
         sys.exit(trocar_capas())
     if a.cmd == "titulos":
         sys.exit(trocar_titulos())
+    if a.cmd == "repostar":
+        sys.exit(repostar())
     if a.mover:
         sys.exit(refazer(a.mover.split(",")[0]) if a.mover.endswith(",refazer") else mover(*a.mover.split(",")))
     sys.exit(run(a.date, a.teste))
