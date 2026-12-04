@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
+      # chave Gemini própria do canal (projeto Google separado = cota separada); vazia → usa a do .env
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       DRY_RUN: ${{ inputs.dry_run || '0' }}
       KOKORO_PYTHON: /opt/kokoro/bin/python
       HF_HUB_DISABLE_XET: "1"
