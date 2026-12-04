@@ -615,7 +615,7 @@ def step_capa(script: dict, seo: dict, m: Path) -> Path:
     if out.exists():
         return out
     des = _capa(script, seo, m / "stills", out, {**_CTX, "script": script, "dir": m / "stills"})
-    jsave(DATA / m.name / "capa_design.json", des)
+    jsave(DATA / m.name / "capa_design.json", {**des, "quando": datetime.now(timezone.utc).isoformat()})
     return out
 
 
@@ -629,8 +629,16 @@ def trocar_capas(limite: int = int(os.environ.get("CAPAS_MAX", "30"))) -> int:
         if not vid or not day:
             continue
         d = DATA / day
-        if jload(d / "capa_design.json", {}).get("chave") == des["chave"]:
+        cd = jload(d / "capa_design.json", {})
+        if cd.get("chave") == des["chave"]:
             continue
+        # capa nova (vídeo novo ou repostado, ou trocada por outra rotina) fica pelo menos 3 dias antes de trocar
+        try:
+            marco = datetime.fromisoformat(cd.get("quando") or h.get("upload_at") or h.get("publish_at") or "")
+            if datetime.now(timezone.utc) - marco < timedelta(days=3):
+                continue
+        except ValueError:
+            pass
         script, seo = jload(d / "roteiro.json"), jload(d / "seo.json")
         if not script or not seo:
             continue
@@ -640,7 +648,7 @@ def trocar_capas(limite: int = int(os.environ.get("CAPAS_MAX", "30"))) -> int:
         try:
             got = _capa(script, seo, MEDIA / day / "stills", m / "capa.jpg", {"script": script, "dir": m, "log": log})
             yt_thumbnail(vid, m / "capa.jpg")
-            jsave(d / "capa_design.json", got)
+            jsave(d / "capa_design.json", {**got, "quando": datetime.now(timezone.utc).isoformat()})
             feitas += 1
             log(f"capa trocada: {day} {vid} -> {got['layout']}/{got['estilo']}")
         except Exception as e:
@@ -665,7 +673,8 @@ def trocar_titulos(limite: int = int(os.environ.get("TITULOS_MAX", "30"))) -> in
             when = datetime.fromisoformat(h.get("publish_at", ""))
         except ValueError:
             continue
-        if h.get("video_id") and when < now and st.get(h["video_id"], {}).get("bloco") != b and not st.get(h["video_id"], {}).get("sumiu"):
+        if h.get("video_id") and when < now - timedelta(days=3) and st.get(h["video_id"], {}).get("bloco") != b \
+                and not st.get(h["video_id"], {}).get("sumiu"):          # vídeo novo/repostado guarda o título 3 dias
             vivos.append(h)
     vivos = vivos[:limite]
     log(f"títulos: bloco {b}, fórmula '{form[0]}', {len(vivos)} vídeos para renomear")

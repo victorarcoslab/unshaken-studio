@@ -125,7 +125,7 @@ def run(maximo: int, dry: bool) -> int:
 
     # YouTube: no ar (hora de publicação já passou), ainda não renomeado neste bloco, mais novos primeiro
     yts = [p for p in posts if p.get("platform") == "youtube" and p.get("platform_id") and not p.get("mock")
-           and p.get("state") in ("scheduled", "published") and pub(p) and pub(p) < now
+           and p.get("state") in ("scheduled", "published") and pub(p) and pub(p) < now - timedelta(days=3)
            and st.get(p["key"], {}).get("bloco") != b and not st.get(p["key"], {}).get("sumiu")]
     yts.sort(key=lambda p: pub(p), reverse=True)
     yts = yts[:maximo]
