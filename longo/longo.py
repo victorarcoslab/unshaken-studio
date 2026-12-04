@@ -645,9 +645,9 @@ def _capa(script: dict, seo: dict, stills: Path, out: Path, ctx: dict) -> dict:
         finally:
             rodizio.estilos.usar("traco")
     import capa_ctr                                   # formato de clique: close enorme + painel de cor + 2-4 palavras gigantes
-    var = int(hashlib.md5(des["chave"].encode()).hexdigest(), 16) % len(capa_ctr.CORES)
+    var, fonte = rodizio.variante_ctr(len(capa_ctr.CORES))   # cor e fonte mudam a cada bloco de 3 dias
     try:
-        capa_ctr.compor(src, seo.get("thumb_text", ""), out, HERE / "fonts" / "Anton-Regular.ttf", var)
+        capa_ctr.compor(src, seo.get("thumb_text", ""), out, fonte, var)
         des = {**des, "layout": f"ctr{var}"}
     except Exception as e:
         log("capa ctr falhou, usando o layout do rodízio:", type(e).__name__, e)
