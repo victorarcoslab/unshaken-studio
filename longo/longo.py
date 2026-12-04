@@ -196,6 +196,37 @@ def yt_upload(video: Path, title: str, description: str, tags: list[str], publis
             rng = q.headers.get("Range"); offset = int(rng.split("-")[1]) + 1 if rng else 0
 
 
+def yt_playlist() -> str | None:
+    """Playlist dos vídeos longos do canal (cria na primeira vez). Playlist e link na descrição seguram o espectador
+    por mais vídeos (horas para o YPP). Token sem o escopo `youtube` (só upload): devolve None e segue sem playlist."""
+    nome = CANAL.get("playlist") or f"{CANAL['nome']}: Full Episodes"
+    try:
+        r = requests.get(f"{API}/playlists", headers=yt_headers(), timeout=30,
+                         params={"part": "snippet", "mine": "true", "maxResults": 50})
+        if r.status_code != 200:
+            log("playlist: sem permissão para listar", r.status_code); return None
+        for it in r.json().get("items", []):
+            if it["snippet"]["title"] == nome:
+                return it["id"]
+        r = requests.post(f"{API}/playlists", params={"part": "snippet,status"}, headers=yt_headers(), timeout=30, json={
+            "snippet": {"title": nome, "description": f"Every full-length video from {CANAL['nome']}, newest first."},
+            "status": {"privacyStatus": "public"}})
+        if r.status_code != 200:
+            log("playlist: não deu para criar", r.status_code); return None
+        return r.json()["id"]
+    except Exception as e:
+        log("playlist:", type(e).__name__); return None
+
+
+def yt_playlist_add(pl: str, video_id: str):
+    r = requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=yt_headers(), timeout=30, json={
+        "snippet": {"playlistId": pl, "position": 0, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+    if r.status_code != 200:                     # posição 0 falha em playlist ordenada pelo YouTube: põe no fim
+        r = requests.post(f"{API}/playlistItems", params={"part": "snippet"}, headers=yt_headers(), timeout=30, json={
+            "snippet": {"playlistId": pl, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+    log("playlist:", "vídeo incluído" if r.status_code == 200 else f"falhou {r.status_code}")
+
+
 def yt_thumbnail(video_id: str, jpg: Path):
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/thumbnails/set", params={"videoId": video_id},
                       headers={**yt_headers(), "Content-Type": "image/jpeg"}, data=jpg.read_bytes(), timeout=120)
@@ -766,7 +797,19 @@ def run(day: str | None, teste: bool):
         if publish:
             step = "publicar"
             when = datetime.fromisoformat(day).replace(hour=int(MODO.get("hora_utc", 20)), tzinfo=timezone.utc)
-            vid = yt_upload(m / "video.mp4", seo["title"], seo["description"], seo["tags"], when)
+            pl = yt_playlist()
+            desc = seo["description"]
+            prev = [h for h in history() if h.get("video_id")]
+            if prev:                                     # link clicável para o longo anterior: mais uma sessão de vídeo
+                desc += f"\n\nWatch next: {prev[-1]['title']} https://youtu.be/{prev[-1]['video_id']}"
+            if pl:
+                desc += f"\n\nAll full episodes: https://www.youtube.com/playlist?list={pl}"
+            vid = yt_upload(m / "video.mp4", seo["title"], desc[:5000], seo["tags"], when)
+            if pl:
+                try:
+                    yt_playlist_add(pl, vid)
+                except Exception as e:
+                    alert(day, "playlist", str(e))
             entry.update(video_id=vid, publish_at=when.isoformat())
             try:
                 yt_thumbnail(vid, m / "capa.jpg")
