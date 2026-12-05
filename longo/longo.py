@@ -545,8 +545,13 @@ _CTX: dict = {}
 MOVES = ["in", "left", "out", "right", "in_tl", "out_br"]
 
 
-def _clip(i: int, still: Path, t0: float, dur: float, ass: Path, out: Path, preset: str):
+def _clip(i: int, still: Path, t0: float, dur: float, ass: Path, out: Path, preset: str, seq=None):
     n = max(2, round(dur * FPS)); mv = MOVES[i % len(MOVES)]
+    if seq:                                              # movimento.py: vários desenhos na mesma tomada, a câmera segue igual
+        try:
+            return _clip_seq(i, seq, t0, n, mv, ass, out, preset)
+        except Exception as e:  # noqa: BLE001 - se falhar, a tomada sai com a imagem única
+            log(f"movimento: beat {i} sem movimento ({type(e).__name__}: {str(e)[:80]})")
     Z = 0.10                                             # zoom lento: 10% ao longo do beat
     z = {"in": f"1+{Z}*on/{n}", "out": f"{1 + Z}-{Z}*on/{n}", "in_tl": f"1+{Z}*on/{n}", "out_br": f"{1 + Z}-{Z}*on/{n}"}.get(mv, f"{1 + Z}")
     cx, cy = "(iw-iw/zoom)/2", "(ih-ih/zoom)/2"
@@ -557,6 +562,79 @@ def _clip(i: int, still: Path, t0: float, dur: float, ass: Path, out: Path, pres
           f"setpts=PTS+{t0:.3f}/TB,subtitles='{ass}':fontsdir='{HERE / 'fonts'}',setpts=PTS-STARTPTS,format=yuv420p")
     sh(["ffmpeg", "-y", "-v", "error", "-i", str(still), "-vf", vf, "-frames:v", str(n), "-r", str(FPS),
         "-c:v", "libx264", "-preset", preset, "-crf", "19", "-g", str(FPS * 2), "-an", str(out)])
+
+
+def _zoom(mv: str, n: int):
+    Z = 0.10
+    z = {"in": f"1+{Z}*on/{n}", "out": f"{1 + Z}-{Z}*on/{n}", "in_tl": f"1+{Z}*on/{n}", "out_br": f"{1 + Z}-{Z}*on/{n}"}.get(mv, f"{1 + Z}")
+    cx, cy = "(iw-iw/zoom)/2", "(ih-ih/zoom)/2"
+    x = {"left": f"(iw-iw/zoom)*(1-on/{n})", "right": f"(iw-iw/zoom)*on/{n}", "in_tl": f"(iw-iw/zoom)*0.3", "out_br": f"(iw-iw/zoom)*0.7"}.get(mv, cx)
+    y = {"in_tl": f"(ih-ih/zoom)*0.35", "out_br": f"(ih-ih/zoom)*0.65"}.get(mv, cy)
+    return z, x, y
+
+
+def _clip_seq(i: int, seq: list, t0: float, n: int, mv: str, ass: Path, out: Path, preset: str):
+    """Como _clip, mas a entrada é uma lista [(jpg, segundos)]: a imagem troca dentro da tomada e o zoom é contínuo."""
+    lista = out.with_suffix(".txt")
+    linhas = []
+    for f, seg in seq:
+        linhas += [f"file '{Path(f).resolve()}'", f"duration {max(seg, 1.0 / FPS):.4f}"]
+    linhas.append(f"file '{Path(seq[-1][0]).resolve()}'")
+    lista.write_text("\n".join(linhas) + "\n")
+    z, x, y = _zoom(mv, n)
+    fade = f",fade=t=in:st=0:d=0.18" if i else ""
+    vf = (f"fps={FPS},scale={W * 2}:{H * 2}:flags=bicubic,zoompan=z='{z}':x='{x}':y='{y}':d=1:s={W}x{H}:fps={FPS}{fade},"
+          f"setpts=PTS+{t0:.3f}/TB,subtitles='{ass}':fontsdir='{HERE / 'fonts'}',setpts=PTS-STARTPTS,format=yuv420p")
+    sh(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-vf", vf, "-frames:v", str(n),
+        "-r", str(FPS), "-c:v", "libx264", "-preset", preset, "-crf", "19", "-g", str(FPS * 2), "-an", str(out)])
+    if not out.exists() or out.stat().st_size < 2000:
+        raise RuntimeError("clipe vazio")
+
+
+def _movimento(beats: list, script: dict, ctx: dict, stills: Path, starts: list, ends: list) -> dict:
+    """Sequência de desenhos de cada beat (movimento.py). {} = tudo parado, como antes. Guarda em stills/NNN.mov.json."""
+    out = {}
+    try:
+        sys.path.insert(0, str(HERE.parent / "criador-de-videos")); sys.path.insert(0, str(HERE))
+        import movimento
+        if not movimento.ligado():
+            return {}
+        movimento.FPS_ANIM = float(os.environ.get("MOVIMENTO_FPS_LONGO", "4"))
+        movimento.MAX_S = float(os.environ.get("MOVIMENTO_MAX_S_LONGO", "900"))
+        movimento.novo_video()
+        chave = next((k for k in ("traco_plan", "quadro_plan") if isinstance(ctx.get(k), list)), None)
+        plan = ctx.get(chave) if chave else None
+        t = time.time()
+        ordem = list(range(0, len(beats), 2)) + list(range(1, len(beats), 2))   # se o teto de tempo acabar, fica um sim, um não
+        for i in ordem:
+            reg = stills / f"{i:03d}.mov.json"
+            if reg.exists():
+                try:
+                    seq = [(f, d) for f, d in json.loads(reg.read_text())]
+                    if seq and all(Path(f).exists() for f, _ in seq):
+                        out[i] = seq
+                    continue
+                except Exception:  # noqa: BLE001
+                    pass
+            if not plan or i >= len(plan) or not isinstance(plan[i], dict):
+                continue
+            orig, b = plan[i], beats[i]
+            pedido = {**b, "index": i, "chapter_title": script["chapters"][b["chapter"]]["title"]}
+
+            def desenhar(q, f, i=i, pedido=pedido):
+                plan[i] = q
+                try:
+                    visual.render_still(pedido, ctx, Path(f))
+                finally:
+                    plan[i] = orig
+            seq = movimento.sequencia(desenhar, orig, ends[i] - starts[i], str(stills / f"{i:03d}"), log)
+            reg.write_text(json.dumps(seq or []))
+            if seq:
+                out[i] = seq
+        log(f"movimento: {len(out)}/{len(beats)} beats ({time.time() - t:.0f}s)")
+    except Exception as e:  # noqa: BLE001
+        log(f"movimento desligado nesta rodada ({type(e).__name__}: {str(e)[:80]})")
+    return out
 
 
 def step_montagem(script: dict, voz: dict, m: Path) -> Path:
@@ -579,6 +657,7 @@ def step_montagem(script: dict, voz: dict, m: Path) -> Path:
         p = stills / f"{i:03d}.jpg"
         if not p.exists():
             visual.render_still({**b, "index": i, "chapter_title": script["chapters"][b["chapter"]]["title"]}, ctx, p)
+    mov = _movimento(beats, script, _CTX, stills, starts, ends)
     rodizio.estilos.usar("traco")
     log(f"imagens ({visual.NAME}, {_ESTILO['v']}): {len(beats)} em {time.time() - t:.0f}s")
     ass = m / "legendas.ass"; build_ass(script, voz, ass, total)
@@ -587,7 +666,7 @@ def step_montagem(script: dict, voz: dict, m: Path) -> Path:
     t = time.time()
     with ThreadPoolExecutor(max_workers=int(os.environ.get("LONGO_WORKERS", os.cpu_count() or 2))) as ex:
         list(ex.map(lambda i: (clips / f"{i:03d}.mp4").exists() or _clip(
-            i, stills / f"{i:03d}.jpg", starts[i], ends[i] - starts[i], ass, clips / f"{i:03d}.mp4", preset), range(len(beats))))
+            i, stills / f"{i:03d}.jpg", starts[i], ends[i] - starts[i], ass, clips / f"{i:03d}.mp4", preset, mov.get(i)), range(len(beats))))
     (m / "lista.txt").write_text("".join(f"file 'clips/{i:03d}.mp4'\n" for i in range(len(beats))))
     log(f"clipes em {time.time() - t:.0f}s")
     # trilha própria (sintetizada, sem direitos de terceiros), baixinha, trocando de faixa a cada ~100 s
@@ -1076,6 +1155,8 @@ if __name__ == "__main__":
     if a.cmd == "capas":
         sys.exit(trocar_capas())
     if a.cmd == "titulos":
+        if json.loads((HERE / "modo.json").read_text()).get("titulos") is False:   # desligado em 2026-12-05
+            log("troca de títulos desligada em longo/modo.json"); sys.exit(0)
         sys.exit(trocar_titulos())
     if a.cmd == "repostar":
         sys.exit(repostar())

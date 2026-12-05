@@ -7,5 +7,7 @@
  ],
  "adiantar_dias": 7,
  "hora_utc": 20,
- "nota": "ativo=false: rodadas agendadas não fazem nada. publicar=false: nada vai ao YouTube. motor: visual usado (longo/visual.py); só publica se o motor estiver em motores_aprovados. hora_utc: horário de estreia (20 UTC = 17h de Brasília, tarde nos EUA). Canal estoico: motor traco aprovado como caminho pelo dono em 2026-12-01 18:07 UTC; segue desligado (ativo=false) até o canal existir."
+ "nota": "ativo=false: rodadas agendadas não fazem nada. publicar=false: nada vai ao YouTube. motor: visual usado (longo/visual.py); só publica se o motor estiver em motores_aprovados. hora_utc: horário de estreia (20 UTC = 17h de Brasília, tarde nos EUA). Canal estoico: motor traco aprovado como caminho pelo dono em 2026-12-01 18:07 UTC; segue desligado (ativo=false) até o canal existir. 2026-12-05: titulos=false (título de vídeo no ar não é mais trocado a cada 3 dias); movimento=true (movimento real em cada beat, movimento.py).",
+ "titulos": false,
+ "movimento": true
 }
