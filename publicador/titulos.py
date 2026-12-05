@@ -198,4 +198,10 @@ if __name__ == "__main__":
     ap.add_argument("--max", type=int, default=int(os.environ.get("TITULOS_MAX", "40")))
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
+    try:   # liga/desliga: "titulos" em nuvem/modo.json (desligado em 2026-12-05: metadado rotativo pesa na revisão do YouTube)
+        if json.loads((HERE.parent / "nuvem" / "modo.json").read_text()).get("titulos") is False:
+            print("[títulos] desligado em nuvem/modo.json", flush=True)
+            sys.exit(0)
+    except (OSError, ValueError):
+        pass
     sys.exit(run(a.max, a.dry))

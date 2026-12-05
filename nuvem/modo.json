@@ -1,5 +1,8 @@
 {
  "ativo": true,
  "publicar": true,
- "nota": "Shorts ligados em 2026-12-01 (motor traco, só YouTube; TikTok entra quando a conta existir). ativo=false: rodadas agendadas não fazem nada. publicar=false: nada é postado (DRY_RUN)."
+ "nota": "Shorts ligados em 2026-12-01 (motor traco, só YouTube; TikTok entra quando a conta existir). ativo=false: rodadas agendadas não fazem nada. publicar=false: nada é postado (DRY_RUN). 2026-12-05 (Victor: fazer o necessário para monetizar): reenvio=false (não repostar vídeo de 0 views como envio novo) e titulos=false (não trocar o título de vídeos no ar a cada 3 dias), porque upload repetido e metadado rotativo pesam contra o canal na revisão do YouTube; movimento=true liga movimento real dentro de cada tomada (movimento.py).",
+ "reenvio": false,
+ "titulos": false,
+ "movimento": true
 }
