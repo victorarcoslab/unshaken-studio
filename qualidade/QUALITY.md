@@ -60,3 +60,10 @@ The channel keeps posting 5 videos a day: repetition is fixed by redoing the vid
 `qa.py check` now also runs `check_monetization` (from `../auditor-do-canal/auditor.py`): video over 60 s (TikTok
 Creator Rewards), disclaimer, ad-unfriendly words in title/cover/hook, sure-money promises, hashtag/tag limits. Its `fail`
 items route through `qa.py fix` like any other (script/SEO redo); `warn` items are for your judgement in the value review.
+
+## Retention method (owner, 2026-12-05)
+Three levels on every video: mechanical (every beat has a reason), experiential (every 5-10 s gives new practical or
+emotional value, no two beats alike), narrative (each beat builds on the last); plus moving emotion, wide appeal, no
+implied repetition, no non-progressive beat, one peak in the second half and the strongest line last (peak-end rule).
+The full text is `REVIEWER` in `../retencao.py` and is part of your rules (the cloud run appends it automatically; the
+script checker enforces the measurable part with `retencao.check_beats`).

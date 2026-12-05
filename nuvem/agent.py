@@ -19,6 +19,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from llm import ask_json, LLMError  # noqa: E402
 
 AG = Path(__file__).resolve().parent.parent          # .../agentes
+sys.path.append(str(AG))
+import retencao as RET  # noqa: E402  (método de retenção do time, 2026-12-05)
 DATA = Path(__file__).parent / "data"
 ALERTS = DATA / "alertas.jsonl"
 PY = sys.executable
@@ -130,7 +132,7 @@ def _used_today(date: str, slot: int) -> str:
 
 
 def _script_system() -> str:
-    return (md("roteirista/SCRIPTWRITER.md") + "\n\nYou are this Scriptwriter. Python runs the commands for you. "
+    return (md("roteirista/SCRIPTWRITER.md") + "\n" + RET.WRITER + "\n\nYou are this Scriptwriter. Python runs the commands for you. "
             "Answer with ONLY one JSON object matching ScriptDraft.\n<schema.py>\n" + md("roteirista/schema.py")
             + "\n</schema.py>\n<example>\n" + md("roteirista/fixtures/example_script.json") + "\n</example>")
 
@@ -312,7 +314,7 @@ def _do_order(date: str, n: int, order: dict) -> None:
 
 def qa(date: str, passes: int = 3):
     """check -> veredito visual do Gemini -> fix (ordens) -> executa as ordens -> de novo, até passar ou esgotar."""
-    rules = md("qualidade/QUALITY.md")
+    rules = md("qualidade/QUALITY.md") + RET.REVIEWER
     done_orders: set[str] = set()
     for _ in range(passes):
         sh(["qa.py", "check", "--date", date], "qualidade", 3600)
@@ -342,7 +344,7 @@ def qa(date: str, passes: int = 3):
 
 
 def revisor(limit: int = 6):
-    rules = md("revisor-geral/REVISOR.md")
+    rules = md("revisor-geral/REVISOR.md") + RET.REVIEWER
     for _ in range(limit):
         _, nx = sh(["revisor.py", "next"], "revisor-geral")
         m = re.match(r"(\d{4}-\d{2}-\d{2}) (\d+)", nx.strip())
