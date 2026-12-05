@@ -16,8 +16,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.append(str(HERE.parent))
 import requests
 from llm import ask_json, LLMError
+import retencao as RET  # método de retenção do time (2026-12-05)
 import visual
 import rodizio                                     # rodízio a cada 3 dias: estilo, legendas e capa
 _ESTILO = {"v": "traco"}
@@ -303,7 +305,7 @@ structure stretched out: more time jumps, more reversals, deeper consequences. T
 title sentence itself. Do not just repeat the Short: it becomes the first act."""
     feedback = ""
     for attempt in range(3):
-        outline = ask_json(STYLE, f"""Plan ONE long-form video (8 to 10 minutes) for {day}.
+        outline = ask_json(STYLE, RET.LONG_OUTLINE + "\n\n" + f"""Plan ONE long-form video (8 to 10 minutes) for {day}.
 It must earn watch time: one complete story with a real problem, rising stakes, a turning point and a payoff,
 teaching ONE core idea of the channel in depth (not a list of tips, not a stretched short).
 Structure: a cold-open hook (the most dramatic moment or number, then "let's go back"), then {n_ch} chapters.
@@ -338,6 +340,7 @@ they are spoken is not needed: write $4,200 and 12%); "scene" = what the still i
 drawable: who (by name), doing what, where, with which object and facial expression, max 30 words, no text in
 the picture; "label" = optional short on-screen figure or phrase (max 4 words, e.g. "$4,200 debt"), only when a
 number or key term is spoken, else "". Vary places and actions: never two beats in a row with the same scene.
+{RET.LONG_BEATS}
 Each chapter has {int(per * 1.12)} to {int(per * 1.25)} words (10 to 12 beats); count them, shorter chapters are rejected."""
     chapters, prev = [], ""
     groups = [[-1, 0, 1, 2], [3, 4], [5, 6]] if not teste else [[-1, 0, 1]]
@@ -388,6 +391,24 @@ Answer JSON: {{"parts": [{{"title": "HOOK or the chapter title", "beats": [{{"sa
         for p, i in zip(parts, g):
             chapters.append({"title": "Intro" if i < 0 else outline["chapters"][i]["title"], "beats": p["beats"]})
             prev += " " + " ".join(b["say"] for b in p["beats"])
+    # passe de retenção: reescreve só as falas repetidas, paradas ou fora do tema (se o Gemini falhar, segue sem)
+    try:
+        numbered = [f"{ci}.{bi} {b['say']}" for ci, c in enumerate(chapters) for bi, b in enumerate(c["beats"])]
+        ed = ask_json(RET.LONG_EDIT, f"Premise: {outline.get('premise')}\nPlanned figures: {outline.get('numbers')}\n"
+                      "Lines (chapter.beat text):\n" + "\n".join(numbered), temperature=0.4)
+        done = 0
+        for f in (ed.get("fixes") or [])[:12]:
+            try:
+                ci, bi = (int(x) for x in str(f["id"]).split("."))
+                say = str(f["say"]).strip()
+                if 12 <= len(say.split()) <= 38 and not any(x in say.lower() for x in BANNED):
+                    chapters[ci]["beats"][bi]["say"] = say
+                    done += 1
+            except (KeyError, ValueError, IndexError, TypeError):
+                pass
+        log(f"passe de retenção: {done} falas reescritas")
+    except (LLMError, AttributeError) as e:
+        log(f"passe de retenção pulado: {e}")
     # revisão das contas e da coerência antes de gastar narração e imagens (corrige só os beats errados)
     for _ in range(2):
         numbered = [f"{ci}.{bi} {b['say']}" for ci, c in enumerate(chapters) for bi, b in enumerate(c["beats"])]

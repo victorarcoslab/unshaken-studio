@@ -16,6 +16,19 @@ AGENT_DIMS = defaultdict(list)
 for d, o in A.OWNER.items():
     AGENT_DIMS[o].append(d)
 
+def _team_methods() -> list:
+    """Regras de método que valem para todo o time (não dependem de medição), ex.: retenção 2026-12-05."""
+    try:
+        import sys
+        from pathlib import Path
+        sys.path.append(str(Path(__file__).resolve().parent.parent))
+        import retencao
+        return [retencao.LEARNING]
+    except Exception:
+        return []
+
+
+TEAM_METHODS = _team_methods()
 HOW_TO_USE = (
     "Read this before choosing. 'prefer' = measured to work on our channel (effect after controlling for every other "
     "choice, 95%+ sure). 'avoid' = measured to hurt. 'explore' = not enough videos yet: keep testing these on purpose "
@@ -56,7 +69,7 @@ def build(rows: list[dict], now: datetime | None = None) -> dict:
            "status": status, "videos_measured": dict(n_by_plat), "videos_published": len(rows),
            "not_distributed": [r["key"] for r in rows if r.get("excluded") == "not_distributed"],
            "awaiting_sync": [r["key"] for r in rows if r.get("excluded") == "awaiting_sync"],
-           "window_days": S.WINDOW_DAYS, "how_to_use": HOW_TO_USE,
+           "window_days": S.WINDOW_DAYS, "how_to_use": HOW_TO_USE, "team_methods": TEAM_METHODS,
            "outcomes_explained": S.OUTCOMES, "agents": {}}
     ranked = sorted(measured, key=lambda r: r["outcomes"]["perf"], reverse=True)
     out["top_videos"] = [_ex(r) for r in ranked[:5]]

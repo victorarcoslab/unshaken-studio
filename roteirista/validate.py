@@ -1,5 +1,9 @@
 """Validação de roteiros sem IA: contagem de palavras, duração e anti-repetição."""
 from __future__ import annotations
+import sys
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+import retencao  # noqa: E402
 import config as C
 from schema import ScriptDraft
 import re
@@ -77,4 +81,5 @@ def check(script: dict, memory: Memory, day: str, today_done: list[dict]) -> lis
             errs.append(f'hook_type "{script["hook_type"]}" already used today (slot {s["slot"]}). Pick another.')
         if s["structure"] == script["structure"]:
             errs.append(f'structure "{script["structure"]}" already used today (slot {s["slot"]}). Pick another.')
+    errs += retencao.check_beats(script.get("beats") or [])   # método de retenção (2026-12-05)
     return errs

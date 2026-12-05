@@ -183,3 +183,14 @@ rule). Problems become work orders that each agent reads in its own context (`au
 closes with `auditor.py close ID`. The daily report carries `auditor.py summary`. Never asks the owner anything; the only
 escalation is "requirements reached: apply in Studio / TikTok" (needs his account).
 
+## Retention method for the whole team (Victor, 2026-12-05)
+Source: Mario Joos's retention checklist, sent by Victor. One file, `retencao.py`, holds it for every agent:
+- Scriptwriter (Shorts and long): three levels (mechanical, experiential, narrative), emotion that moves, visual
+  variety, wide appeal, hedonic + eudaimonic enjoyment, peak-end rule. `roteirista/validate.py` rejects two beats
+  that say the same thing, the same emotion three beats in a row, fewer than three emotions, and two neighbouring
+  beats with the same picture.
+- Quality and Revisor Geral: the same list is judged inside "value" (implied repetition, non-progressive beat,
+  random moments, off-topic reference, flat emotion, weak ending).
+- Long video (`longo/longo.py`): the outline and the beats get the rules, and a retention editor pass rewrites
+  repeated, static or off-topic lines before the math check.
+It never overrides the standing rules (length, never similar topics, end on the payoff, style rotation every 3 days).

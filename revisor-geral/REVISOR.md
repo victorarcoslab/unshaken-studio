@@ -56,3 +56,10 @@ Se algo falhar: `python revisor.py release --date D --slot N`, anote em `data/re
 - Se o token do YouTube não deixar tirar um agendado (escopo só de upload), o vídeo fica `pull_pending` e entra em
   `publisher.py studio-pending` como "TIRAR DO AR": a próxima sessão com o navegador do Claude no computador do
   the owner muda para Privado no Studio e roda `publisher.py pulled-done <id>`. Nunca pergunte ao the owner.
+
+## Retention method (owner, 2026-12-05)
+Three levels on every video: mechanical (every beat has a reason), experiential (every 5-10 s gives new practical or
+emotional value, no two beats alike), narrative (each beat builds on the last); plus moving emotion, wide appeal, no
+implied repetition, no non-progressive beat, one peak in the second half and the strongest line last (peak-end rule).
+The full text is `REVIEWER` in `../retencao.py` and is part of your rules (the cloud run appends it automatically; the
+script checker enforces the measurable part with `retencao.check_beats`).
