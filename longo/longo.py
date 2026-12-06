@@ -23,6 +23,7 @@ import retencao as RET  # método de retenção do time (2026-12-05)
 import visual
 import rodizio                                     # rodízio a cada 3 dias: estilo, legendas e capa
 import capa_historia                               # capa específica de cada história (2026-12-06)
+import capa_split                                  # capa antes/depois aprovada pelo dono (2026-12-06)
 _ESTILO = {"v": "traco"}
 
 DATA, MEDIA = HERE / "data", HERE / "media"
@@ -719,7 +720,7 @@ will learn. No hashtags, no links, no timestamps.", "tags": ["12 to 18 search ph
 "hashtags": ["3 hashtags without #"], "thumb_text": "2 to 4 SHORT words (max 18 characters), huge-font hook: a dollar amount or number plus a shock word,
 or a blunt tension, different words from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)",
 "pergunta": "one short question to the viewer about a choice in this story that makes them want to answer in the comments",
-{capa_historia.PROMPT_CONCEITO}}}
+{capa_split.PROMPT_SPLIT}}}
 Characters: {[c.get('name') for c in script.get('characters', [])]}
 Numbers in the story: {script.get('numbers', '')}""", temperature=0.7)
     title = seo.get("title", script["title"]).strip()
@@ -746,7 +747,7 @@ Numbers in the story: {script.get('numbers', '')}""", temperature=0.7)
     res = {"title": title, "description": desc, "tags": tags, "thumb_text": _cut(str(seo.get("thumb_text", "")), 28),
            "thumb_beat": seo.get("thumb_beat", ""), "chapters": ch,
            "pergunta": str(seo.get("pergunta", ""))[:300],
-           "thumb_concept": seo.get("thumb_concept") if isinstance(seo.get("thumb_concept"), dict) else None}
+           "thumb_split": seo.get("thumb_split") if isinstance(seo.get("thumb_split"), dict) else None}
     jsave(out, res)
     return res
 
@@ -802,19 +803,46 @@ Answer JSON: {{"approve": true/false, "reason": "one short sentence"}}""", image
         return True, f"QA indisponível ({type(e).__name__})"
 
 
+def _conceito_split(script: dict, seo: dict, d: Path | None = None) -> dict:
+    """Conceito antes/depois (o problema na mão do protagonista / o resultado e os dois números). Vem do SEO; vídeo
+    antigo pede ao Gemini uma vez e guarda no seo.json. Número que o roteiro não diz sai da capa."""
+    c = seo.get("thumb_split") if isinstance(seo.get("thumb_split"), dict) else None
+    if not c:
+        got = ask_json(STYLE, f"""Design a BEFORE / AFTER split YouTube thumbnail for this story: left = the worst moment,
+right = how it ends after the fix. Title: {seo.get('title') or script.get('title')}\nPremise: {script.get('premise', '')}
+Characters: {[x.get('name') for x in script.get('characters', [])]}\nNumbers: {script.get('numbers', '')}
+Answer JSON: {{{capa_split.PROMPT_SPLIT}}}""", temperature=0.6)
+        c = got.get("thumb_split", got) if isinstance(got, dict) else None
+        if not isinstance(c, dict) or not c.get("before"):
+            raise RuntimeError("conceito antes/depois vazio")
+        if d is not None and seo:
+            seo["thumb_split"] = c
+            jsave(d / "seo.json", seo)
+    c = json.loads(json.dumps(c))
+    dig = re.sub(r"[^0-9]", "", _texto_roteiro(script) + json.dumps(script.get("numbers", "")))
+    for lado in ("before", "after"):
+        for k in ("number", "object_text"):
+            v = str((c.get(lado) or {}).get(k) or "")
+            n = re.sub(r"[^0-9]", "", v)
+            if n and n not in dig:                   # nunca mostrar um número que o vídeo não diz
+                c.setdefault(lado, {})[k] = ""
+    return c
+
+
 def _capa_historia(script: dict, seo: dict, out: Path, d: Path | None = None) -> dict:
+    """Capa antes/depois (capa_split.py) no estilo da referência aprovada pelo dono em 2026-12-06."""
     from traco.auto import looks_from_cast
-    conc = _conceito(script, seo, d)
-    var, _ = rodizio.variante_ctr(len(capa_historia.PALETAS) * len(capa_historia.LAYOUTS))
+    conc = _conceito_split(script, seo, d)
     cast = looks_from_cast(script.get("characters"))
-    for tentativa in range(2):                     # QA da capa (Gemini vendo a imagem); reprovada: outra composição
-        got = capa_historia.compor(conc, cast, out, HERE / "fonts", var + tentativa * 3, seo.get("thumb_text", ""))
+    var = int(hashlib.md5(str(script.get("title", "")).encode()).hexdigest(), 16) % 97
+    for tentativa in range(2):                     # QA da capa (Gemini vendo a imagem); reprovada: outra variação
+        got = capa_split.compor(conc, cast, out, HERE / "fonts", var + tentativa)
         ok, motivo = _qa_capa(out, script, seo, conc)
         log(f"capa {got['layout']} {got['objeto']}: {'aprovada' if ok else 'reprovada: ' + motivo}")
         if ok:
             break
-    return {"chave": "h1:" + rodizio.desenho_capa()["chave"], "layout": got["layout"], "estilo": "historia",
-            "objeto": got["objeto"], "emocao": got["emocao"]}
+    return {"chave": "h1:" + rodizio.desenho_capa()["chave"], "layout": "historia-split", "estilo": "historia",
+            "objeto": got["objeto"]}
 
 
 def _capa(script: dict, seo: dict, stills: Path, out: Path, ctx: dict) -> dict:
