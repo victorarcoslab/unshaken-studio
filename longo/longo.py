@@ -22,6 +22,7 @@ from llm import ask_json, LLMError
 import retencao as RET  # método de retenção do time (2026-12-05)
 import visual
 import rodizio                                     # rodízio a cada 3 dias: estilo, legendas e capa
+import capa_historia                               # capa específica de cada história (2026-12-06)
 _ESTILO = {"v": "traco"}
 
 DATA, MEDIA = HERE / "data", HERE / "media"
@@ -717,7 +718,10 @@ Answer JSON: {{"title": "max 65 characters, curiosity + clear benefit, truthful,
 will learn. No hashtags, no links, no timestamps.", "tags": ["12 to 18 search phrases people type, lower case"],
 "hashtags": ["3 hashtags without #"], "thumb_text": "2 to 4 SHORT words (max 18 characters), huge-font hook: a dollar amount or number plus a shock word,
 or a blunt tension, different words from the title", "thumb_beat": "the 'say' text of the single most visual, dramatic moment (copy its first 6 words)",
-"pergunta": "one short question to the viewer about a choice in this story that makes them want to answer in the comments"}}""", temperature=0.7)
+"pergunta": "one short question to the viewer about a choice in this story that makes them want to answer in the comments",
+{capa_historia.PROMPT_CONCEITO}}}
+Characters: {[c.get('name') for c in script.get('characters', [])]}
+Numbers in the story: {script.get('numbers', '')}""", temperature=0.7)
     title = seo.get("title", script["title"]).strip()
     if title == title.lower():                 # o Gemini às vezes devolve tudo em minúsculas
         small = {"a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "for", "with", "by", "from", "as"}
@@ -741,7 +745,8 @@ or a blunt tension, different words from the title", "thumb_beat": "the 'say' te
             tags.append(t); n += len(t) + 1
     res = {"title": title, "description": desc, "tags": tags, "thumb_text": _cut(str(seo.get("thumb_text", "")), 28),
            "thumb_beat": seo.get("thumb_beat", ""), "chapters": ch,
-           "pergunta": str(seo.get("pergunta", ""))[:300]}
+           "pergunta": str(seo.get("pergunta", ""))[:300],
+           "thumb_concept": seo.get("thumb_concept") if isinstance(seo.get("thumb_concept"), dict) else None}
     jsave(out, res)
     return res
 
@@ -752,8 +757,72 @@ def _thumb_idx(script: dict, seo: dict) -> int:
     return next((i for i, b in enumerate(beats) if key and key in b["say"].lower()), 0)
 
 
+def _texto_roteiro(script: dict) -> str:
+    return " ".join(b["say"] for b in flat_beats(script)).lower()
+
+
+def _conceito(script: dict, seo: dict, d: Path | None = None) -> dict:
+    """Conceito da capa (objeto concreto da história, o que está escrito nele, emoção). Vem do SEO; vídeo antigo sem
+    conceito pede ao Gemini uma vez (guarda no seo.json); sem Gemini, regras. Número que não está no roteiro sai."""
+    c = seo.get("thumb_concept") if isinstance(seo.get("thumb_concept"), dict) else None
+    if not c:
+        try:
+            got = ask_json(STYLE, f"""Design the YouTube thumbnail concept for this story.
+Title: {seo.get('title') or script.get('title')}\nThumbnail text (already decided): {seo.get('thumb_text', '')}
+Premise: {script.get('premise', '')}\nCharacters: {[x.get('name') for x in script.get('characters', [])]}
+Numbers: {script.get('numbers', '')}
+Answer JSON: {{{capa_historia.PROMPT_CONCEITO}}}""", temperature=0.6)
+            c = got.get("thumb_concept", got) if isinstance(got, dict) else None
+        except Exception as e:  # noqa: BLE001
+            log("capa: conceito pelo Gemini falhou, usando regras:", type(e).__name__, e)
+        if c and d is not None and seo:
+            seo["thumb_concept"] = c
+            jsave(d / "seo.json", seo)
+    c = dict(c or capa_historia.conceito_por_regras(script, seo))
+    txt = _texto_roteiro(script) + " " + json.dumps(script.get("numbers", "")).lower()
+    for k in ("object_text", "object_sub"):          # nunca mostrar na capa um número que o vídeo não diz
+        v = str(c.get(k) or "")
+        digs = re.sub(r"[^0-9]", "", v)
+        if digs and digs not in re.sub(r"[^0-9]", "", txt):
+            c[k] = ""
+    return c
+
+
+def _qa_capa(capa: Path, script: dict, seo: dict, conc: dict) -> tuple[bool, str]:
+    """QA da capa: legível no celular, nada cortado, objeto e texto batem com a história. Sem Gemini: aprova."""
+    try:
+        v = ask_json("You are the strict thumbnail reviewer of a YouTube channel. You only reject real defects.",
+                     f"""Video title: {seo.get('title') or script.get('title')}\nPremise: {script.get('premise', '')}
+The image is the thumbnail. Judge it as it appears on a phone (small). Reject ONLY for: text cut off, overlapping or
+unreadable; the big object or what is written on it does not belong to this story or contradicts the title; a
+broken or garbled drawing (limbs through the face, pieces cut in half, empty white boxes); anything misleading.
+Answer JSON: {{"approve": true/false, "reason": "one short sentence"}}""", images=[str(capa)], temperature=0.1)
+        return bool(v.get("approve", True)), str(v.get("reason", ""))[:160]
+    except Exception as e:  # noqa: BLE001
+        return True, f"QA indisponível ({type(e).__name__})"
+
+
+def _capa_historia(script: dict, seo: dict, out: Path, d: Path | None = None) -> dict:
+    from traco.auto import looks_from_cast
+    conc = _conceito(script, seo, d)
+    var, _ = rodizio.variante_ctr(len(capa_historia.PALETAS) * len(capa_historia.LAYOUTS))
+    cast = looks_from_cast(script.get("characters"))
+    for tentativa in range(2):                     # QA da capa (Gemini vendo a imagem); reprovada: outra composição
+        got = capa_historia.compor(conc, cast, out, HERE / "fonts", var + tentativa * 3, seo.get("thumb_text", ""))
+        ok, motivo = _qa_capa(out, script, seo, conc)
+        log(f"capa {got['layout']} {got['objeto']}: {'aprovada' if ok else 'reprovada: ' + motivo}")
+        if ok:
+            break
+    return {"chave": "h1:" + rodizio.desenho_capa()["chave"], "layout": got["layout"], "estilo": "historia",
+            "objeto": got["objeto"], "emocao": got["emocao"]}
+
+
 def _capa(script: dict, seo: dict, stills: Path, out: Path, ctx: dict) -> dict:
-    """Capa no desenho do bloco de 3 dias de hoje (rodizio.py): ilustração própria + texto no layout do bloco."""
+    """Capa específica da história (capa_historia.py); se falhar, a capa CTR antiga / layout do rodízio."""
+    try:
+        return _capa_historia(script, seo, out, ctx.get("data_dir"))
+    except Exception as e:  # noqa: BLE001
+        log("capa da história falhou, usando a capa CTR:", type(e).__name__, e)
     beats = flat_beats(script)
     idx = _thumb_idx(script, seo)
     des = rodizio.desenho_capa()
@@ -783,7 +852,7 @@ def step_capa(script: dict, seo: dict, m: Path) -> Path:
     out = m / "capa.jpg"
     if out.exists():
         return out
-    des = _capa(script, seo, m / "stills", out, {**_CTX, "script": script, "dir": m / "stills"})
+    des = _capa(script, seo, m / "stills", out, {**_CTX, "script": script, "dir": m / "stills", "data_dir": DATA / m.name})
     jsave(DATA / m.name / "capa_design.json", {**des, "quando": datetime.now(timezone.utc).isoformat()})
     return out
 
@@ -791,6 +860,7 @@ def step_capa(script: dict, seo: dict, m: Path) -> Path:
 def trocar_capas(limite: int = int(os.environ.get("CAPAS_MAX", "30"))) -> int:
     """A cada 3 dias, troca a capa de todos os vídeos já publicados pelo desenho novo do bloco (cota: 50 por capa)."""
     des = rodizio.desenho_capa()
+    des = {**des, "chave": "h1:" + des["chave"]}
     feitas = 0
     os.environ["TRACO_NO_LLM"] = "1"                     # base da capa pelas regras: sem gastar o Gemini
     for h in sorted(history(), key=lambda x: x.get("date", ""), reverse=True):
@@ -804,7 +874,8 @@ def trocar_capas(limite: int = int(os.environ.get("CAPAS_MAX", "30"))) -> int:
         # capa nova (vídeo novo ou repostado, ou trocada por outra rotina) fica pelo menos 3 dias antes de trocar
         try:
             marco = datetime.fromisoformat(cd.get("quando") or h.get("upload_at") or h.get("publish_at") or "")
-            if datetime.now(timezone.utc) - marco < timedelta(days=3):
+            antiga = not str(cd.get("layout", "")).startswith("historia")   # capa genérica antiga: troca já
+            if not antiga and datetime.now(timezone.utc) - marco < timedelta(days=3):
                 continue
         except ValueError:
             pass
@@ -815,7 +886,7 @@ def trocar_capas(limite: int = int(os.environ.get("CAPAS_MAX", "30"))) -> int:
             log(f"capas: limite de {limite} nesta rodada; o resto troca na próxima"); break
         m = MEDIA / day / "capa-rodizio"; m.mkdir(parents=True, exist_ok=True)
         try:
-            got = _capa(script, seo, MEDIA / day / "stills", m / "capa.jpg", {"script": script, "dir": m, "log": log})
+            got = _capa(script, seo, MEDIA / day / "stills", m / "capa.jpg", {"script": script, "dir": m, "log": log, "data_dir": d})
             yt_thumbnail(vid, m / "capa.jpg")
             jsave(d / "capa_design.json", {**got, "quando": datetime.now(timezone.utc).isoformat()})
             feitas += 1
