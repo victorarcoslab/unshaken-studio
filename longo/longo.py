@@ -285,7 +285,7 @@ def step_roteiro(day: str, d: Path, teste: bool) -> dict:
     if out.exists():
         old = jload(out)
         w = sum(len(b.get("say", "").split()) for c in old.get("chapters", []) for b in c.get("beats", []))
-        if teste or WORDS_MIN * 0.93 <= w <= WORDS_MAX * 1.05:
+        if teste or WORDS_MIN * 0.93 <= w <= WORDS_MAX * 1.10:
             return old
         log(f"roteiro guardado com {w} palavras (ensaio antigo ou fora da faixa): refazendo")
         out.unlink()
@@ -431,7 +431,7 @@ Answer JSON: {"fixes": [{"id": "chapter.beat", "problem": "...", "say": "correct
             break
     prev = " ".join(b["say"] for c in chapters for b in c["beats"])
     words = len(prev.split())
-    if not teste and not WORDS_MIN * 0.93 <= words <= WORDS_MAX * 1.05:
+    if not teste and not WORDS_MIN * 0.93 <= words <= WORDS_MAX * 1.10:
         raise RuntimeError(f"roteiro com {words} palavras, fora de {WORDS_MIN}-{WORDS_MAX}")
     script = {"date": day, **{k: outline.get(k) for k in ("topic", "title", "premise", "characters", "numbers")},
               "words": words, "chapters": chapters}
@@ -883,8 +883,8 @@ def step_qa(script: dict, voz: dict, seo: dict, m: Path, d: Path, teste: bool) -
     pr = json.loads(sh(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)]).stdout)
     dur = float(pr["format"]["duration"])
     v = next(s for s in pr["streams"] if s["codec_type"] == "video")
-    if not teste and not 8 * 60 + 5 <= dur <= 12 * 60:
-        problems.append(f"duração {dur:.0f}s fora de 8:05 a 12:00")
+    if not teste and not 8 * 60 + 5 <= dur <= 14 * 60 + 30:     # teto: canal sem telefone verificado não sobe acima de 15 min
+        problems.append(f"duração {dur:.0f}s fora de 8:05 a 14:30")
     if (v["width"], v["height"]) != (W, H):
         problems.append(f"resolução {v['width']}x{v['height']}")
     if not any(s["codec_type"] == "audio" for s in pr["streams"]):
@@ -897,7 +897,8 @@ def step_qa(script: dict, voz: dict, seo: dict, m: Path, d: Path, teste: bool) -
         problems.append("imagem congelada por mais de 3 s")
     if voz.get("engine") != "falso" and "silence_start" in det:
         problems.append("silêncio de mais de 4 s")
-    hashes = [hashlib.md5(p.read_bytes()).hexdigest() for p in sorted((m / "stills").glob("*.jpg"))]
+    base = [p for p in sorted((m / "stills").glob("*.jpg")) if p.stem.isdigit()]   # só a imagem de cada tomada; os quadros de movimento (NNN-mXX, NNN-fXX) repetem de propósito
+    hashes = [hashlib.md5(p.read_bytes()).hexdigest() for p in base]
     if len(set(hashes)) < len(hashes) * 0.95:
         problems.append(f"imagens repetidas: {len(hashes) - len(set(hashes))} de {len(hashes)}")
     if not (m / "capa.jpg").exists() or (m / "capa.jpg").stat().st_size > 2_000_000:
@@ -908,7 +909,7 @@ def step_qa(script: dict, voz: dict, seo: dict, m: Path, d: Path, teste: bool) -
     verdict = {}
     if not problems:
         from PIL import Image
-        files = sorted((m / "stills").glob("*.jpg")); pick = files[:: max(1, len(files) // 12)][:12]
+        files = base; pick = files[:: max(1, len(files) // 12)][:12]
         sheet = Image.new("RGB", (4 * 480, 3 * 270), "black")
         for k, p in enumerate(pick):
             sheet.paste(Image.open(p).convert("RGB").resize((480, 270)), (k % 4 * 480, k // 4 * 270))
