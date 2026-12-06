@@ -820,7 +820,8 @@ def _capa_historia(script: dict, seo: dict, out: Path, d: Path | None = None) ->
 def _capa(script: dict, seo: dict, stills: Path, out: Path, ctx: dict) -> dict:
     """Capa específica da história (capa_historia.py); se falhar, a capa CTR antiga / layout do rodízio."""
     try:
-        return _capa_historia(script, seo, out, ctx.get("data_dir"))
+        if json.loads((HERE / "modo.json").read_text()).get("capa_historia", False):   # desligada até o dono aprovar as amostras (2026-12-06)
+            return _capa_historia(script, seo, out, ctx.get("data_dir"))
     except Exception as e:  # noqa: BLE001
         log("capa da história falhou, usando a capa CTR:", type(e).__name__, e)
     beats = flat_beats(script)
@@ -860,7 +861,8 @@ def step_capa(script: dict, seo: dict, m: Path) -> Path:
 def trocar_capas(limite: int = int(os.environ.get("CAPAS_MAX", "30"))) -> int:
     """A cada 3 dias, troca a capa de todos os vídeos já publicados pelo desenho novo do bloco (cota: 50 por capa)."""
     des = rodizio.desenho_capa()
-    des = {**des, "chave": "h1:" + des["chave"]}
+    if json.loads((HERE / "modo.json").read_text()).get("capa_historia", False):
+        des = {**des, "chave": "h1:" + des["chave"]}
     feitas = 0
     os.environ["TRACO_NO_LLM"] = "1"                     # base da capa pelas regras: sem gastar o Gemini
     for h in sorted(history(), key=lambda x: x.get("date", ""), reverse=True):
@@ -874,7 +876,7 @@ def trocar_capas(limite: int = int(os.environ.get("CAPAS_MAX", "30"))) -> int:
         # capa nova (vídeo novo ou repostado, ou trocada por outra rotina) fica pelo menos 3 dias antes de trocar
         try:
             marco = datetime.fromisoformat(cd.get("quando") or h.get("upload_at") or h.get("publish_at") or "")
-            antiga = not str(cd.get("layout", "")).startswith("historia")   # capa genérica antiga: troca já
+            antiga = json.loads((HERE / "modo.json").read_text()).get("capa_historia", False) and not str(cd.get("layout", "")).startswith("historia")   # capa genérica antiga: troca já
             if not antiga and datetime.now(timezone.utc) - marco < timedelta(days=3):
                 continue
         except ValueError:
