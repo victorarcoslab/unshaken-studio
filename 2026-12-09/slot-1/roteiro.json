@@ -1,275 +1,267 @@
 {
- "topic": "Handling public humiliation at work using Epictetus's rule of consent",
- "title": "When Your Boss Humiliates You in Front of Everyone",
- "character": "David, project analyst",
- "retention_devices": "Peak at Beat 10-11 when heart rate drops and David defuses the attack; re-hooks at Beat 6 (Epictetus introduction) and Beat 11 (the shift in meeting power)",
+ "topic": "How to handle public humiliation at work using Epictetus's rule on insults",
+ "title": "When Your Boss Humiliates You in Front of the Team",
+ "character": "Maya, project manager",
+ "retention_devices": "Peak is Beat 10 where Greg stumbles when facts replace drama; re-hook in Beat 5 introduces Epictetus's rule on insults.",
  "beats": [
   {
-   "say": "At nine AM, David stared at twelve silent coworkers.",
-   "emotion": "shock",
+   "say": "At nine AM, Maya’s manager called her out publicly.",
+   "emotion": "tense",
    "shot": {
     "type": "chat",
-    "title": "TEAM CALL",
-    "header": "Manager Mark",
+    "title": "Morning Sync",
+    "header": "Team Chat",
     "messages": [
      {
       "from": "them",
-      "text": "David's proposal is completely unrealistic."
-     },
-     {
-      "from": "me",
-      "text": "I can explain the revenue projection..."
+      "text": "Maya, did you even read the brief before this meeting?"
      }
     ],
-    "banner": "12 participants in call",
-    "banner_sub": "Microphone muted"
+    "banner": "9:02 AM - Greg",
+    "banner_sub": "Sent in #general-sync"
    }
   },
   {
-   "say": "His manager openly mocked his main project proposal in front of everyone.",
-   "emotion": "humiliation",
-   "shot": {
-    "type": "objeto",
-    "object": "mug",
-    "title": "MORNING MEETING",
-    "name": "David",
-    "display": "9:05 AM",
-    "fill": 0.8,
-    "callouts": [
-     {
-      "label": "12 participants",
-      "sub": "Room completely silent"
-     },
-     {
-      "label": "Coffee status",
-      "sub": "Growing cold"
-     }
-    ]
-   }
-  },
-  {
-   "say": "Fourteen weeks of hard research were dismissed in under four seconds.",
-   "emotion": "anger",
+   "say": "Eight colleagues watched in total silence as he blamed her for a missing file.",
+   "emotion": "humiliated",
    "shot": {
     "type": "bars",
-    "title": "PROJECT HOURS\nDISMISSED",
-    "subtitle": "14 weeks vs 4 seconds",
-    "fmt": "${:,}",
+    "title": "SYNC MEETING\nATTENDEES",
+    "subtitle": "People listening online",
+    "fmt": "{:,}",
     "items": [
      {
-      "label": "Weeks",
-      "value": 14.0
+      "label": "Team",
+      "value": 8.0
      },
      {
-      "label": "Seconds",
-      "value": 4.0
+      "label": "Maya",
+      "value": 1.0
      }
     ],
-    "hero": 1
+    "hero": 0
    }
   },
   {
-   "say": "David felt his chest tighten as a heavy wave of humiliation hit.",
-   "emotion": "shame",
-   "shot": {
-    "type": "quote",
-    "lines": [
-     "HUMILIATION IS",
-     "A CHOICE OF",
-     "YOUR MIND"
-    ],
-    "highlight": "CHOICE"
-   }
-  },
-  {
-   "say": "He reached for his notebook, furious and ready to attack back.",
-   "emotion": "defensiveness",
+   "say": "Her face flushed hot, and her fingers hovered above a furious, defensive message.",
+   "emotion": "angry",
    "shot": {
     "type": "objeto",
     "object": "notebook",
-    "title": "MEETING NOTES",
-    "name": "David",
-    "display": "Reply now to defend self",
+    "title": "Meeting Notes",
+    "name": "Maya",
+    "display": "Maya: I attached it yesterday at 5 PM",
     "fill": 0.5,
     "callouts": [
      {
-      "label": "Pencil pressure",
-      "sub": "Snapped tip"
+      "label": "Drafting response",
+      "sub": "Heart rate spiking"
      },
      {
-      "label": "Initial urge",
-      "sub": "Angry argument"
+      "label": "Unsent message",
+      "sub": "Furious defense"
      }
     ]
    }
   },
   {
-   "say": "Instead, a quiet principle from Epictetus caused him to pause.",
-   "emotion": "curiosity",
+   "say": "For three long minutes, her heart raced while she typed and deleted angry replies.",
+   "emotion": "anxious",
+   "shot": {
+    "type": "line",
+    "title": "Heart Rate",
+    "subtitle": "Beats per minute during call",
+    "fmt": "{:,}",
+    "points": [
+     72.0,
+     85.0,
+     110.0,
+     125.0,
+     118.0
+    ],
+    "x_labels": [
+     "9:00 AM",
+     "9:05 AM"
+    ]
+   }
+  },
+  {
+   "say": "Then she took a breath, remembering a Stoic lesson taught by Epictetus.",
+   "emotion": "curious",
    "shot": {
     "type": "news",
     "paper": {
      "headline": [
-      "EPICTETUS ON",
-      "OFFENSIVE",
-      "COMMENTS"
+      "ANCIENT RULE",
+      "ON PUBLIC",
+      "INSULTS"
      ],
-     "circle": "COMMENTS",
-     "sub": "An ancient Stoic rule for staying calm under criticism"
+     "circle": "INSULTS",
+     "sub": "Epictetus on managing public embarrassment"
     }
    }
   },
   {
-   "say": "Epictetus taught that someone else's harsh words cannot harm your mind.",
-   "emotion": "clarity",
-   "shot": {
-    "type": "quote",
-    "lines": [
-     "WORDS CANNOT",
-     "HARM WITHOUT",
-     "YOUR CONSENT"
-    ],
-    "highlight": "CONSENT"
-   }
-  },
-  {
-   "say": "An insult only stings when you choose to internalize the disrespect.",
-   "emotion": "realization",
+   "say": "Epictetus reminded us that another person's harsh words cannot harm your character.",
+   "emotion": "enlightened",
    "shot": {
     "type": "objeto",
     "object": "hourglass",
-    "title": "PAUSE BEFORE REPLY",
-    "name": "David",
-    "display": "0:15",
+    "title": "Reaction Window",
+    "name": "Maya",
+    "display": "",
     "fill": 0.3,
     "callouts": [
      {
-      "label": "First reaction",
-      "sub": "Fading away"
+      "label": "His outburst",
+      "sub": "Outside her control"
      },
      {
-      "label": "Reasoning",
-      "sub": "Taking control"
+      "label": "Her response",
+      "sub": "100% in her control"
      }
     ]
    }
   },
   {
-   "say": "David took a slow breath, letting his sudden spike of anger fade.",
-   "emotion": "calm",
+   "say": "The disrespect belonged entirely to Greg, but handing over her calm was her choice.",
+   "emotion": "determined",
    "shot": {
-    "type": "line",
-    "title": "HEART RATE",
-    "subtitle": "Beats per minute during call",
-    "fmt": "${:,}",
-    "points": [
-     120.0,
-     110.0,
-     95.0,
-     80.0,
-     70.0
+    "type": "quote",
+    "lines": [
+     "His Words",
+     "Are Not",
+     "Your Character"
     ],
-    "x_labels": [
-     "Mockery",
-     "Pause"
-    ]
+    "highlight": "Words"
    }
   },
   {
-   "say": "His heart rate dropped from one hundred twenty down to seventy.",
-   "emotion": "focus",
-   "shot": {
-    "type": "objeto",
-    "object": "candle",
-    "title": "DESK FOCUS",
-    "name": "David",
-    "display": "Calm",
-    "fill": 0.6,
-    "callouts": [
-     {
-      "label": "Flame stability",
-      "sub": "Steady and calm"
-     },
-     {
-      "label": "Voice tone",
-      "sub": "Measured and clear"
-     }
-    ]
-   }
-  },
-  {
-   "say": "With absolute calm, he unmuted and asked for specific numerical feedback.",
-   "emotion": "control",
+   "say": "Maya deleted her long paragraph and unmuted her microphone with steady hands.",
+   "emotion": "decisive",
    "shot": {
     "type": "chat",
-    "title": "MEETING CHAT",
-    "header": "Manager Mark",
+    "title": "Morning Sync",
+    "header": "Team Chat",
     "messages": [
      {
-      "from": "me",
-      "text": "Which exact numbers need to be revised?"
+      "from": "them",
+      "text": "Maya, did you even read the brief before this meeting?"
      },
      {
-      "from": "them",
-      "text": "Uh... line four on page two."
+      "from": "me",
+      "text": "I sent the file yesterday at 5 PM. Resending now."
      }
     ],
-    "banner": "Focus shifted",
-    "banner_sub": "From insult to data"
+    "banner": "9:05 AM - Maya",
+    "banner_sub": "Sent to channel"
    }
   },
   {
-   "say": "The manager blinked, completely unable to trigger a defensive shouting match.",
-   "emotion": "triumph",
+   "say": "She stated the plain facts in five calm words without defending her ego.",
+   "emotion": "focused",
    "shot": {
     "type": "objeto",
-    "object": "alarm_clock",
-    "title": "CALL DURATION",
-    "name": "David",
-    "display": "9:25 AM",
-    "fill": 0.4,
+    "object": "mug",
+    "title": "Desk Mug",
+    "name": "Maya",
+    "display": "",
+    "fill": 0.8,
     "callouts": [
      {
-      "label": "Provocation",
-      "sub": "Failed completely"
+      "label": "Tone",
+      "sub": "Steady and factual"
      },
      {
-      "label": "Dignity",
-      "sub": "Fully preserved"
+      "label": "Drama",
+      "sub": "Zero emotional energy"
      }
     ]
    }
   },
   {
-   "say": "The tense meeting quietly refocused on actual facts instead of drama.",
-   "emotion": "relief",
+   "say": "Greg stumbled over his words on the call, with no drama left to feed on.",
+   "emotion": "victorious",
    "shot": {
     "type": "news",
     "paper": {
      "headline": [
-      "MEETING ENDS",
-      "FACTS OVER",
-      "CHEAP DRAMA"
+      "HE STUMBLES",
+      "FACTS END THE",
+      "OFFICE DRAMA"
      ],
      "circle": "FACTS",
-     "sub": "The discussion returned to actual work without conflict"
+     "sub": "A calm factual response neutralizes unprovoked insults instantly."
     }
    }
   },
   {
-   "say": "You cannot govern another person's rudeness, only your own reply.",
-   "emotion": "wisdom",
+   "say": "By noon, the tension had vanished, and her inner dignity remained completely intact.",
+   "emotion": "relieved",
+   "shot": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Desk Clock",
+    "name": "Maya",
+    "display": "12:00",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Time passed",
+      "sub": "3 hours later"
+     },
+     {
+      "label": "Peace restored",
+      "sub": "No lingering anger"
+     }
+    ]
+   }
+  },
+  {
+   "say": "You will never control when someone attempts to humiliate you at work.",
+   "emotion": "wise",
    "shot": {
     "type": "quote",
     "lines": [
-     "YOU CONTROL",
-     "YOUR RESPONSE",
-     "NOT THEIR WORDS"
+     "Control The",
+     "Response",
+     "Not The Attack"
     ],
-    "highlight": "RESPONSE"
+    "highlight": "Response"
+   }
+  },
+  {
+   "say": "But you always control whether you hand them your peace of mind.",
+   "emotion": "empowered",
+   "shot": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Inner Calm",
+    "name": "Maya",
+    "display": "",
+    "fill": 0.9,
+    "callouts": [
+     {
+      "label": "Self-respect",
+      "sub": "Unshaken by loud voices"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Their insult is their flaw; your composure is your strength.",
+   "emotion": "triumphant",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Their Insult",
+     "Is Their Flaw",
+     "Stay Calm"
+    ],
+    "highlight": "Calm"
    }
   }
  ],
- "words": 153,
+ "words": 175,
  "angulo": "a boss or coworker who humiliates the character in front of others, and the response that is in their control"
 }

@@ -1,0 +1,311 @@
+{
+ "day": "2026-12-09",
+ "slot": 3,
+ "fps": 24,
+ "total": 63.192,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 3.543,
+   "spec": {
+    "type": "chat",
+    "title": "PROMOTION",
+    "header": "Dan",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Just got promoted to VP! $90k salary now!"
+     }
+    ],
+    "banner": "GROUP CHAT",
+    "banner_sub": "3 unread messages",
+    "frames": 85,
+    "seed": 167
+   }
+  },
+  {
+   "i": 1,
+   "start": 3.543,
+   "end": 7.498,
+   "spec": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "SUNDAY EVENING",
+    "name": "Noah",
+    "display": "",
+    "fill": 0.3,
+    "callouts": [
+     {
+      "label": "STRESS LEVEL",
+      "sub": "Spike at 9:00 PM"
+     },
+     {
+      "label": "MOOD",
+      "sub": "Ruined by text"
+     }
+    ],
+    "frames": 95,
+    "seed": 168
+   }
+  },
+  {
+   "i": 2,
+   "start": 7.498,
+   "end": 11.614,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "DESIGN CAREERS",
+      "FOUR YEARS IN",
+      "SALARY GAPS"
+     ],
+     "circle": "FOUR YEARS IN",
+     "sub": "Career trajectory report for mid-level designers"
+    },
+    "frames": 99,
+    "seed": 167
+   }
+  },
+  {
+   "i": 3,
+   "start": 11.614,
+   "end": 16.034,
+   "spec": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "LATE NIGHT",
+    "name": "Noah",
+    "display": "11:45",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "DAN'S SALARY",
+      "sub": "$90,000"
+     },
+     {
+      "label": "NOAH'S SALARY",
+      "sub": "$48,000"
+     }
+    ],
+    "frames": 106,
+    "seed": 170
+   }
+  },
+  {
+   "i": 4,
+   "start": 16.034,
+   "end": 20.621,
+   "spec": {
+    "type": "line",
+    "title": "CONFIDENCE SCORE",
+    "subtitle": "Over 2 hours of comparison",
+    "fmt": "{}%",
+    "points": [
+     80.0,
+     60.0,
+     40.0,
+     25.0,
+     10.0
+    ],
+    "x_labels": [
+     "9 PM",
+     "11 PM"
+    ],
+    "frames": 110,
+    "seed": 167
+   }
+  },
+  {
+   "i": 5,
+   "start": 20.621,
+   "end": 25.574,
+   "spec": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "CAREER LOG",
+    "name": "Noah",
+    "display": "Where did I go wrong with my choices?",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "TIME WASTED",
+      "sub": "2 hours overthinking"
+     },
+     {
+      "label": "FOCUS",
+      "sub": "Social comparison"
+     }
+    ],
+    "frames": 119,
+    "seed": 172
+   }
+  },
+  {
+   "i": 6,
+   "start": 25.574,
+   "end": 29.933,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "EVERY REWARD",
+     "HAS A PRICE",
+     "TAG ATTACHED"
+    ],
+    "highlight": "PRICE",
+    "frames": 105,
+    "seed": 167
+   }
+  },
+  {
+   "i": 7,
+   "start": 29.933,
+   "end": 35.336,
+   "spec": {
+    "type": "bars",
+    "title": "WEEKLY HOURS\nWORKED",
+    "subtitle": "The true price tag",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "Noah",
+      "value": 40.0
+     },
+     {
+      "label": "Dan",
+      "value": 80.0
+     }
+    ],
+    "hero": 1,
+    "frames": 130,
+    "seed": 167
+   }
+  },
+  {
+   "i": 8,
+   "start": 35.336,
+   "end": 39.72,
+   "spec": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "PAUSE & THINK",
+    "name": "Noah",
+    "display": "",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "DAN'S BILL",
+      "sub": "80h work + no sleep"
+     },
+     {
+      "label": "NOAH'S CHOICE",
+      "sub": "Peace & balance"
+     }
+    ],
+    "frames": 105,
+    "seed": 175
+   }
+  },
+  {
+   "i": 9,
+   "start": 39.72,
+   "end": 44.502,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "WOULD YOU PAY",
+     "THE EXACT SAME",
+     "PRICE FOR IT"
+    ],
+    "highlight": "PRICE",
+    "frames": 115,
+    "seed": 167
+   }
+  },
+  {
+   "i": 10,
+   "start": 44.502,
+   "end": 49.079,
+   "spec": {
+    "type": "chat",
+    "title": "DAN'S CHAT",
+    "header": "Dan",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Another 80-hour week done. No sleep but worth it!"
+     },
+     {
+      "from": "me",
+      "text": "Congrats Dan."
+     }
+    ],
+    "banner": "MUTED",
+    "banner_sub": "Notifications paused",
+    "frames": 110,
+    "seed": 167
+   }
+  },
+  {
+   "i": 11,
+   "start": 49.079,
+   "end": 53.611,
+   "spec": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "TIME VALUED",
+    "name": "Noah",
+    "display": "",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "FREE EVENINGS",
+      "sub": "Saved"
+     },
+     {
+      "label": "FAMILY TIME",
+      "sub": "Protected"
+     }
+    ],
+    "frames": 109,
+    "seed": 178
+   }
+  },
+  {
+   "i": 12,
+   "start": 53.611,
+   "end": 58.101,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "THE INVISIBLE",
+      "BILL OF",
+      "PRICE OF FAME"
+     ],
+     "circle": "BILL OF",
+     "sub": "Why comparing outcomes without inputs creates false misery"
+    },
+    "frames": 108,
+    "seed": 167
+   }
+  },
+  {
+   "i": 13,
+   "start": 58.101,
+   "end": 63.192,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "DO NOT COVET",
+     "WHAT YOU WOULD",
+     "NOT BUY"
+    ],
+    "highlight": "BUY",
+    "frames": 122,
+    "seed": 167
+   }
+  }
+ ]
+}

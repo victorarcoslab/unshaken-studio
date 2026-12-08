@@ -1,0 +1,291 @@
+{
+ "day": "2026-12-09",
+ "slot": 2,
+ "fps": 24,
+ "total": 63.381,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 2.789,
+   "spec": {
+    "type": "chat",
+    "title": "Messages",
+    "header": "Chloe",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Free for coffee this Saturday?"
+     },
+     {
+      "from": "them",
+      "text": "Read"
+     }
+    ],
+    "banner": "No reply",
+    "banner_sub": "7th check today",
+    "frames": 67,
+    "seed": 43
+   }
+  },
+  {
+   "i": 1,
+   "start": 2.789,
+   "end": 6.67,
+   "spec": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Time Waiting",
+    "name": "Maya",
+    "display": "02:00",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Sent",
+      "sub": "2 days ago"
+     },
+     {
+      "label": "Status",
+      "sub": "Left on read"
+     }
+    ],
+    "frames": 93,
+    "seed": 44
+   }
+  },
+  {
+   "i": 2,
+   "start": 6.67,
+   "end": 10.811,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "READ TWO DAYS",
+     "AGO BUT NO",
+     "REPLY CAME"
+    ],
+    "highlight": "REPLY",
+    "frames": 99,
+    "seed": 43
+   }
+  },
+  {
+   "i": 3,
+   "start": 10.811,
+   "end": 15.127,
+   "spec": {
+    "type": "line",
+    "title": "Replies Received",
+    "subtitle": "Over 3 months",
+    "fmt": "{}%",
+    "points": [
+     7.0,
+     3.0,
+     2.0,
+     0.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 3"
+    ],
+    "frames": 104,
+    "seed": 43
+   }
+  },
+  {
+   "i": 4,
+   "start": 15.127,
+   "end": 20.742,
+   "spec": {
+    "type": "bars",
+    "title": "MESSAGES",
+    "subtitle": "Last 3 Months",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "Maya",
+      "value": 14.0
+     },
+     {
+      "label": "Chloe",
+      "value": 2.0
+     }
+    ],
+    "hero": 0,
+    "frames": 135,
+    "seed": 43
+   }
+  },
+  {
+   "i": 5,
+   "start": 20.742,
+   "end": 24.942,
+   "spec": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "Text Log",
+    "name": "Maya",
+    "display": "14 sent, 2 back",
+    "fill": 0.3,
+    "callouts": [
+     {
+      "label": "Effort",
+      "sub": "14 messages"
+     },
+     {
+      "label": "Reciprocity",
+      "sub": "2 replies"
+     }
+    ],
+    "frames": 101,
+    "seed": 48
+   }
+  },
+  {
+   "i": 6,
+   "start": 24.942,
+   "end": 29.823,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "WHY WE CHASE",
+      "PEOPLE WHO",
+      "WALK AWAY"
+     ],
+     "circle": "WALK AWAY",
+     "sub": "How unreciprocated effort drains peace"
+    },
+    "frames": 117,
+    "seed": 43
+   }
+  },
+  {
+   "i": 7,
+   "start": 29.823,
+   "end": 35.017,
+   "spec": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Late Night",
+    "name": "Maya",
+    "display": "Quiet",
+    "fill": 0.2,
+    "callouts": [
+     {
+      "label": "Overthinking",
+      "sub": "Checking phone"
+     },
+     {
+      "label": "Energy",
+      "sub": "Drained"
+     }
+    ],
+    "frames": 125,
+    "seed": 50
+   }
+  },
+  {
+   "i": 8,
+   "start": 35.017,
+   "end": 41.528,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "THEIR AFFECTION",
+     "IS OUTSIDE",
+     "YOUR CONTROL"
+    ],
+    "highlight": "CONTROL",
+    "frames": 156,
+    "seed": 43
+   }
+  },
+  {
+   "i": 9,
+   "start": 41.528,
+   "end": 46.936,
+   "spec": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "Focus Left",
+    "name": "Maya",
+    "display": "00:00",
+    "fill": 0.1,
+    "callouts": [
+     {
+      "label": "Chasing",
+      "sub": "Stopped"
+     },
+     {
+      "label": "Dignity",
+      "sub": "Reclaimed"
+     }
+    ],
+    "frames": 130,
+    "seed": 52
+   }
+  },
+  {
+   "i": 10,
+   "start": 46.936,
+   "end": 51.931,
+   "spec": {
+    "type": "chat",
+    "title": "Messages",
+    "header": "Chloe",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Free for coffee this Saturday?"
+     }
+    ],
+    "banner": "Do Not Disturb",
+    "banner_sub": "Focus mode on",
+    "frames": 120,
+    "seed": 43
+   }
+  },
+  {
+   "i": 11,
+   "start": 51.931,
+   "end": 57.139,
+   "spec": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "Quiet Night",
+    "name": "Maya",
+    "display": "Hot Tea",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Phone",
+      "sub": "Put away"
+     },
+     {
+      "label": "Mind",
+      "sub": "At rest"
+     }
+    ],
+    "frames": 125,
+    "seed": 54
+   }
+  },
+  {
+   "i": 12,
+   "start": 57.139,
+   "end": 63.381,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "SILENCE IS ALSO",
+     "AN ANSWER YOU",
+     "CAN ACCEPT"
+    ],
+    "highlight": "ACCEPT",
+    "frames": 150,
+    "seed": 43
+   }
+  }
+ ]
+}

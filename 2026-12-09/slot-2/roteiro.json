@@ -1,0 +1,254 @@
+{
+ "topic": "Stopping the chase when a friendship cools off",
+ "title": "Why She Stopped Texting First: Epictetus on One-Sided Ties",
+ "character": "Maya, Graphic Designer",
+ "retention_devices": "The peak is at Beat 5 with the 14 vs 2 message contrast. Re-hooks open at Beat 4 (data reveal) and Beat 9 (Epictetus's Stoic lesson).",
+ "beats": [
+  {
+   "say": "Maya stared at her phone for the seventh time.",
+   "emotion": "anxious",
+   "shot": {
+    "type": "chat",
+    "title": "Messages",
+    "header": "Chloe",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Free for coffee this Saturday?"
+     },
+     {
+      "from": "them",
+      "text": "Read"
+     }
+    ],
+    "banner": "No reply",
+    "banner_sub": "7th check today"
+   }
+  },
+  {
+   "say": "Two long days ago, she asked her old friend out for coffee.",
+   "emotion": "disappointed",
+   "shot": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Time Waiting",
+    "name": "Maya",
+    "display": "02:00",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Sent",
+      "sub": "2 days ago"
+     },
+     {
+      "label": "Status",
+      "sub": "Left on read"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The status said read, but no reply ever came back to her.",
+   "emotion": "hurt",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "READ TWO DAYS",
+     "AGO BUT NO",
+     "REPLY CAME"
+    ],
+    "highlight": "REPLY"
+   }
+  },
+  {
+   "say": "Maya scrolled back through her chat history over the past three months.",
+   "emotion": "curious",
+   "shot": {
+    "type": "line",
+    "title": "Replies Received",
+    "subtitle": "Over 3 months",
+    "fmt": "{}%",
+    "points": [
+     7.0,
+     3.0,
+     2.0,
+     0.0
+    ],
+    "x_labels": [
+     "Month 1",
+     "Month 3"
+    ]
+   }
+  },
+  {
+   "say": "She counted fourteen messages sent by her, and only two brief replies back.",
+   "emotion": "realization",
+   "shot": {
+    "type": "bars",
+    "title": "MESSAGES",
+    "subtitle": "Last 3 Months",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "Maya",
+      "value": 14.0
+     },
+     {
+      "label": "Chloe",
+      "value": 2.0
+     }
+    ],
+    "hero": 0
+   }
+  },
+  {
+   "say": "She realized she had been doing all of the emotional heavy lifting.",
+   "emotion": "sadness",
+   "shot": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "Text Log",
+    "name": "Maya",
+    "display": "14 sent, 2 back",
+    "fill": 0.3,
+    "callouts": [
+     {
+      "label": "Effort",
+      "sub": "14 messages"
+     },
+     {
+      "label": "Reciprocity",
+      "sub": "2 replies"
+     }
+    ]
+   }
+  },
+  {
+   "say": "A news column on modern digital relationships caught her eye that night.",
+   "emotion": "reflective",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "WHY WE CHASE",
+      "PEOPLE WHO",
+      "WALK AWAY"
+     ],
+     "circle": "WALK AWAY",
+     "sub": "How unreciprocated effort drains peace"
+    }
+   }
+  },
+  {
+   "say": "Sitting alone, Maya felt the exhausting weight of chasing someone who withdrew.",
+   "emotion": "weary",
+   "shot": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Late Night",
+    "name": "Maya",
+    "display": "Quiet",
+    "fill": 0.2,
+    "callouts": [
+     {
+      "label": "Overthinking",
+      "sub": "Checking phone"
+     },
+     {
+      "label": "Energy",
+      "sub": "Drained"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Epictetus taught that another person's affection is entirely outside of your control.",
+   "emotion": "enlightened",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "THEIR AFFECTION",
+     "IS OUTSIDE",
+     "YOUR CONTROL"
+    ],
+    "highlight": "CONTROL"
+   }
+  },
+  {
+   "say": "Chasing attention from someone who stopped choosing you only destroys your dignity.",
+   "emotion": "firm",
+   "shot": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "Focus Left",
+    "name": "Maya",
+    "display": "00:00",
+    "fill": 0.1,
+    "callouts": [
+     {
+      "label": "Chasing",
+      "sub": "Stopped"
+     },
+     {
+      "label": "Dignity",
+      "sub": "Reclaimed"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Maya muted the notifications and placed her phone inside a quiet drawer.",
+   "emotion": "relieved",
+   "shot": {
+    "type": "chat",
+    "title": "Messages",
+    "header": "Chloe",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Free for coffee this Saturday?"
+     }
+    ],
+    "banner": "Do Not Disturb",
+    "banner_sub": "Focus mode on"
+   }
+  },
+  {
+   "say": "She poured herself hot tea and finally enjoyed a peaceful, silent evening.",
+   "emotion": "peaceful",
+   "shot": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "Quiet Night",
+    "name": "Maya",
+    "display": "Hot Tea",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Phone",
+      "sub": "Put away"
+     },
+     {
+      "label": "Mind",
+      "sub": "At rest"
+     }
+    ]
+   }
+  },
+  {
+   "say": "She stopped expecting answers from someone who had already given their response.",
+   "emotion": "empowered",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "SILENCE IS ALSO",
+     "AN ANSWER YOU",
+     "CAN ACCEPT"
+    ],
+    "highlight": "ACCEPT"
+   }
+  }
+ ],
+ "words": 154,
+ "angulo": "a message left on read or a friendship cooling off, and what the character stops chasing"
+}

@@ -2,312 +2,304 @@
  "day": "2026-12-09",
  "slot": 1,
  "fps": 24,
- "total": 63.047,
+ "total": 62.422,
  "shots": [
   {
    "i": 0,
    "start": 0.0,
-   "end": 3.819,
+   "end": 3.334,
    "spec": {
     "type": "chat",
-    "title": "TEAM CALL",
-    "header": "Manager Mark",
+    "title": "Morning Sync",
+    "header": "Team Chat",
     "messages": [
      {
       "from": "them",
-      "text": "David's proposal is completely unrealistic."
-     },
-     {
-      "from": "me",
-      "text": "I can explain the revenue projection..."
+      "text": "Maya, did you even read the brief before this meeting?"
      }
     ],
-    "banner": "12 participants in call",
-    "banner_sub": "Microphone muted",
-    "frames": 92,
+    "banner": "9:02 AM - Greg",
+    "banner_sub": "Sent in #general-sync",
+    "frames": 80,
     "seed": 0
    }
   },
   {
    "i": 1,
-   "start": 3.819,
-   "end": 8.852,
-   "spec": {
-    "type": "objeto",
-    "object": "mug",
-    "title": "MORNING MEETING",
-    "name": "David",
-    "display": "9:05 AM",
-    "fill": 0.8,
-    "callouts": [
-     {
-      "label": "12 participants",
-      "sub": "Room completely silent"
-     },
-     {
-      "label": "Coffee status",
-      "sub": "Growing cold"
-     }
-    ],
-    "frames": 121,
-    "seed": 1
-   }
-  },
-  {
-   "i": 2,
-   "start": 8.852,
-   "end": 13.088,
+   "start": 3.334,
+   "end": 7.643,
    "spec": {
     "type": "bars",
-    "title": "PROJECT HOURS\nDISMISSED",
-    "subtitle": "14 weeks vs 4 seconds",
-    "fmt": "${:,}",
+    "title": "SYNC MEETING\nATTENDEES",
+    "subtitle": "People listening online",
+    "fmt": "{:,}",
     "items": [
      {
-      "label": "Weeks",
-      "value": 14.0
+      "label": "Team",
+      "value": 8.0
      },
      {
-      "label": "Seconds",
-      "value": 4.0
+      "label": "Maya",
+      "value": 1.0
      }
     ],
-    "hero": 1,
-    "frames": 102,
-    "seed": 0
-   }
-  },
-  {
-   "i": 3,
-   "start": 13.088,
-   "end": 17.356,
-   "spec": {
-    "type": "quote",
-    "lines": [
-     "HUMILIATION IS",
-     "A CHOICE OF",
-     "YOUR MIND"
-    ],
-    "highlight": "CHOICE",
-    "frames": 102,
-    "seed": 0
-   }
-  },
-  {
-   "i": 4,
-   "start": 17.356,
-   "end": 20.992,
-   "spec": {
-    "type": "objeto",
-    "object": "notebook",
-    "title": "MEETING NOTES",
-    "name": "David",
-    "display": "Reply now to defend self",
-    "fill": 0.5,
-    "callouts": [
-     {
-      "label": "Pencil pressure",
-      "sub": "Snapped tip"
-     },
-     {
-      "label": "Initial urge",
-      "sub": "Angry argument"
-     }
-    ],
-    "frames": 87,
-    "seed": 4
-   }
-  },
-  {
-   "i": 5,
-   "start": 20.992,
-   "end": 25.319,
-   "spec": {
-    "type": "news",
-    "paper": {
-     "headline": [
-      "EPICTETUS ON",
-      "OFFENSIVE",
-      "COMMENTS"
-     ],
-     "circle": "COMMENTS",
-     "sub": "An ancient Stoic rule for staying calm under criticism"
-    },
-    "frames": 104,
-    "seed": 0
-   }
-  },
-  {
-   "i": 6,
-   "start": 25.319,
-   "end": 29.957,
-   "spec": {
-    "type": "quote",
-    "lines": [
-     "WORDS CANNOT",
-     "HARM WITHOUT",
-     "YOUR CONSENT"
-    ],
-    "highlight": "CONSENT",
-    "frames": 111,
-    "seed": 0
-   }
-  },
-  {
-   "i": 7,
-   "start": 29.957,
-   "end": 34.369,
-   "spec": {
-    "type": "objeto",
-    "object": "hourglass",
-    "title": "PAUSE BEFORE REPLY",
-    "name": "David",
-    "display": "0:15",
-    "fill": 0.3,
-    "callouts": [
-     {
-      "label": "First reaction",
-      "sub": "Fading away"
-     },
-     {
-      "label": "Reasoning",
-      "sub": "Taking control"
-     }
-    ],
-    "frames": 106,
-    "seed": 7
-   }
-  },
-  {
-   "i": 8,
-   "start": 34.369,
-   "end": 38.658,
-   "spec": {
-    "type": "line",
-    "title": "HEART RATE",
-    "subtitle": "Beats per minute during call",
-    "fmt": "${:,}",
-    "points": [
-     120.0,
-     110.0,
-     95.0,
-     80.0,
-     70.0
-    ],
-    "x_labels": [
-     "Mockery",
-     "Pause"
-    ],
+    "hero": 0,
     "frames": 103,
     "seed": 0
    }
   },
   {
-   "i": 9,
-   "start": 38.658,
-   "end": 42.628,
+   "i": 2,
+   "start": 7.643,
+   "end": 12.673,
    "spec": {
     "type": "objeto",
-    "object": "candle",
-    "title": "DESK FOCUS",
-    "name": "David",
-    "display": "Calm",
-    "fill": 0.6,
+    "object": "notebook",
+    "title": "Meeting Notes",
+    "name": "Maya",
+    "display": "Maya: I attached it yesterday at 5 PM",
+    "fill": 0.5,
     "callouts": [
      {
-      "label": "Flame stability",
-      "sub": "Steady and calm"
+      "label": "Drafting response",
+      "sub": "Heart rate spiking"
      },
      {
-      "label": "Voice tone",
-      "sub": "Measured and clear"
+      "label": "Unsent message",
+      "sub": "Furious defense"
      }
     ],
-    "frames": 95,
-    "seed": 9
+    "frames": 121,
+    "seed": 2
    }
   },
   {
-   "i": 10,
-   "start": 42.628,
-   "end": 47.759,
+   "i": 3,
+   "start": 12.673,
+   "end": 17.46,
    "spec": {
-    "type": "chat",
-    "title": "MEETING CHAT",
-    "header": "Manager Mark",
-    "messages": [
-     {
-      "from": "me",
-      "text": "Which exact numbers need to be revised?"
-     },
-     {
-      "from": "them",
-      "text": "Uh... line four on page two."
-     }
+    "type": "line",
+    "title": "Heart Rate",
+    "subtitle": "Beats per minute during call",
+    "fmt": "{:,}",
+    "points": [
+     72.0,
+     85.0,
+     110.0,
+     125.0,
+     118.0
     ],
-    "banner": "Focus shifted",
-    "banner_sub": "From insult to data",
-    "frames": 123,
+    "x_labels": [
+     "9:00 AM",
+     "9:05 AM"
+    ],
+    "frames": 115,
     "seed": 0
    }
   },
   {
-   "i": 11,
-   "start": 47.759,
-   "end": 52.727,
-   "spec": {
-    "type": "objeto",
-    "object": "alarm_clock",
-    "title": "CALL DURATION",
-    "name": "David",
-    "display": "9:25 AM",
-    "fill": 0.4,
-    "callouts": [
-     {
-      "label": "Provocation",
-      "sub": "Failed completely"
-     },
-     {
-      "label": "Dignity",
-      "sub": "Fully preserved"
-     }
-    ],
-    "frames": 119,
-    "seed": 11
-   }
-  },
-  {
-   "i": 12,
-   "start": 52.727,
-   "end": 57.672,
+   "i": 4,
+   "start": 17.46,
+   "end": 21.587,
    "spec": {
     "type": "news",
     "paper": {
      "headline": [
-      "MEETING ENDS",
-      "FACTS OVER",
-      "CHEAP DRAMA"
+      "ANCIENT RULE",
+      "ON PUBLIC",
+      "INSULTS"
      ],
-     "circle": "FACTS",
-     "sub": "The discussion returned to actual work without conflict"
+     "circle": "INSULTS",
+     "sub": "Epictetus on managing public embarrassment"
     },
-    "frames": 119,
+    "frames": 99,
     "seed": 0
    }
   },
   {
-   "i": 13,
-   "start": 57.672,
-   "end": 63.047,
+   "i": 5,
+   "start": 21.587,
+   "end": 26.75,
+   "spec": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "Reaction Window",
+    "name": "Maya",
+    "display": "",
+    "fill": 0.3,
+    "callouts": [
+     {
+      "label": "His outburst",
+      "sub": "Outside her control"
+     },
+     {
+      "label": "Her response",
+      "sub": "100% in her control"
+     }
+    ],
+    "frames": 124,
+    "seed": 5
+   }
+  },
+  {
+   "i": 6,
+   "start": 26.75,
+   "end": 31.9,
    "spec": {
     "type": "quote",
     "lines": [
-     "YOU CONTROL",
-     "YOUR RESPONSE",
-     "NOT THEIR WORDS"
+     "His Words",
+     "Are Not",
+     "Your Character"
     ],
-    "highlight": "RESPONSE",
-    "frames": 129,
+    "highlight": "Words",
+    "frames": 124,
+    "seed": 0
+   }
+  },
+  {
+   "i": 7,
+   "start": 31.9,
+   "end": 36.809,
+   "spec": {
+    "type": "chat",
+    "title": "Morning Sync",
+    "header": "Team Chat",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Maya, did you even read the brief before this meeting?"
+     },
+     {
+      "from": "me",
+      "text": "I sent the file yesterday at 5 PM. Resending now."
+     }
+    ],
+    "banner": "9:05 AM - Maya",
+    "banner_sub": "Sent to channel",
+    "frames": 118,
+    "seed": 0
+   }
+  },
+  {
+   "i": 8,
+   "start": 36.809,
+   "end": 41.198,
+   "spec": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "Desk Mug",
+    "name": "Maya",
+    "display": "",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Tone",
+      "sub": "Steady and factual"
+     },
+     {
+      "label": "Drama",
+      "sub": "Zero emotional energy"
+     }
+    ],
+    "frames": 105,
+    "seed": 8
+   }
+  },
+  {
+   "i": 9,
+   "start": 41.198,
+   "end": 45.643,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "HE STUMBLES",
+      "FACTS END THE",
+      "OFFICE DRAMA"
+     ],
+     "circle": "FACTS",
+     "sub": "A calm factual response neutralizes unprovoked insults instantly."
+    },
+    "frames": 107,
+    "seed": 0
+   }
+  },
+  {
+   "i": 10,
+   "start": 45.643,
+   "end": 50.611,
+   "spec": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Desk Clock",
+    "name": "Maya",
+    "display": "12:00",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Time passed",
+      "sub": "3 hours later"
+     },
+     {
+      "label": "Peace restored",
+      "sub": "No lingering anger"
+     }
+    ],
+    "frames": 119,
+    "seed": 10
+   }
+  },
+  {
+   "i": 11,
+   "start": 50.611,
+   "end": 54.597,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Control The",
+     "Response",
+     "Not The Attack"
+    ],
+    "highlight": "Response",
+    "frames": 96,
+    "seed": 0
+   }
+  },
+  {
+   "i": 12,
+   "start": 54.597,
+   "end": 58.002,
+   "spec": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Inner Calm",
+    "name": "Maya",
+    "display": "",
+    "fill": 0.9,
+    "callouts": [
+     {
+      "label": "Self-respect",
+      "sub": "Unshaken by loud voices"
+     }
+    ],
+    "frames": 82,
+    "seed": 12
+   }
+  },
+  {
+   "i": 13,
+   "start": 58.002,
+   "end": 62.422,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Their Insult",
+     "Is Their Flaw",
+     "Stay Calm"
+    ],
+    "highlight": "Calm",
+    "frames": 106,
     "seed": 0
    }
   }

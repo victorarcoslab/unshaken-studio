@@ -1,0 +1,271 @@
+{
+ "topic": "Social media envy and Epictetus's price tag lesson",
+ "title": "Why Someone Else's Success Makes You Feel Behind",
+ "character": "Noah, designer",
+ "retention_devices": "Peak is beat 8 showing Dan's 80-hour week breakdown versus Noah's 40-hour week. Re-hooks occur at beat 5 (confidence drop graph) and beat 11 (muting the notification).",
+ "beats": [
+  {
+   "say": "Noah saw Dan’s message announcing his huge new promotion.",
+   "emotion": "envy",
+   "shot": {
+    "type": "chat",
+    "title": "PROMOTION",
+    "header": "Dan",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Just got promoted to VP! $90k salary now!"
+     }
+    ],
+    "banner": "GROUP CHAT",
+    "banner_sub": "3 unread messages"
+   }
+  },
+  {
+   "say": "A sudden sting of deep envy ruined his quiet Sunday evening.",
+   "emotion": "bitterness",
+   "shot": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "SUNDAY EVENING",
+    "name": "Noah",
+    "display": "",
+    "fill": 0.3,
+    "callouts": [
+     {
+      "label": "STRESS LEVEL",
+      "sub": "Spike at 9:00 PM"
+     },
+     {
+      "label": "MOOD",
+      "sub": "Ruined by text"
+     }
+    ]
+   }
+  },
+  {
+   "say": "They had both started as entry-level designers four years ago.",
+   "emotion": "frustration",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "DESIGN CAREERS",
+      "FOUR YEARS IN",
+      "SALARY GAPS"
+     ],
+     "circle": "FOUR YEARS IN",
+     "sub": "Career trajectory report for mid-level designers"
+    }
+   }
+  },
+  {
+   "say": "But Dan now earned ninety thousand dollars while Noah made far less.",
+   "emotion": "inadequacy",
+   "shot": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "LATE NIGHT",
+    "name": "Noah",
+    "display": "11:45",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "DAN'S SALARY",
+      "sub": "$90,000"
+     },
+     {
+      "label": "NOAH'S SALARY",
+      "sub": "$48,000"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Staring at his own small paycheck, Noah felt completely left behind.",
+   "emotion": "despair",
+   "shot": {
+    "type": "line",
+    "title": "CONFIDENCE SCORE",
+    "subtitle": "Over 2 hours of comparison",
+    "fmt": "{}%",
+    "points": [
+     80.0,
+     60.0,
+     40.0,
+     25.0,
+     10.0
+    ],
+    "x_labels": [
+     "9 PM",
+     "11 PM"
+    ]
+   }
+  },
+  {
+   "say": "He spent two long hours bitterly replaying every career decision he made.",
+   "emotion": "regret",
+   "shot": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "CAREER LOG",
+    "name": "Noah",
+    "display": "Where did I go wrong with my choices?",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "TIME WASTED",
+      "sub": "2 hours overthinking"
+     },
+     {
+      "label": "FOCUS",
+      "sub": "Social comparison"
+     }
+    ]
+   }
+  },
+  {
+   "say": "But then he remembered a crucial Stoic lesson taught by Epictetus.",
+   "emotion": "curiosity",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "EVERY REWARD",
+     "HAS A PRICE",
+     "TAG ATTACHED"
+    ],
+    "highlight": "PRICE"
+   }
+  },
+  {
+   "say": "Epictetus explained that every external reward carries an unseen price tag.",
+   "emotion": "realization",
+   "shot": {
+    "type": "bars",
+    "title": "WEEKLY HOURS\nWORKED",
+    "subtitle": "The true price tag",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "Noah",
+      "value": 40.0
+     },
+     {
+      "label": "Dan",
+      "value": 80.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "If someone gets ahead by surrendering their peace, that is their trade.",
+   "emotion": "clarity",
+   "shot": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "PAUSE & THINK",
+    "name": "Noah",
+    "display": "",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "DAN'S BILL",
+      "sub": "80h work + no sleep"
+     },
+     {
+      "label": "NOAH'S CHOICE",
+      "sub": "Peace & balance"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Dan sacrificed eighty hours every week and missed every family dinner.",
+   "emotion": "perspective",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "WOULD YOU PAY",
+     "THE EXACT SAME",
+     "PRICE FOR IT"
+    ],
+    "highlight": "PRICE"
+   }
+  },
+  {
+   "say": "So Noah asked himself if he was actually willing to pay that invoice.",
+   "emotion": "resolve",
+   "shot": {
+    "type": "chat",
+    "title": "DAN'S CHAT",
+    "header": "Dan",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Another 80-hour week done. No sleep but worth it!"
+     },
+     {
+      "from": "me",
+      "text": "Congrats Dan."
+     }
+    ],
+    "banner": "MUTED",
+    "banner_sub": "Notifications paused"
+   }
+  },
+  {
+   "say": "He realized he deeply cherished his peaceful evenings and free weekends.",
+   "emotion": "relief",
+   "shot": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "TIME VALUED",
+    "name": "Noah",
+    "display": "",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "FREE EVENINGS",
+      "sub": "Saved"
+     },
+     {
+      "label": "FAMILY TIME",
+      "sub": "Protected"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Envy foolishly tricks you into wanting the reward without seeing the bill.",
+   "emotion": "wisdom",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "THE INVISIBLE",
+      "BILL OF",
+      "PRICE OF FAME"
+     ],
+     "circle": "BILL OF",
+     "sub": "Why comparing outcomes without inputs creates false misery"
+    }
+   }
+  },
+  {
+   "say": "Noah smiled, muted the notification, and went to bed at peace.",
+   "emotion": "peace",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "DO NOT COVET",
+     "WHAT YOU WOULD",
+     "NOT BUY"
+    ],
+    "highlight": "BUY"
+   }
+  }
+ ],
+ "words": 157,
+ "angulo": "envy of someone else's success seen on a phone, and the question that dissolves it"
+}
