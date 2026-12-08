@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: motor 3D (fonte única no cashflow-long; o canal guarda só shorts.json, rodar.json e data)
         run: |
-          if [ "${{ github.repository }}" != "victorarcoslab/cashflow-long" ]; then git clone -q --depth 1 https://github.com/victorarcoslab/cashflow-long /tmp/motor && cp -rn /tmp/motor/cena3d/. cena3d/; fi
+          if [ "${{ github.repository }}" != "victorarcoslab/cashflow-long" ]; then rm -rf /tmp/motor && git clone -q --depth 1 https://github.com/victorarcoslab/cashflow-long /tmp/motor && rm -rf /tmp/motor/cena3d/data /tmp/motor/cena3d/shorts.json /tmp/motor/cena3d/rodar.json && cp -rn /tmp/motor/cena3d/. cena3d/; fi
       - id: c
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
@@ -97,7 +97,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: motor 3D (fonte única no cashflow-long; o canal guarda só shorts.json, rodar.json e data)
         run: |
-          if [ "${{ github.repository }}" != "victorarcoslab/cashflow-long" ]; then git clone -q --depth 1 https://github.com/victorarcoslab/cashflow-long /tmp/motor && cp -rn /tmp/motor/cena3d/. cena3d/; fi
+          if [ "${{ github.repository }}" != "victorarcoslab/cashflow-long" ]; then rm -rf /tmp/motor && git clone -q --depth 1 https://github.com/victorarcoslab/cashflow-long /tmp/motor && rm -rf /tmp/motor/cena3d/data /tmp/motor/cena3d/shorts.json /tmp/motor/cena3d/rodar.json && cp -rn /tmp/motor/cena3d/. cena3d/; fi
       - uses: actions/setup-python@v5
         with: {python-version: "3.13", cache: pip, cache-dependency-path: cena3d/requirements.txt}
       - name: dependências
@@ -128,7 +128,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: motor 3D (fonte única no cashflow-long; o canal guarda só shorts.json, rodar.json e data)
         run: |
-          if [ "${{ github.repository }}" != "victorarcoslab/cashflow-long" ]; then git clone -q --depth 1 https://github.com/victorarcoslab/cashflow-long /tmp/motor && cp -rn /tmp/motor/cena3d/. cena3d/; fi
+          if [ "${{ github.repository }}" != "victorarcoslab/cashflow-long" ]; then rm -rf /tmp/motor && git clone -q --depth 1 https://github.com/victorarcoslab/cashflow-long /tmp/motor && rm -rf /tmp/motor/cena3d/data /tmp/motor/cena3d/shorts.json /tmp/motor/cena3d/rodar.json && cp -rn /tmp/motor/cena3d/. cena3d/; fi
       - name: dependências
         run: |
           pip install -q requests numpy pillow opencv-python-headless skia-python
@@ -184,7 +184,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: motor 3D (fonte única no cashflow-long; o canal guarda só shorts.json, rodar.json e data)
         run: |
-          if [ "${{ github.repository }}" != "victorarcoslab/cashflow-long" ]; then git clone -q --depth 1 https://github.com/victorarcoslab/cashflow-long /tmp/motor && cp -rn /tmp/motor/cena3d/. cena3d/; fi
+          if [ "${{ github.repository }}" != "victorarcoslab/cashflow-long" ]; then rm -rf /tmp/motor && git clone -q --depth 1 https://github.com/victorarcoslab/cashflow-long /tmp/motor && rm -rf /tmp/motor/cena3d/data /tmp/motor/cena3d/shorts.json /tmp/motor/cena3d/rodar.json && cp -rn /tmp/motor/cena3d/. cena3d/; fi
       - name: envia o que foi revisado (ramo cena3d-out)
         env: {LONGO_ENV: "${{ secrets.LONGO_ENV }}", ENV_FILES: "${{ secrets.ENV_FILES }}", ZERNIO_API_KEY: "${{ secrets.ZERNIO_API_KEY }}", ZERNIO_TIKTOK_ACCOUNT_ID: "${{ secrets.ZERNIO_TIKTOK_ACCOUNT_ID }}"}
         run: |
