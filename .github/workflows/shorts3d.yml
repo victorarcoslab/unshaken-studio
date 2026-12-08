@@ -27,6 +27,7 @@ jobs:
       matrix: ${{ steps.c.outputs.matrix || steps.p.outputs.matrix }}
       reusar: ${{ steps.c.outputs.reusar }}
       reusar2: ${{ steps.c.outputs.reusar2 }}
+      retirar: ${{ steps.c.outputs.retirar }}
     env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", KOKORO_PYTHON: /opt/kokoro/bin/python, HF_HUB_DISABLE_XET: "1", PYTHONUNBUFFERED: "1"}
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +50,7 @@ jobs:
               o = subprocess.run(["git", "show", f"origin/main:cena3d/data/shorts/{day}.json"], capture_output=True, text=True)
               if o.returncode == 0 and len(json.loads(o.stdout).get("videos", [])) >= 3: etapa = "nada"
           print(f"day={day}\nslots={r.get('slots', '1,2,3')}\netapa={etapa}")
+          if ev == "push" and r.get("retirar"): print(f"retirar={r['retirar']}")       # slots já enviados que saem do ar antes do reenvio
           if ev == "push" and r.get("reusar") and etapa in ("tudo", "produzir"):   # refaz só algumas tomadas de uma rodada anterior
               print(f"reusar2={r.get('reusar2', '')}")
               print(f"reusar={r['reusar']}\nmatrix=" + json.dumps([{"slot": a, "i": b} for a, b in r.get("tomadas", [])]))
@@ -150,6 +152,7 @@ jobs:
           cat longo/.env */.env 2>/dev/null | while IFS='=' read -r k v; do if [ ${#v} -ge 8 ]; then echo "::add-mask::$v"; fi; done
           find cena3d/work -name "*.mp4" | head -60
           python cena3d/shorts.py finalizar --day ${{ needs.prep.outputs.day }} --slots ${{ needs.prep.outputs.slots }}
+          if [ "${{ needs.prep.outputs.etapa }}" = "tudo" ] && [ -n "${{ needs.prep.outputs.retirar }}" ]; then python cena3d/shorts.py retirar --day ${{ needs.prep.outputs.day }} --slots ${{ needs.prep.outputs.retirar }}; fi
           if [ "${{ needs.prep.outputs.etapa }}" = "tudo" ]; then python cena3d/shorts.py publicar --day ${{ needs.prep.outputs.day }}; fi
           rm -f longo/.env
       - name: entrega no ramo cena3d-out (para revisão) e estado
