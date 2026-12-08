@@ -19,7 +19,7 @@ concurrency: {group: "shorts3d-${{ github.event_name == 'push' && github.run_id 
 jobs:
   prep:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 100
     outputs:
       day: ${{ steps.c.outputs.day }}
       slots: ${{ steps.c.outputs.slots }}
@@ -70,7 +70,7 @@ jobs:
           if [ -n "$ENV_FILES" ]; then echo "$ENV_FILES" | base64 -d | tar xz; else printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env; fi
           cat longo/.env */.env 2>/dev/null | while IFS='=' read -r k v; do if [ ${#v} -ge 8 ]; then echo "::add-mask::$v"; fi; done
           pip install -q requests numpy pillow skia-python opencv-python-headless
-          sudo apt-get install -y -q espeak-ng libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q espeak-ng libegl1 >/dev/null)
+          sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q espeak-ng libegl1 >/dev/null 2>&1 || (sudo timeout 240 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -q >/dev/null && sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q espeak-ng libegl1 >/dev/null)
           if [ ! -x /opt/kokoro/bin/python ]; then
             sudo python3 -m venv /opt/kokoro && sudo chown -R $USER /opt/kokoro
             /opt/kokoro/bin/pip install -q --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
@@ -102,9 +102,9 @@ jobs:
         with: {python-version: "3.13", cache: pip, cache-dependency-path: cena3d/requirements.txt}
       - name: dependências
         run: |
-          pip install -q -r cena3d/requirements.txt
-          sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null)
-          which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          timeout 420 pip install -q -r cena3d/requirements.txt || timeout 600 pip install -q -r cena3d/requirements.txt   # limite de tempo: download travado não segura a máquina
+          sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null 2>&1 || (sudo timeout 240 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -q >/dev/null && sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q fonts-inter fonts-liberation libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 >/dev/null)
+          which ffmpeg >/dev/null || sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q ffmpeg >/dev/null 2>&1 || (sudo timeout 240 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -q >/dev/null && sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q ffmpeg >/dev/null)
           ffmpeg -version | head -1
       - uses: actions/download-artifact@v4
         with: {name: work, path: cena3d/work, run-id: "${{ needs.prep.outputs.reusar || github.run_id }}", github-token: "${{ github.token }}"}
@@ -113,10 +113,23 @@ jobs:
           python cena3d/shorts.py tomada --day ${{ needs.prep.outputs.day }} --slot ${{ matrix.slot }} --i ${{ matrix.i }} || python cena3d/shorts.py tomada --day ${{ needs.prep.outputs.day }} --slot ${{ matrix.slot }} --i ${{ matrix.i }}
           mkdir -p up && cp --parents cena3d/work/*/slot-*/clips/* up/
       - uses: actions/upload-artifact@v4
+        id: up1
+        continue-on-error: true
         with:
           name: clip-${{ matrix.slot }}-${{ matrix.i }}
           path: up/cena3d/work
           retention-days: 3
+          overwrite: true
+      - name: espera para tentar de novo (falha passageira do armazenamento do GitHub)
+        if: steps.up1.outcome == 'failure'
+        run: sleep 90
+      - uses: actions/upload-artifact@v4
+        if: steps.up1.outcome == 'failure'
+        with:
+          name: clip-${{ matrix.slot }}-${{ matrix.i }}
+          path: up/cena3d/work
+          retention-days: 3
+          overwrite: true
 
   final:
     needs: [prep, render]
@@ -132,8 +145,8 @@ jobs:
       - name: dependências
         run: |
           pip install -q requests numpy pillow opencv-python-headless skia-python
-          sudo apt-get install -y -q fonts-inter libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-inter libegl1 >/dev/null)
-          which ffmpeg >/dev/null || sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q fonts-inter libegl1 >/dev/null 2>&1 || (sudo timeout 240 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -q >/dev/null && sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q fonts-inter libegl1 >/dev/null)
+          which ffmpeg >/dev/null || sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q ffmpeg >/dev/null 2>&1 || (sudo timeout 240 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -q >/dev/null && sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q ffmpeg >/dev/null)
           ffmpeg -version | head -1
       - uses: actions/download-artifact@v4
         with: {name: work, path: cena3d/work, run-id: "${{ needs.prep.outputs.reusar || github.run_id }}", github-token: "${{ github.token }}"}
@@ -192,7 +205,7 @@ jobs:
           if [ -n "$ENV_FILES" ]; then echo "$ENV_FILES" | base64 -d | tar xz; else printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env; fi
           cat longo/.env */.env 2>/dev/null | while IFS='=' read -r k v; do if [ ${#v} -ge 8 ]; then echo "::add-mask::$v"; fi; done
           pip install -q requests numpy pillow skia-python opencv-python-headless
-          sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q libegl1 >/dev/null)
+          sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q libegl1 >/dev/null 2>&1 || (sudo timeout 240 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -q >/dev/null && sudo timeout 150 apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 install -y -q libegl1 >/dev/null)
           git fetch -q origin cena3d-out && mkdir -p cena3d/entrega && git archive FETCH_HEAD $D | tar -x -C cena3d/entrega
           python3 - <<'PY'
           import json
