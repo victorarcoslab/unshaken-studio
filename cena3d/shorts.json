@@ -1,0 +1,60 @@
+{
+ "ativo": true,
+ "canal": "Unshaken Tales",
+ "voz": "am_fenrir",
+ "velocidade": 1.0,
+ "horarios_utc": [
+  "13:35",
+  "17:35",
+  "21:35"
+ ],
+ "tipos": [
+  "objeto",
+  "chat",
+  "news",
+  "quote",
+  "bars",
+  "line"
+ ],
+ "objetos": [
+  "hourglass",
+  "candle",
+  "mug",
+  "alarm_clock",
+  "notebook"
+ ],
+ "estilo": "You write for \"Unshaken Tales\", an English YouTube channel that teaches Stoicism for everyday life through short STORIES about fictional ordinary people in hard modern situations (a humiliating boss, a breakup, a betrayal, anxiety, envy, failure, grief). Audience: US/UK adults 18-40. Tone: calm, warm, clear, a little dry humor, never preachy, never hype. Each Short is ONE complete story: we feel the problem first, then the protagonist meets ONE Stoic idea and applies it in a concrete action; usually only their response changes, not the world. Name the idea and who taught it (Epictetus, Seneca, Marcus Aurelius, Musonius Rufus, Zeno) in plain words and paraphrase; never invent a direct quote and never attribute a modern saying to an ancient Stoic. Rules: fictional characters only (first names, no real living people, no brands); this is NOT a quotes channel: no lists of quotes, no statues or Roman soldiers, no sigma/alpha talk, no \"feel nothing\" advice; no medical or mental-health treatment claims, never tell viewers to endure abuse or skip professional help, no self-harm, no politics; educational, advertiser-friendly, no profanity.",
+ "regra_gancho": "- Beat 1 is the hook: 9 words or fewer, a concrete tense moment in the character's day (a message, a time, a thing on the desk), and its\n  shot is \"chat\", \"objeto\" or \"news\" (never \"quote\").\n- One fictional character with a first name and a job. Plain everyday words. Use \"chat\" for what people say to each other, \"objeto\" for the quiet moments\n  (alarm_clock for a time, notebook for what the character writes down, hourglass for time running out, candle for a late night, mug for a pause).\n- Use \"bars\" or \"line\" at most twice, only for real countable things in the story (days, hours, messages, percent) with fmt \"{:,}\" or \"{}%\".",
+ "regra_conteudo": "- One Stoic idea only, named with its teacher and paraphrased. No direct ancient quotes. No promise that the feeling goes away: only the response changes.",
+ "regra_titulo": "curiosity about the situation and the turn, no philosopher names needed",
+ "gancho_objeto": "alarm_clock",
+ "gancho_display": "6:40",
+ "hashtags": "#shorts #stoicism #mindset",
+ "tags_reserva": [
+  "stoicism",
+  "mindset",
+  "self improvement"
+ ],
+ "tiktok_tags": "#stoicism #mindset #selfimprovement #fyp",
+ "proibido": [
+  "cure your anxiety",
+  "cure anxiety",
+  "cure depression",
+  "beat depression",
+  "never feel pain",
+  "feel nothing",
+  "sigma",
+  "alpha male"
+ ],
+ "aviso": "This video is for education and entertainment only and is not medical or mental health advice. The characters and events are fictional. Script, 3D scenes and narration were produced with the help of AI tools.",
+ "angulos": [
+  "a boss or coworker who humiliates the character in front of others, and the response that is in their control",
+  "a message left on read or a friendship cooling off, and what the character stops chasing",
+  "envy of someone else's success seen on a phone, and the question that dissolves it",
+  "a failure or rejection (exam, job, pitch) and what the character does the next morning",
+  "anger in a small daily moment (traffic, a queue, a rude stranger) and the pause before answering",
+  "worry about something that has not happened yet, and separating what is up to them from what is not",
+  "a loss or an ending, and the practice of being grateful for what was lent, not owned"
+ ],
+ "sem_dinheiro": true
+}
