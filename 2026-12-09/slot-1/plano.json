@@ -1,0 +1,315 @@
+{
+ "day": "2026-12-09",
+ "slot": 1,
+ "fps": 24,
+ "total": 63.047,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 3.819,
+   "spec": {
+    "type": "chat",
+    "title": "TEAM CALL",
+    "header": "Manager Mark",
+    "messages": [
+     {
+      "from": "them",
+      "text": "David's proposal is completely unrealistic."
+     },
+     {
+      "from": "me",
+      "text": "I can explain the revenue projection..."
+     }
+    ],
+    "banner": "12 participants in call",
+    "banner_sub": "Microphone muted",
+    "frames": 92,
+    "seed": 0
+   }
+  },
+  {
+   "i": 1,
+   "start": 3.819,
+   "end": 8.852,
+   "spec": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "MORNING MEETING",
+    "name": "David",
+    "display": "9:05 AM",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "12 participants",
+      "sub": "Room completely silent"
+     },
+     {
+      "label": "Coffee status",
+      "sub": "Growing cold"
+     }
+    ],
+    "frames": 121,
+    "seed": 1
+   }
+  },
+  {
+   "i": 2,
+   "start": 8.852,
+   "end": 13.088,
+   "spec": {
+    "type": "bars",
+    "title": "PROJECT HOURS\nDISMISSED",
+    "subtitle": "14 weeks vs 4 seconds",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Weeks",
+      "value": 14.0
+     },
+     {
+      "label": "Seconds",
+      "value": 4.0
+     }
+    ],
+    "hero": 1,
+    "frames": 102,
+    "seed": 0
+   }
+  },
+  {
+   "i": 3,
+   "start": 13.088,
+   "end": 17.356,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "HUMILIATION IS",
+     "A CHOICE OF",
+     "YOUR MIND"
+    ],
+    "highlight": "CHOICE",
+    "frames": 102,
+    "seed": 0
+   }
+  },
+  {
+   "i": 4,
+   "start": 17.356,
+   "end": 20.992,
+   "spec": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "MEETING NOTES",
+    "name": "David",
+    "display": "Reply now to defend self",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Pencil pressure",
+      "sub": "Snapped tip"
+     },
+     {
+      "label": "Initial urge",
+      "sub": "Angry argument"
+     }
+    ],
+    "frames": 87,
+    "seed": 4
+   }
+  },
+  {
+   "i": 5,
+   "start": 20.992,
+   "end": 25.319,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "EPICTETUS ON",
+      "OFFENSIVE",
+      "COMMENTS"
+     ],
+     "circle": "COMMENTS",
+     "sub": "An ancient Stoic rule for staying calm under criticism"
+    },
+    "frames": 104,
+    "seed": 0
+   }
+  },
+  {
+   "i": 6,
+   "start": 25.319,
+   "end": 29.957,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "WORDS CANNOT",
+     "HARM WITHOUT",
+     "YOUR CONSENT"
+    ],
+    "highlight": "CONSENT",
+    "frames": 111,
+    "seed": 0
+   }
+  },
+  {
+   "i": 7,
+   "start": 29.957,
+   "end": 34.369,
+   "spec": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "PAUSE BEFORE REPLY",
+    "name": "David",
+    "display": "0:15",
+    "fill": 0.3,
+    "callouts": [
+     {
+      "label": "First reaction",
+      "sub": "Fading away"
+     },
+     {
+      "label": "Reasoning",
+      "sub": "Taking control"
+     }
+    ],
+    "frames": 106,
+    "seed": 7
+   }
+  },
+  {
+   "i": 8,
+   "start": 34.369,
+   "end": 38.658,
+   "spec": {
+    "type": "line",
+    "title": "HEART RATE",
+    "subtitle": "Beats per minute during call",
+    "fmt": "${:,}",
+    "points": [
+     120.0,
+     110.0,
+     95.0,
+     80.0,
+     70.0
+    ],
+    "x_labels": [
+     "Mockery",
+     "Pause"
+    ],
+    "frames": 103,
+    "seed": 0
+   }
+  },
+  {
+   "i": 9,
+   "start": 38.658,
+   "end": 42.628,
+   "spec": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "DESK FOCUS",
+    "name": "David",
+    "display": "Calm",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Flame stability",
+      "sub": "Steady and calm"
+     },
+     {
+      "label": "Voice tone",
+      "sub": "Measured and clear"
+     }
+    ],
+    "frames": 95,
+    "seed": 9
+   }
+  },
+  {
+   "i": 10,
+   "start": 42.628,
+   "end": 47.759,
+   "spec": {
+    "type": "chat",
+    "title": "MEETING CHAT",
+    "header": "Manager Mark",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Which exact numbers need to be revised?"
+     },
+     {
+      "from": "them",
+      "text": "Uh... line four on page two."
+     }
+    ],
+    "banner": "Focus shifted",
+    "banner_sub": "From insult to data",
+    "frames": 123,
+    "seed": 0
+   }
+  },
+  {
+   "i": 11,
+   "start": 47.759,
+   "end": 52.727,
+   "spec": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "CALL DURATION",
+    "name": "David",
+    "display": "9:25 AM",
+    "fill": 0.4,
+    "callouts": [
+     {
+      "label": "Provocation",
+      "sub": "Failed completely"
+     },
+     {
+      "label": "Dignity",
+      "sub": "Fully preserved"
+     }
+    ],
+    "frames": 119,
+    "seed": 11
+   }
+  },
+  {
+   "i": 12,
+   "start": 52.727,
+   "end": 57.672,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "MEETING ENDS",
+      "FACTS OVER",
+      "CHEAP DRAMA"
+     ],
+     "circle": "FACTS",
+     "sub": "The discussion returned to actual work without conflict"
+    },
+    "frames": 119,
+    "seed": 0
+   }
+  },
+  {
+   "i": 13,
+   "start": 57.672,
+   "end": 63.047,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "YOU CONTROL",
+     "YOUR RESPONSE",
+     "NOT THEIR WORDS"
+    ],
+    "highlight": "RESPONSE",
+    "frames": 129,
+    "seed": 0
+   }
+  }
+ ]
+}

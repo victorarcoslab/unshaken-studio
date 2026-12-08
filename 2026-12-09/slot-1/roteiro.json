@@ -1,0 +1,275 @@
+{
+ "topic": "Handling public humiliation at work using Epictetus's rule of consent",
+ "title": "When Your Boss Humiliates You in Front of Everyone",
+ "character": "David, project analyst",
+ "retention_devices": "Peak at Beat 10-11 when heart rate drops and David defuses the attack; re-hooks at Beat 6 (Epictetus introduction) and Beat 11 (the shift in meeting power)",
+ "beats": [
+  {
+   "say": "At nine AM, David stared at twelve silent coworkers.",
+   "emotion": "shock",
+   "shot": {
+    "type": "chat",
+    "title": "TEAM CALL",
+    "header": "Manager Mark",
+    "messages": [
+     {
+      "from": "them",
+      "text": "David's proposal is completely unrealistic."
+     },
+     {
+      "from": "me",
+      "text": "I can explain the revenue projection..."
+     }
+    ],
+    "banner": "12 participants in call",
+    "banner_sub": "Microphone muted"
+   }
+  },
+  {
+   "say": "His manager openly mocked his main project proposal in front of everyone.",
+   "emotion": "humiliation",
+   "shot": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "MORNING MEETING",
+    "name": "David",
+    "display": "9:05 AM",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "12 participants",
+      "sub": "Room completely silent"
+     },
+     {
+      "label": "Coffee status",
+      "sub": "Growing cold"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Fourteen weeks of hard research were dismissed in under four seconds.",
+   "emotion": "anger",
+   "shot": {
+    "type": "bars",
+    "title": "PROJECT HOURS\nDISMISSED",
+    "subtitle": "14 weeks vs 4 seconds",
+    "fmt": "${:,}",
+    "items": [
+     {
+      "label": "Weeks",
+      "value": 14.0
+     },
+     {
+      "label": "Seconds",
+      "value": 4.0
+     }
+    ],
+    "hero": 1
+   }
+  },
+  {
+   "say": "David felt his chest tighten as a heavy wave of humiliation hit.",
+   "emotion": "shame",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "HUMILIATION IS",
+     "A CHOICE OF",
+     "YOUR MIND"
+    ],
+    "highlight": "CHOICE"
+   }
+  },
+  {
+   "say": "He reached for his notebook, furious and ready to attack back.",
+   "emotion": "defensiveness",
+   "shot": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "MEETING NOTES",
+    "name": "David",
+    "display": "Reply now to defend self",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Pencil pressure",
+      "sub": "Snapped tip"
+     },
+     {
+      "label": "Initial urge",
+      "sub": "Angry argument"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Instead, a quiet principle from Epictetus caused him to pause.",
+   "emotion": "curiosity",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "EPICTETUS ON",
+      "OFFENSIVE",
+      "COMMENTS"
+     ],
+     "circle": "COMMENTS",
+     "sub": "An ancient Stoic rule for staying calm under criticism"
+    }
+   }
+  },
+  {
+   "say": "Epictetus taught that someone else's harsh words cannot harm your mind.",
+   "emotion": "clarity",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "WORDS CANNOT",
+     "HARM WITHOUT",
+     "YOUR CONSENT"
+    ],
+    "highlight": "CONSENT"
+   }
+  },
+  {
+   "say": "An insult only stings when you choose to internalize the disrespect.",
+   "emotion": "realization",
+   "shot": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "PAUSE BEFORE REPLY",
+    "name": "David",
+    "display": "0:15",
+    "fill": 0.3,
+    "callouts": [
+     {
+      "label": "First reaction",
+      "sub": "Fading away"
+     },
+     {
+      "label": "Reasoning",
+      "sub": "Taking control"
+     }
+    ]
+   }
+  },
+  {
+   "say": "David took a slow breath, letting his sudden spike of anger fade.",
+   "emotion": "calm",
+   "shot": {
+    "type": "line",
+    "title": "HEART RATE",
+    "subtitle": "Beats per minute during call",
+    "fmt": "${:,}",
+    "points": [
+     120.0,
+     110.0,
+     95.0,
+     80.0,
+     70.0
+    ],
+    "x_labels": [
+     "Mockery",
+     "Pause"
+    ]
+   }
+  },
+  {
+   "say": "His heart rate dropped from one hundred twenty down to seventy.",
+   "emotion": "focus",
+   "shot": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "DESK FOCUS",
+    "name": "David",
+    "display": "Calm",
+    "fill": 0.6,
+    "callouts": [
+     {
+      "label": "Flame stability",
+      "sub": "Steady and calm"
+     },
+     {
+      "label": "Voice tone",
+      "sub": "Measured and clear"
+     }
+    ]
+   }
+  },
+  {
+   "say": "With absolute calm, he unmuted and asked for specific numerical feedback.",
+   "emotion": "control",
+   "shot": {
+    "type": "chat",
+    "title": "MEETING CHAT",
+    "header": "Manager Mark",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Which exact numbers need to be revised?"
+     },
+     {
+      "from": "them",
+      "text": "Uh... line four on page two."
+     }
+    ],
+    "banner": "Focus shifted",
+    "banner_sub": "From insult to data"
+   }
+  },
+  {
+   "say": "The manager blinked, completely unable to trigger a defensive shouting match.",
+   "emotion": "triumph",
+   "shot": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "CALL DURATION",
+    "name": "David",
+    "display": "9:25 AM",
+    "fill": 0.4,
+    "callouts": [
+     {
+      "label": "Provocation",
+      "sub": "Failed completely"
+     },
+     {
+      "label": "Dignity",
+      "sub": "Fully preserved"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The tense meeting quietly refocused on actual facts instead of drama.",
+   "emotion": "relief",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "MEETING ENDS",
+      "FACTS OVER",
+      "CHEAP DRAMA"
+     ],
+     "circle": "FACTS",
+     "sub": "The discussion returned to actual work without conflict"
+    }
+   }
+  },
+  {
+   "say": "You cannot govern another person's rudeness, only your own reply.",
+   "emotion": "wisdom",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "YOU CONTROL",
+     "YOUR RESPONSE",
+     "NOT THEIR WORDS"
+    ],
+    "highlight": "RESPONSE"
+   }
+  }
+ ],
+ "words": 153,
+ "angulo": "a boss or coworker who humiliates the character in front of others, and the response that is in their control"
+}
