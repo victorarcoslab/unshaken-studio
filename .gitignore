@@ -8,3 +8,7 @@ media/
 *.m4a
 */data/**/*.jpg
 */data/**/*.png
+cena3d/work/
+cena3d/entrega/
+cena3d/*.py
+cena3d/__pycache__/
