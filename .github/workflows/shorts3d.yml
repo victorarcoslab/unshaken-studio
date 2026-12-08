@@ -19,7 +19,7 @@ concurrency: {group: "shorts3d-${{ github.event_name == 'push' && github.run_id 
 jobs:
   prep:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 100
     outputs:
       day: ${{ steps.c.outputs.day }}
       slots: ${{ steps.c.outputs.slots }}
@@ -113,10 +113,23 @@ jobs:
           python cena3d/shorts.py tomada --day ${{ needs.prep.outputs.day }} --slot ${{ matrix.slot }} --i ${{ matrix.i }} || python cena3d/shorts.py tomada --day ${{ needs.prep.outputs.day }} --slot ${{ matrix.slot }} --i ${{ matrix.i }}
           mkdir -p up && cp --parents cena3d/work/*/slot-*/clips/* up/
       - uses: actions/upload-artifact@v4
+        id: up1
+        continue-on-error: true
         with:
           name: clip-${{ matrix.slot }}-${{ matrix.i }}
           path: up/cena3d/work
           retention-days: 3
+          overwrite: true
+      - name: espera para tentar de novo (falha passageira do armazenamento do GitHub)
+        if: steps.up1.outcome == 'failure'
+        run: sleep 90
+      - uses: actions/upload-artifact@v4
+        if: steps.up1.outcome == 'failure'
+        with:
+          name: clip-${{ matrix.slot }}-${{ matrix.i }}
+          path: up/cena3d/work
+          retention-days: 3
+          overwrite: true
 
   final:
     needs: [prep, render]
