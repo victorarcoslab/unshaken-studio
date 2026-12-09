@@ -1,0 +1,281 @@
+{
+ "day": "2026-12-10",
+ "slot": 1,
+ "fps": 24,
+ "total": 62.941,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 3.979,
+   "spec": {
+    "type": "chat",
+    "title": "Pitch Result",
+    "header": "Client",
+    "messages": [
+     {
+      "from": "them",
+      "text": "We selected another firm. Thank you for your time."
+     }
+    ],
+    "banner": "1 Unread Message",
+    "banner_sub": "Project Update",
+    "frames": 95,
+    "seed": 753
+   }
+  },
+  {
+   "i": 1,
+   "start": 3.979,
+   "end": 10.901,
+   "spec": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Late Night",
+    "name": "Dan",
+    "display": "9:00",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Prep Time",
+      "sub": "30 hours"
+     },
+     {
+      "label": "Contract",
+      "sub": "$14,000"
+     }
+    ],
+    "frames": 166,
+    "seed": 754
+   }
+  },
+  {
+   "i": 2,
+   "start": 10.901,
+   "end": 15.885,
+   "spec": {
+    "type": "line",
+    "title": "Focus Level",
+    "subtitle": "Hours after rejection",
+    "fmt": "{}%",
+    "points": [
+     100.0,
+     75.0,
+     40.0,
+     10.0
+    ],
+    "x_labels": [
+     "9 PM",
+     "2 AM"
+    ],
+    "frames": 120,
+    "seed": 753
+   }
+  },
+  {
+   "i": 3,
+   "start": 15.885,
+   "end": 20.372,
+   "spec": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "Midnight Desk",
+    "name": "Dan",
+    "display": "12:00",
+    "fill": 0.2,
+    "callouts": [
+     {
+      "label": "Hours Awake",
+      "sub": "3 hours"
+     },
+     {
+      "label": "Regret Level",
+      "sub": "High"
+     }
+    ],
+    "frames": 108,
+    "seed": 756
+   }
+  },
+  {
+   "i": 4,
+   "start": 20.372,
+   "end": 25.951,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "PITCH FAILED",
+      "DAN LOSES BID",
+      "A NEW DAY"
+     ],
+     "circle": "FAILED",
+     "sub": "Client chooses alternative partner proposal"
+    },
+    "frames": 134,
+    "seed": 753
+   }
+  },
+  {
+   "i": 5,
+   "start": 25.951,
+   "end": 29.985,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "WERE THOSE 30",
+     "HOURS WASTED?"
+    ],
+    "highlight": "WASTED",
+    "frames": 97,
+    "seed": 753
+   }
+  },
+  {
+   "i": 6,
+   "start": 29.985,
+   "end": 33.447,
+   "spec": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Ancient Lesson",
+    "name": "Dan",
+    "display": "6:30",
+    "fill": 0.4,
+    "callouts": [
+     {
+      "label": "Teacher",
+      "sub": "Epictetus"
+     },
+     {
+      "label": "Core Focus",
+      "sub": "Dichotomy"
+     }
+    ],
+    "frames": 83,
+    "seed": 759
+   }
+  },
+  {
+   "i": 7,
+   "start": 33.447,
+   "end": 39.28,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Epictetus",
+     "taught that",
+     "outcomes belong",
+     "to the world"
+    ],
+    "highlight": "Epictetus",
+    "frames": 140,
+    "seed": 753
+   }
+  },
+  {
+   "i": 8,
+   "start": 39.28,
+   "end": 44.614,
+   "spec": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "Control Boundary",
+    "name": "Dan",
+    "display": "7:00",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Their Decision",
+      "sub": "Not yours"
+     },
+     {
+      "label": "Your Work",
+      "sub": "Always yours"
+     }
+    ],
+    "frames": 128,
+    "seed": 761
+   }
+  },
+  {
+   "i": 9,
+   "start": 44.614,
+   "end": 48.417,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "NEW DAY",
+      "FRESH START",
+      "ACTION TAKEN"
+     ],
+     "circle": "FRESH",
+     "sub": "Focus shifts from past outcome to next action"
+    },
+    "frames": 91,
+    "seed": 753
+   }
+  },
+  {
+   "i": 10,
+   "start": 48.417,
+   "end": 52.534,
+   "spec": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "Morning Targets",
+    "name": "Dan",
+    "display": "3 New Pitch Emails Today",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Target",
+      "sub": "3 proposals"
+     },
+     {
+      "label": "Deadline",
+      "sub": "12:00 PM"
+     }
+    ],
+    "frames": 99,
+    "seed": 763
+   }
+  },
+  {
+   "i": 11,
+   "start": 52.534,
+   "end": 57.639,
+   "spec": {
+    "type": "chat",
+    "title": "Morning Outreach",
+    "header": "New Client",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Hi Sarah, sending over our proposal for the redesign."
+     }
+    ],
+    "banner": "Message Sent",
+    "banner_sub": "New Opportunity",
+    "frames": 123,
+    "seed": 753
+   }
+  },
+  {
+   "i": 12,
+   "start": 57.639,
+   "end": 62.941,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "THE NEXT STEP",
+     "IS YOURS"
+    ],
+    "highlight": "YOURS",
+    "frames": 127,
+    "seed": 753
+   }
+  }
+ ]
+}

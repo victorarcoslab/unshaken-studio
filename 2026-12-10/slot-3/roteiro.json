@@ -1,0 +1,272 @@
+{
+ "topic": "The dichotomy of control in future anxiety",
+ "title": "Why You Suffer Before Anything Happens",
+ "character": "Ben, graphic designer",
+ "retention_devices": "The peak is the Monday reveal in beat 10 where the high-stakes threat evaporates into a minor schedule change. Re-hooks occur at the 2 AM bank check in beat 5 and the Epictetus pivot in beat 8.",
+ "beats": [
+  {
+   "say": "Ben sees a single email notification at 5:00 PM on Friday.",
+   "emotion": "tense",
+   "shot": {
+    "type": "chat",
+    "title": "New Message",
+    "header": "Client",
+    "messages": [
+     {
+      "from": "them",
+      "text": "I just sent over the contract update."
+     }
+    ],
+    "banner": "New Email",
+    "banner_sub": "Contract Update"
+   }
+  },
+  {
+   "say": "The subject line reads Contract Update. Ben's heart begins to race.",
+   "emotion": "anxious",
+   "shot": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Friday Afternoon",
+    "name": "Ben",
+    "display": "5:00",
+    "fill": 1.0,
+    "callouts": [
+     {
+      "label": "The Weekend",
+      "sub": "Starting with dread"
+     },
+     {
+      "label": "The Heartbeat",
+      "sub": "Rapid and heavy"
+     }
+    ]
+   }
+  },
+  {
+   "say": "This single client provides 80% of Ben's income, leaving only 20% elsewhere.",
+   "emotion": "stressed",
+   "shot": {
+    "type": "bars",
+    "title": "INCOME SOURCE",
+    "subtitle": "Dependency ratio",
+    "fmt": "{}%",
+    "items": [
+     {
+      "label": "Client",
+      "value": 80.0
+     },
+     {
+      "label": "Other",
+      "value": 20.0
+     }
+    ],
+    "hero": 0
+   }
+  },
+  {
+   "say": "He is terrified that his freelance career is ending tonight.",
+   "emotion": "fearful",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Career",
+     "ending",
+     "tonight?"
+    ],
+    "highlight": "ending"
+   }
+  },
+  {
+   "say": "By 2:00 AM on Saturday, Ben is checking his $4,500 bank balance.",
+   "emotion": "desperate",
+   "shot": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Late Night Panic",
+    "name": "Ben",
+    "display": "$4,500",
+    "fill": 0.3,
+    "callouts": [
+     {
+      "label": "Savings",
+      "sub": "Current liquid cash"
+     },
+     {
+      "label": "The Flame",
+      "sub": "Burning the midnight oil"
+     }
+    ]
+   }
+  },
+  {
+   "say": "He spends 48 hours imagining every possible way his life could end.",
+   "emotion": "exhausted",
+   "shot": {
+    "type": "line",
+    "title": "Weekend Anxiety",
+    "subtitle": "Hours spent spiraling",
+    "fmt": "{:,}",
+    "points": [
+     0.0,
+     12.0,
+     24.0,
+     36.0,
+     48.0
+    ],
+    "x_labels": [
+     "Friday",
+     "Sunday"
+    ]
+   }
+  },
+  {
+   "say": "He reads digital headlines about a slowing economy and feels even worse.",
+   "emotion": "overwhelmed",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "ECONOMY",
+      "GROWTH",
+      "SLOWS"
+     ],
+     "circle": "SLOWS",
+     "sub": "Global markets brace for a difficult quarter ahead."
+    }
+   }
+  },
+  {
+   "say": "Then he remembers a helpful lesson from the Stoic teacher Epictetus.",
+   "emotion": "curious",
+   "shot": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "The Stoic Test",
+    "name": "Ben",
+    "display": "Notes",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "The List",
+      "sub": "What he can control"
+     },
+     {
+      "label": "The Rest",
+      "sub": "What he cannot"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Epictetus taught that some things are up to us and some aren't.",
+   "emotion": "grounded",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Some things",
+     "are up to us",
+     "some are not"
+    ],
+    "highlight": "us"
+   }
+  },
+  {
+   "say": "On Monday morning, the email only asks to move a meeting time.",
+   "emotion": "surprised",
+   "shot": {
+    "type": "chat",
+    "title": "Monday Morning",
+    "header": "Client",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Hey Ben, can we move Monday to 10:00 AM?"
+     }
+    ],
+    "banner": "Meeting Update",
+    "banner_sub": "Schedule Change"
+   }
+  },
+  {
+   "say": "He drinks his coffee and focuses only on the work in front of him.",
+   "emotion": "calm",
+   "shot": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "Monday Morning",
+    "name": "Ben",
+    "display": "Coffee",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "The Coffee",
+      "sub": "Hot and real"
+     },
+     {
+      "label": "The Focus",
+      "sub": "Back on the work"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Ben realizes he wasted 48 hours on a problem that took 2 minutes.",
+   "emotion": "amused",
+   "shot": {
+    "type": "bars",
+    "title": "THE COST OF",
+    "subtitle": "Hours vs Minutes",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "Worry",
+      "value": 48.0
+     },
+     {
+      "label": "Action",
+      "value": 2.0
+     }
+    ],
+    "hero": 0
+   }
+  },
+  {
+   "say": "You cannot control the storm, but you can always control your ship.",
+   "emotion": "empowered",
+   "shot": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "Time Inventory",
+    "name": "Ben",
+    "display": "48 hrs",
+    "fill": 0.1,
+    "callouts": [
+     {
+      "label": "Imagination",
+      "sub": "48 hours lost"
+     },
+     {
+      "label": "Reality",
+      "sub": "2 minutes of effort"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Stop suffering for a future that has not even happened yet.",
+   "emotion": "wise",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Stop suffering",
+     "for a",
+     "fake future"
+    ],
+    "highlight": "fake"
+   }
+  }
+ ],
+ "words": 165,
+ "angulo": "worry about something that has not happened yet, and separating what is up to them from what is not"
+}

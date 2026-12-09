@@ -1,0 +1,316 @@
+{
+ "day": "2026-12-10",
+ "slot": 2,
+ "fps": 24,
+ "total": 65.56,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 3.708,
+   "spec": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "MORNING COFFEE",
+    "name": "LEO",
+    "display": "8:30",
+    "fill": 0.9,
+    "callouts": [
+     {
+      "label": "BLACK COFFEE",
+      "sub": "No sugar, no drama"
+     }
+    ],
+    "frames": 89,
+    "seed": 779
+   }
+  },
+  {
+   "i": 1,
+   "start": 3.708,
+   "end": 7.095,
+   "spec": {
+    "type": "chat",
+    "title": "CAFE LINE",
+    "header": "STRANGER",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Move it!"
+     }
+    ],
+    "banner": "PHYSICAL CONTACT",
+    "banner_sub": "Shoulder shove detected",
+    "frames": 81,
+    "seed": 779
+   }
+  },
+  {
+   "i": 2,
+   "start": 7.095,
+   "end": 11.12,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "CITY MORNING",
+      "RUSH HOUR",
+      "TEMPERS FLARE"
+     ],
+     "circle": "TEMPERS",
+     "sub": "Commuters report increased aggression in service lines."
+    },
+    "frames": 97,
+    "seed": 779
+   }
+  },
+  {
+   "i": 3,
+   "start": 11.12,
+   "end": 15.83,
+   "spec": {
+    "type": "line",
+    "title": "HEART RATE",
+    "subtitle": "BPM IN REAL TIME",
+    "fmt": "{:,}",
+    "points": [
+     70.0,
+     70.0,
+     75.0,
+     90.0,
+     110.0
+    ],
+    "x_labels": [
+     "70",
+     "110"
+    ],
+    "frames": 113,
+    "seed": 779
+   }
+  },
+  {
+   "i": 4,
+   "start": 15.83,
+   "end": 20.368,
+   "spec": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "COMBAT MODE",
+    "name": "LEO",
+    "display": "DANGER",
+    "fill": 1.0,
+    "callouts": [
+     {
+      "label": "THE INSULT",
+      "sub": "Loaded and ready"
+     }
+    ],
+    "frames": 109,
+    "seed": 783
+   }
+  },
+  {
+   "i": 5,
+   "start": 20.368,
+   "end": 24.936,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "SENECA'S CURE",
+     "IS SIMPLY",
+     "THE DELAY"
+    ],
+    "highlight": "DELAY",
+    "frames": 110,
+    "seed": 779
+   }
+  },
+  {
+   "i": 6,
+   "start": 24.936,
+   "end": 28.522,
+   "spec": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "10 SECOND RULE",
+    "name": "LEO'S TIME",
+    "display": "10s",
+    "fill": 0.1,
+    "callouts": [
+     {
+      "label": "THE PAUSE",
+      "sub": "A Stoic reset"
+     }
+    ],
+    "frames": 86,
+    "seed": 785
+   }
+  },
+  {
+   "i": 7,
+   "start": 28.522,
+   "end": 32.241,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "At 3 seconds,",
+     "his face is hot",
+     "and fists",
+     "clenched"
+    ],
+    "highlight": "3",
+    "frames": 89,
+    "seed": 779
+   }
+  },
+  {
+   "i": 8,
+   "start": 32.241,
+   "end": 36.451,
+   "spec": {
+    "type": "chat",
+    "title": "CAFE LINE",
+    "header": "STRANGER",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Move it!"
+     },
+     {
+      "from": "them",
+      "text": "Are you deaf?"
+     }
+    ],
+    "banner": "ESCALATION",
+    "banner_sub": "Increased volume",
+    "frames": 101,
+    "seed": 779
+   }
+  },
+  {
+   "i": 9,
+   "start": 36.451,
+   "end": 40.91,
+   "spec": {
+    "type": "bars",
+    "title": "WAIT TIME",
+    "subtitle": "SECONDS ELAPSED",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "3s",
+      "value": 3.0
+     },
+     {
+      "label": "6s",
+      "value": 6.0
+     }
+    ],
+    "hero": 1,
+    "frames": 107,
+    "seed": 779
+   }
+  },
+  {
+   "i": 10,
+   "start": 40.91,
+   "end": 45.23,
+   "spec": {
+    "type": "line",
+    "title": "ANGER LEVEL",
+    "subtitle": "INTENSITY OVER TIME",
+    "fmt": "{:,}",
+    "points": [
+     10.0,
+     10.0,
+     9.0,
+     8.0,
+     4.0
+    ],
+    "x_labels": [
+     "0s",
+     "10s"
+    ],
+    "frames": 104,
+    "seed": 779
+   }
+  },
+  {
+   "i": 11,
+   "start": 45.23,
+   "end": 50.609,
+   "spec": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "QUIET CLARITY",
+    "name": "LEO",
+    "display": "STILL",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "STILLNESS",
+      "sub": "Inside the mind"
+     }
+    ],
+    "frames": 129,
+    "seed": 790
+   }
+  },
+  {
+   "i": 12,
+   "start": 50.609,
+   "end": 55.216,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "CALM IN THE",
+      "MORNING",
+      "RUSH"
+     ],
+     "circle": "CALM",
+     "sub": "A simple choice to wait can change your entire day."
+    },
+    "frames": 111,
+    "seed": 779
+   }
+  },
+  {
+   "i": 13,
+   "start": 55.216,
+   "end": 60.124,
+   "spec": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "THE LESSON",
+    "name": "SENECA",
+    "display": "DONE",
+    "fill": 1.0,
+    "callouts": [
+     {
+      "label": "THE STORM",
+      "sub": "Passes through you"
+     }
+    ],
+    "frames": 118,
+    "seed": 792
+   }
+  },
+  {
+   "i": 14,
+   "start": 60.124,
+   "end": 65.56,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "YOUR PEACE",
+     "IS NOT",
+     "FOR SALE"
+    ],
+    "highlight": "PEACE",
+    "frames": 130,
+    "seed": 779
+   }
+  }
+ ]
+}

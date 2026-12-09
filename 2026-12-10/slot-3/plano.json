@@ -1,0 +1,312 @@
+{
+ "day": "2026-12-10",
+ "slot": 3,
+ "fps": 24,
+ "total": 63.459,
+ "shots": [
+  {
+   "i": 0,
+   "start": 0.0,
+   "end": 5.688,
+   "spec": {
+    "type": "chat",
+    "title": "New Message",
+    "header": "Client",
+    "messages": [
+     {
+      "from": "them",
+      "text": "I just sent over the contract update."
+     }
+    ],
+    "banner": "New Email",
+    "banner_sub": "Contract Update",
+    "frames": 137,
+    "seed": 185
+   }
+  },
+  {
+   "i": 1,
+   "start": 5.688,
+   "end": 10.287,
+   "spec": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Friday Afternoon",
+    "name": "Ben",
+    "display": "5:00",
+    "fill": 1.0,
+    "callouts": [
+     {
+      "label": "The Weekend",
+      "sub": "Starting with dread"
+     },
+     {
+      "label": "The Heartbeat",
+      "sub": "Rapid and heavy"
+     }
+    ],
+    "frames": 110,
+    "seed": 186
+   }
+  },
+  {
+   "i": 2,
+   "start": 10.287,
+   "end": 16.225,
+   "spec": {
+    "type": "bars",
+    "title": "INCOME SOURCE",
+    "subtitle": "Dependency ratio",
+    "fmt": "{}%",
+    "items": [
+     {
+      "label": "Client",
+      "value": 80.0
+     },
+     {
+      "label": "Other",
+      "value": 20.0
+     }
+    ],
+    "hero": 0,
+    "frames": 143,
+    "seed": 185
+   }
+  },
+  {
+   "i": 3,
+   "start": 16.225,
+   "end": 19.402,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Career",
+     "ending",
+     "tonight?"
+    ],
+    "highlight": "ending",
+    "frames": 76,
+    "seed": 185
+   }
+  },
+  {
+   "i": 4,
+   "start": 19.402,
+   "end": 26.412,
+   "spec": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Late Night Panic",
+    "name": "Ben",
+    "display": "$4,500",
+    "fill": 0.3,
+    "callouts": [
+     {
+      "label": "Savings",
+      "sub": "Current liquid cash"
+     },
+     {
+      "label": "The Flame",
+      "sub": "Burning the midnight oil"
+     }
+    ],
+    "frames": 168,
+    "seed": 189
+   }
+  },
+  {
+   "i": 5,
+   "start": 26.412,
+   "end": 31.218,
+   "spec": {
+    "type": "line",
+    "title": "Weekend Anxiety",
+    "subtitle": "Hours spent spiraling",
+    "fmt": "{:,}",
+    "points": [
+     0.0,
+     12.0,
+     24.0,
+     36.0,
+     48.0
+    ],
+    "x_labels": [
+     "Friday",
+     "Sunday"
+    ],
+    "frames": 115,
+    "seed": 185
+   }
+  },
+  {
+   "i": 6,
+   "start": 31.218,
+   "end": 36.001,
+   "spec": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "ECONOMY",
+      "GROWTH",
+      "SLOWS"
+     ],
+     "circle": "SLOWS",
+     "sub": "Global markets brace for a difficult quarter ahead."
+    },
+    "frames": 115,
+    "seed": 185
+   }
+  },
+  {
+   "i": 7,
+   "start": 36.001,
+   "end": 40.226,
+   "spec": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "The Stoic Test",
+    "name": "Ben",
+    "display": "Notes",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "The List",
+      "sub": "What he can control"
+     },
+     {
+      "label": "The Rest",
+      "sub": "What he cannot"
+     }
+    ],
+    "frames": 101,
+    "seed": 192
+   }
+  },
+  {
+   "i": 8,
+   "start": 40.226,
+   "end": 43.506,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Some things",
+     "are up to us",
+     "some are not"
+    ],
+    "highlight": "us",
+    "frames": 79,
+    "seed": 185
+   }
+  },
+  {
+   "i": 9,
+   "start": 43.506,
+   "end": 47.153,
+   "spec": {
+    "type": "chat",
+    "title": "Monday Morning",
+    "header": "Client",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Hey Ben, can we move Monday to 10:00 AM?"
+     }
+    ],
+    "banner": "Meeting Update",
+    "banner_sub": "Schedule Change",
+    "frames": 88,
+    "seed": 185
+   }
+  },
+  {
+   "i": 10,
+   "start": 47.153,
+   "end": 50.918,
+   "spec": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "Monday Morning",
+    "name": "Ben",
+    "display": "Coffee",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "The Coffee",
+      "sub": "Hot and real"
+     },
+     {
+      "label": "The Focus",
+      "sub": "Back on the work"
+     }
+    ],
+    "frames": 90,
+    "seed": 195
+   }
+  },
+  {
+   "i": 11,
+   "start": 50.918,
+   "end": 55.498,
+   "spec": {
+    "type": "bars",
+    "title": "THE COST OF",
+    "subtitle": "Hours vs Minutes",
+    "fmt": "{:,}",
+    "items": [
+     {
+      "label": "Worry",
+      "value": 48.0
+     },
+     {
+      "label": "Action",
+      "value": 2.0
+     }
+    ],
+    "hero": 0,
+    "frames": 110,
+    "seed": 185
+   }
+  },
+  {
+   "i": 12,
+   "start": 55.498,
+   "end": 59.089,
+   "spec": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "Time Inventory",
+    "name": "Ben",
+    "display": "48 hrs",
+    "fill": 0.1,
+    "callouts": [
+     {
+      "label": "Imagination",
+      "sub": "48 hours lost"
+     },
+     {
+      "label": "Reality",
+      "sub": "2 minutes of effort"
+     }
+    ],
+    "frames": 86,
+    "seed": 197
+   }
+  },
+  {
+   "i": 13,
+   "start": 59.089,
+   "end": 63.459,
+   "spec": {
+    "type": "quote",
+    "lines": [
+     "Stop suffering",
+     "for a",
+     "fake future"
+    ],
+    "highlight": "fake",
+    "frames": 105,
+    "seed": 185
+   }
+  }
+ ]
+}

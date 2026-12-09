@@ -1,0 +1,244 @@
+{
+ "topic": "Bouncing back the morning after a major pitch rejection",
+ "title": "What to Do the Morning After Rejection",
+ "character": "Dan, freelance web designer",
+ "retention_devices": "Peak is at Beat 8 with the shift in perspective from outcome to effort, re-hooked at Beat 11 with concrete morning action.",
+ "beats": [
+  {
+   "say": "At 9:00 PM, Dan got the rejection text.",
+   "emotion": "tense",
+   "shot": {
+    "type": "chat",
+    "title": "Pitch Result",
+    "header": "Client",
+    "messages": [
+     {
+      "from": "them",
+      "text": "We selected another firm. Thank you for your time."
+     }
+    ],
+    "banner": "1 Unread Message",
+    "banner_sub": "Project Update"
+   }
+  },
+  {
+   "say": "He had spent 30 hours building that custom presentation for a $14,000 contract.",
+   "emotion": "heavy",
+   "shot": {
+    "type": "objeto",
+    "object": "alarm_clock",
+    "title": "Late Night",
+    "name": "Dan",
+    "display": "9:00",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Prep Time",
+      "sub": "30 hours"
+     },
+     {
+      "label": "Contract",
+      "sub": "$14,000"
+     }
+    ]
+   }
+  },
+  {
+   "say": "All night, his mind replayed every slide, searching for his fatal mistake.",
+   "emotion": "anxious",
+   "shot": {
+    "type": "line",
+    "title": "Focus Level",
+    "subtitle": "Hours after rejection",
+    "fmt": "{}%",
+    "points": [
+     100.0,
+     75.0,
+     40.0,
+     10.0
+    ],
+    "x_labels": [
+     "9 PM",
+     "2 AM"
+    ]
+   }
+  },
+  {
+   "say": "By midnight, he felt sick with regret and the sting of wasted effort.",
+   "emotion": "exhausted",
+   "shot": {
+    "type": "objeto",
+    "object": "mug",
+    "title": "Midnight Desk",
+    "name": "Dan",
+    "display": "12:00",
+    "fill": 0.2,
+    "callouts": [
+     {
+      "label": "Hours Awake",
+      "sub": "3 hours"
+     },
+     {
+      "label": "Regret Level",
+      "sub": "High"
+     }
+    ]
+   }
+  },
+  {
+   "say": "At 6:30 AM, his alarm rang, bringing the heavy hangover of rejection.",
+   "emotion": "dread",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "PITCH FAILED",
+      "DAN LOSES BID",
+      "A NEW DAY"
+     ],
+     "circle": "FAILED",
+     "sub": "Client chooses alternative partner proposal"
+    }
+   }
+  },
+  {
+   "say": "He asked himself if those 30 hours were completely wasted.",
+   "emotion": "reflective",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "WERE THOSE 30",
+     "HOURS WASTED?"
+    ],
+    "highlight": "WASTED"
+   }
+  },
+  {
+   "say": "Then Dan remembered a simple rule taught by Epictetus.",
+   "emotion": "calm",
+   "shot": {
+    "type": "objeto",
+    "object": "candle",
+    "title": "Ancient Lesson",
+    "name": "Dan",
+    "display": "6:30",
+    "fill": 0.4,
+    "callouts": [
+     {
+      "label": "Teacher",
+      "sub": "Epictetus"
+     },
+     {
+      "label": "Core Focus",
+      "sub": "Dichotomy"
+     }
+    ]
+   }
+  },
+  {
+   "say": "Epictetus taught that outcomes belong to the world, but your effort belongs only to you.",
+   "emotion": "enlightened",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "Epictetus",
+     "taught that",
+     "outcomes belong",
+     "to the world"
+    ],
+    "highlight": "Epictetus"
+   }
+  },
+  {
+   "say": "You can control the quality of your work, but never another person's decision.",
+   "emotion": "grounded",
+   "shot": {
+    "type": "objeto",
+    "object": "hourglass",
+    "title": "Control Boundary",
+    "name": "Dan",
+    "display": "7:00",
+    "fill": 0.5,
+    "callouts": [
+     {
+      "label": "Their Decision",
+      "sub": "Not yours"
+     },
+     {
+      "label": "Your Work",
+      "sub": "Always yours"
+     }
+    ]
+   }
+  },
+  {
+   "say": "So Dan sat at his quiet desk and opened a blank notebook.",
+   "emotion": "resolved",
+   "shot": {
+    "type": "news",
+    "paper": {
+     "headline": [
+      "NEW DAY",
+      "FRESH START",
+      "ACTION TAKEN"
+     ],
+     "circle": "FRESH",
+     "sub": "Focus shifts from past outcome to next action"
+    }
+   }
+  },
+  {
+   "say": "He set a clear target and drafted 3 new pitches before noon.",
+   "emotion": "focused",
+   "shot": {
+    "type": "objeto",
+    "object": "notebook",
+    "title": "Morning Targets",
+    "name": "Dan",
+    "display": "3 New Pitch Emails Today",
+    "fill": 0.8,
+    "callouts": [
+     {
+      "label": "Target",
+      "sub": "3 proposals"
+     },
+     {
+      "label": "Deadline",
+      "sub": "12:00 PM"
+     }
+    ]
+   }
+  },
+  {
+   "say": "The rejection did not reduce his skill; it only closed one single door.",
+   "emotion": "confident",
+   "shot": {
+    "type": "chat",
+    "title": "Morning Outreach",
+    "header": "New Client",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Hi Sarah, sending over our proposal for the redesign."
+     }
+    ],
+    "banner": "Message Sent",
+    "banner_sub": "New Opportunity"
+   }
+  },
+  {
+   "say": "The outcome was never his to keep, but the next step always is.",
+   "emotion": "empowered",
+   "shot": {
+    "type": "quote",
+    "lines": [
+     "THE NEXT STEP",
+     "IS YOURS"
+    ],
+    "highlight": "YOURS"
+   }
+  }
+ ],
+ "words": 155,
+ "angulo": "a failure or rejection (exam, job, pitch) and what the character does the next morning"
+}
