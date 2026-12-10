@@ -71,4 +71,5 @@ jobs:
           git add motor2d/feitos.json motor2d/publicados.jsonl 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -q -m "motor2d: histórico $(date -u +%FT%H%MZ)"
-          for i in 1 2 3; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
+          ok=0; for i in 1 2 3 4; do git pull -q --rebase --autostash origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && ok=1 && break; sleep 7; done
+          [ $ok = 1 ] || { echo "::error::histórico não foi salvo"; git status; exit 1; }
