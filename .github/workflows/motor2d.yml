@@ -68,7 +68,7 @@ jobs:
           rm -f */.env
           git config user.name "motor2d" && git config user.email "motor2d@users.noreply.github.com"
           if [ "${{ github.ref_name }}" != main ]; then mkdir -p motor2d/amostras && cp motor2d/saida/* motor2d/amostras/ 2>/dev/null || true; git add -f motor2d/amostras; fi
-          git add motor2d/feitos.json motor2d/publicados.jsonl 2>/dev/null || true
+          for f in motor2d/feitos.json motor2d/publicados.jsonl; do [ -f $f ] && git add $f; done; true
           git diff --cached --quiet && exit 0
           git commit -q -m "motor2d: histórico $(date -u +%FT%H%MZ)"
           ok=0; for i in 1 2 3 4; do git pull -q --rebase --autostash origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && ok=1 && break; sleep 7; done
