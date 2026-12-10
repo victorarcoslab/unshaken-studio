@@ -86,6 +86,7 @@ def history() -> list[dict]:
 
 
 L.history = history
+L.WORDS_MAX = int(L.WORDS_MAX * 1.15)     # o roteirista passa um pouco da faixa às vezes; até ~2.000 palavras (~12 min) serve
 
 
 # ---------------------------------------------------------------- roteiro -> cortes

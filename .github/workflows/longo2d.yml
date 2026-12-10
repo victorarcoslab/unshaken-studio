@@ -46,7 +46,8 @@ jobs:
         if: steps.gate.outputs.skip != '1'
         run: |
           sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
-          pip install -q numpy scipy kokoro-onnx faster-whisper requests pillow
+          pip install -q numpy scipy kokoro-onnx faster-whisper requests pillow skia-python
+          sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || true
           python longo2d/voz.py --download
       - name: secrets and state
         if: steps.gate.outputs.skip != '1'
