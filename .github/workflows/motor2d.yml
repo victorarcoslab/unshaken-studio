@@ -1,0 +1,74 @@
+name: motor2d
+# Shorts 2D automáticos (motor2d/): Gemini grátis escreve, Kokoro narra, Chrome desenha, a API do YouTube publica.
+# Nunca usa Claude. 5 Shorts por dia (um por rodada). Liga/desliga em motor2d/ligado.json (ativo / publicar).
+on:
+  schedule:
+    - cron: "15 14,17,20,23 * * *"
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-dklzl5]
+    paths: ["motor2d/**", "!motor2d/feitos.json", "!motor2d/publicados.jsonl", ".github/workflows/motor2d.yml"]
+concurrency: {group: motor2d, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  short:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[motor2d]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      HF_HUB_DISABLE_XET: "1"
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - name: gate
+        id: gate
+        run: |
+          A=$(python3 -c "import json;print(int(json.load(open('motor2d/ligado.json'))['ativo']))")
+          if [ "$A" != 1 ]; then echo "motor2d desligado"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.ref_name }}" = main ]; then echo "pub=--publicar" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.skip != '1'
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != '1'
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.skip != '1'
+        with:
+          path: |
+            ~/.faceless-shorts/kokoro
+            ~/.cache/huggingface
+          key: motor2d-models-v1
+      - name: dependencies
+        if: steps.gate.outputs.skip != '1'
+        run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          pip install -q numpy scipy kokoro-onnx faster-whisper requests
+          python motor2d/voz.py --download
+      - name: secrets
+        if: steps.gate.outputs.skip != '1'
+        env:
+          ENV_FILES: ${{ secrets.ENV_FILES }}
+          LONGO_ENV: ${{ secrets.LONGO_ENV }}
+          GE15I_SECRET: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$ENV_FILES" ]; then echo "$ENV_FILES" | base64 -d | tar xz; fi
+          if [ -n "$LONGO_ENV" ] && [ ! -f longo/.env ]; then mkdir -p longo; printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env; fi
+          { cat */.env 2>/dev/null || true; } | while IFS='=' read -r k v; do v=$(echo "$v" | tr -d '\r"'"'"); if [ ${#v} -ge 8 ]; then echo "::add-mask::$v"; fi; done
+          if [ -n "$GE15I_SECRET" ]; then echo "GEMINI_API_KEY=$GEMINI_SECRET" >> "$GITHUB_ENV"; fi
+          ls */.env
+      - name: short
+        if: steps.gate.outputs.skip != '1'
+        run: python motor2d/linha.py ${{ steps.gate.outputs.pub }}
+      - name: save history
+        if: always() && steps.gate.outputs.skip != '1'
+        run: |
+          rm -f */.env
+          git config user.name "motor2d" && git config user.email "motor2d@users.noreply.github.com"
+          if [ "${{ github.ref_name }}" != main ]; then mkdir -p motor2d/amostras && cp motor2d/saida/* motor2d/amostras/ 2>/dev/null || true; git add -f motor2d/amostras; fi
+          git add motor2d/feitos.json motor2d/publicados.jsonl 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "motor2d: histórico $(date -u +%FT%H%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep 5; done
