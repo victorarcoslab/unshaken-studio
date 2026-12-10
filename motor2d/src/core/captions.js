@@ -60,8 +60,8 @@ export function drawCaption(t) {
   lines.forEach((ln, li) => {
     let x = -width(ln) / 2; const y = y0 + li * lh;
     for (const w of ln) {
-      ctx.lineWidth = 30; ctx.strokeStyle = C.ink; ctx.strokeText(w.txt, x, y + 10); ctx.strokeText(w.txt, x, y);
-      ctx.fillStyle = w.hi ? C.yellow : C.white; ctx.fillText(w.txt, x, y); x += w.w + sp;
+      ctx.lineWidth = 30; ctx.strokeStyle = C.capInk || C.ink; ctx.strokeText(w.txt, x, y + 10); ctx.strokeText(w.txt, x, y);
+      ctx.fillStyle = w.hi ? (C.capHi || C.yellow) : (C.capFill || C.white); ctx.fillText(w.txt, x, y); x += w.w + sp;
     }
   });
   ctx.letterSpacing = '0px'; ctx.restore();

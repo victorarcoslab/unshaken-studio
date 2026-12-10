@@ -4,7 +4,7 @@
 
 gerar.py (Gemini: roteiro + cenas + checagem de fatos) -> voz.py (Kokoro) -> palavras.py (Whisper, tempos das palavras)
 -> capture check -> mix -> folha de quadros -> QA visual do Gemini -> vídeo. Saída em motor2d/saida/.
-Duração alvo: 19 s (ajusta a velocidade da voz se sair de 17,5-20,5 s).
+Duração alvo: 69 s (65-73 s; ajusta a velocidade da voz se sair disso).
 """
 from __future__ import annotations
 import argparse, json, os, shutil, subprocess, sys
@@ -13,9 +13,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PY = os.environ.get("MOTOR2D_PY", sys.executable)
 sys.path.insert(0, str(HERE))
-ALVO = float(os.environ.get("MOTOR2D_ALVO", "19"))
+ALVO = float(os.environ.get("MOTOR2D_ALVO", "69"))
 
-QA = """You are the quality reviewer of a 9:16 flat 2D cartoon short. This is a contact sheet: one frame every 0.5 s,
+QA = """You are the quality reviewer of a 9:16 flat 2D cartoon short. This is a contact sheet: one frame every second,
 time-stamped, left to right, top to bottom; captions are the big white/yellow words. Narration lines:
 {lines}
 Flag only REAL problems a viewer would notice: an empty or broken frame (outside the final fade to black), a caption
@@ -37,7 +37,7 @@ def voice():
     for _ in range(3):
         run(PY, "voz.py", ".")
         dur = json.loads((HERE / "data/lines.json").read_text())["duration"]
-        if ALVO - 1.5 <= dur <= ALVO + 1.5:
+        if ALVO - 4 <= dur <= ALVO + 4:
             return dur
         s["speed"] = round(min(1.25, max(0.92, s["speed"] * dur / ALVO)), 3)
         (HERE / "script.json").write_text(json.dumps(s, indent=1, ensure_ascii=False))
@@ -63,7 +63,7 @@ def main():
         run("node", "tools/capture.mjs", "check")
         run("node", "tools/capture.mjs", "cues")
         run(PY, "tools/mix.py", ".")
-        run("node", "tools/capture.mjs", "sheet", "review/all.jpg", "0.5", "10")
+        run("node", "tools/capture.mjs", "sheet", "review/all.jpg", "1", "12")
         s = json.loads((HERE / "script.json").read_text())
         try:
             qa = ask_json("You review cartoon video frames.", QA.format(lines="\n".join(f"{i}. {l['text']}" for i, l in enumerate(s["lines"]))),

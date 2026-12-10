@@ -4,6 +4,9 @@ import { W, H, setCtx, ctx, clamp, eo, eio } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots } from './shots.js';
+import { C } from './core/lib.js';
+import { HOST } from './core/kit.js';
+import { CAP } from './core/captions.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
@@ -34,6 +37,8 @@ function draw(t) {
   try {
     await document.fonts.load('900 100px Inter');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
+    const vis = script.visual || {};               // channel identity + this video's variant
+    Object.assign(C, vis.palette || {}); Object.assign(HOST, vis.host || {}); if (vis.capY) CAP.y = vis.capY;
     await loadTiming();
     buildCaptions(script);
     const { shots, cues } = buildShots(script);

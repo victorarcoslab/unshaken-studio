@@ -32,6 +32,55 @@
   "#unshakentales"
  ],
  "ideias": "Examples of the kind: the dichotomy of control in a traffic jam, premeditatio malorum before a job interview.",
- "voz": "am_michael",
- "evitar": []
+ "voz": "bm_george",
+ "evitar": [],
+ "visual": {
+  "palette": {
+   "bg": "#EFE6D8",
+   "wall": "#E8DCC6",
+   "floor": "#CDB894",
+   "capHi": "#F2A93B",
+   "hair": "#8C8C8C",
+   "hairHi": "#A8A8A8",
+   "skin": "#D9A383",
+   "skinShade": "#C08868",
+   "pants": "#4A3B2C",
+   "pantsShade": "#3A2E22",
+   "cyan": "#E8B04B"
+  },
+  "host": {
+   "hair": "bald"
+  },
+  "salas": [
+   "plain",
+   "shelf"
+  ],
+  "capY": 1380,
+  "acentos": [
+   {
+    "shirt": "#7A5C3E",
+    "shirtShade": "#644B33"
+   },
+   {
+    "shirt": "#5E6B4A",
+    "shirtShade": "#4C573C"
+   },
+   {
+    "shirt": "#8C3B2E",
+    "shirtShade": "#733026"
+   }
+  ],
+  "musica": {
+   "tipo": "tension",
+   "bpm": [
+    70,
+    78
+   ],
+   "tons": [
+    -5,
+    -3,
+    0
+   ]
+  }
+ }
 }
