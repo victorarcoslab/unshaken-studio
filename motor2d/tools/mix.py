@@ -101,8 +101,9 @@ LEVEL = dict(inhale=-15, heartbeat=-8, whoosh=-17, slide=-19, pop=-14, plop=-15,
 
 # ---------- the music bed: soft pad + plucked arpeggio, 100 BPM, I–vi–IV–V ----------
 def music_bed():
-    bpm = 100; beat = 60 / bpm; bar = beat * 4
-    chords = [[261.6, 329.6, 392.0], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7]]
+    bpm = float(script.get('bpm', 100)); beat = 60 / bpm; bar = beat * 4
+    k = 2 ** (float(script.get('tom', 0)) / 12)                  # per-video key change
+    chords = [[f * k for f in c] for c in [[261.6, 329.6, 392.0], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7]]]
     x = np.zeros(N)
     nb = int(np.ceil(DUR / bar)) + 1
     for b in range(nb):
@@ -125,8 +126,8 @@ def music_tension():
     t = np.arange(N) / SR; x = np.zeros(N)
     for f, g in [(55, 0.5), (82.4, 0.3), (110, 0.2), (130.8, 0.12)]: x += np.sin(2 * np.pi * f * t + np.sin(t * 0.3) * 0.5) * g
     x *= 0.55 + 0.45 * np.sin(2 * np.pi * t / 8) ** 2
-    beat = 60 / 84; ping = lambda f: (np.sin(2 * np.pi * f * tt(1.2)) + 0.3 * np.sin(4 * np.pi * f * tt(1.2))) * env(int(1.2 * SR), 0.01, 5)
-    seq = [220.0, 261.6, 196.0, 174.6]
+    beat = 60 / float(script.get('bpm', 84)) * 1.15; ping = lambda f: (np.sin(2 * np.pi * f * tt(1.2)) + 0.3 * np.sin(4 * np.pi * f * tt(1.2))) * env(int(1.2 * SR), 0.01, 5)
+    seq = [f * 2 ** (float(script.get('tom', 0)) / 12) for f in [220.0, 261.6, 196.0, 174.6]]
     for k in range(int(DUR / (beat * 2))):
         i = int(k * beat * 2 * SR); pg = ping(seq[(k // 2) % 4]) * 0.35
         if i + len(pg) < N: x[i:i + len(pg)] += pg

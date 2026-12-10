@@ -2,6 +2,9 @@
 // All functions draw immediately with the shared ctx, in 1080x1920 canvas pixels unless a scale is given.
 import { ctx, C, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line, fillAll } from './lib.js';
 
+/** channel host look: hair 'short'|'long'|'bald'|'cap'|'curly'|'bun', glasses, room 'window'|'shelf'|'board'|'plain' */
+export const HOST = { hair: 'short', glasses: false, room: 'window' };
+
 // ═════════════════════════ PROPS ═════════════════════════
 /** a piece of gum (pill shape). s = scale (1 = 80x52 px) */
 export function gum(x, y, s, rot = 0, sx = 1, sy = 1) {
@@ -133,12 +136,24 @@ export function shockLines(x, y, r, a) {
 // ═════════════════════════ BACKGROUNDS ═════════════════════════
 /** (A) real world: a simple room with a window, framed picture, plant and floor */
 export function room() {
-  fillAll(C.bg);
+  fillAll(C.wall || C.bg);
   ctx.fillStyle = C.floor; ctx.fillRect(-300, 1560, W + 600, 700);
+  if (HOST.room === 'shelf') {
+    rr(590, 220, 400, 470, 12); ctx.fillStyle = C.shelf || '#8A5A3A'; ctx.fill();
+    for (let r = 0; r < 3; r++) { rr(610, 245 + r * 150, 360, 120, 6); ctx.fillStyle = C.shelfIn || '#6E4630'; ctx.fill();
+      for (let b = 0; b < 7; b++) { const h = 80 + rnd(b + r * 9) * 30; rr(625 + b * 48, 360 + r * 150 - h, 38, h, 4); ctx.fillStyle = [C.red, C.cyan, C.yellow, C.leaf, C.pink, '#7A4FD1', C.white][(b + r * 2) % 7]; ctx.fill(); } }
+  } else if (HOST.room === 'board') {
+    rr(560, 240, 440, 330, 16); ctx.fillStyle = '#8A5A3A'; ctx.fill(); rr(578, 258, 404, 294, 8); ctx.fillStyle = C.board || '#2F4A3A'; ctx.fill();
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(610, 480); ctx.lineTo(700, 400); ctx.lineTo(780, 440); ctx.lineTo(900, 310); ctx.stroke();
+    ctx.beginPath(); ctx.arc(660, 320, 34, 0, 7); ctx.stroke(); ctx.restore();
+  }
+  if (HOST.room === 'window' || !HOST.room) {
   rr(600, 230, 360, 440, 22); ctx.fillStyle = C.white; ctx.fill();
   rr(622, 252, 316, 396, 12); ctx.fillStyle = C.sky; ctx.fill();
   ell(720, 360, 70, 30, C.white); ell(770, 345, 50, 34, C.white);
   ctx.fillStyle = C.white; ctx.fillRect(772, 252, 14, 396); ctx.fillRect(622, 442, 316, 14);
+  }
   rr(110, 330, 200, 150, 10); ctx.fillStyle = C.ink; ctx.fill(); rr(124, 344, 172, 122, 4); ctx.fillStyle = '#F7D88A'; ctx.fill();
   ctx.beginPath(); ctx.moveTo(124, 466); ctx.lineTo(190, 390); ctx.lineTo(240, 440); ctx.lineTo(270, 410); ctx.lineTo(296, 466); ctx.fillStyle = '#E0956B'; ctx.fill();
   for (const [x, y, r] of [[130, 1170, -0.5], [170, 1140, 0], [210, 1170, 0.5], [150, 1110, -0.2], [195, 1105, 0.25]]) ell(x, y, 26, 62, C.leaf, r);
@@ -270,14 +285,24 @@ function skeletonTorso(pulse) {
 }
 function head(o) {
   ctx.save(); ctx.translate(0, -350);
-  ell(0, -34, 116, 94, C.hair);
+  const hs = HOST.hair || 'short';
+  if (hs === 'long') { rr(-128, -90, 256, 300, 90); ctx.fillStyle = C.hair; ctx.fill(); }
+  if (hs === 'bun') circle(0, -150, 52, C.hair);
+  if (hs !== 'bald') ell(0, -34, 116, 94, C.hair);
   for (const sd of [-1, 1]) { ell(sd * 104, 14, 22, 28, C.skin); ell(sd * 106, 14, 10, 15, C.skinShade); }
   ell(0, 12, 102, 112, C.skin);
   // fringe with side part
+  if (hs === 'curly') { for (let k = 0; k < 11; k++) { const a = Math.PI + k / 10 * Math.PI; circle(Math.cos(a) * 100, -20 + Math.sin(a) * 100, 34, C.hair); } }
+  else if (hs !== 'bald') {
   ctx.beginPath(); ctx.moveTo(-104, -6); ctx.quadraticCurveTo(-118, -112, -14, -124); ctx.quadraticCurveTo(96, -132, 112, -26);
   ctx.quadraticCurveTo(92, -70, 40, -74); ctx.quadraticCurveTo(-20, -76, -58, -50); ctx.quadraticCurveTo(-86, -34, -104, -6); ctx.closePath();
   ctx.fillStyle = C.hair; ctx.fill(); rr(-106, -40, 18, 46, 8); ctx.fill(); rr(88, -40, 18, 46, 8); ctx.fill();
   ctx.beginPath(); ctx.moveTo(-60, -98); ctx.quadraticCurveTo(0, -118, 62, -96); ctx.strokeStyle = C.hairHi; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.stroke();
+  }
+  if (hs === 'cap') {                                   // cap / hard hat in C.cap
+    ctx.beginPath(); ctx.ellipse(0, -60, 118, 92, 0, Math.PI, 0); ctx.fillStyle = C.cap || C.red; ctx.fill();
+    rr(-130, -66, 260, 26, 12); ctx.fill(); rr(-14, -150, 28, 84, 10); ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fill();
+  }
   // brows: brow 0..1 raises them; smirk tilts
   const br = (o.brow || 0) * 16, tl = o.smirk ? 1 : 0, fr = o.frown ? 1 : 0;
   ctx.strokeStyle = C.hair; ctx.lineWidth = 12;
@@ -292,6 +317,7 @@ function head(o) {
     const look = o.look || 0;
     for (const sd of [-1, 1]) { ell(sd * 40 + look * 6, 6, 11, 14, C.ink); circle(sd * 40 + 4 + look * 6, 1, 4, C.white); }
   }
+  if (HOST.glasses) { ctx.save(); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 40, 6, 32, 0, 7); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-8, 4); ctx.lineTo(8, 4); ctx.stroke(); ctx.restore(); }
   ctx.beginPath(); ctx.moveTo(4, 26); ctx.quadraticCurveTo(16, 44, 0, 48); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke();
   ctx.globalAlpha = 0.3; for (const sd of [-1, 1]) ell(sd * 62, 46, 20, 12, C.pink); ctx.globalAlpha = 1;
   // mouth: 'smile' | 'smirk' | 'chew' | 'o' | 'flat' | 'grin'

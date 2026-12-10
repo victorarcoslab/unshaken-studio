@@ -8,7 +8,7 @@
 2. Um segundo pedido ao Gemini checa os fatos. Reprovou: refaz com o motivo (até 4 vezes).
 """
 from __future__ import annotations
-import argparse, json, re, sys
+import argparse, json, random, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -47,16 +47,17 @@ PROPS = ["gum", "pit", "cherry", "coin", "ice", "drop", "tablet", "battery", "ma
 BANNED = CANAL.get("evitar", [])
 FICCAO = bool(CANAL.get("ficcao"))
 
-SYSTEM = f"""You write and direct 19-second faceless YouTube Shorts for the channel "{CANAL['nome']}" ({CANAL['nicho']}).
+SYSTEM = f"""You write and direct 65-to-73-second faceless YouTube Shorts for the channel "{CANAL['nome']}" ({CANAL['nicho']}).
 Look: flat 2D cartoon (one friendly cartoon host in a room, flat props, paper maps, charts, bold captions). No stick figures.
 What a video is about: {CANAL['formato']}
 Good scene types for this channel: {", ".join(CANAL.get('cenas', []))}. Good props: {", ".join(CANAL.get('props', []))}.
 
 NARRATION RULES
-- 48 to 56 words in total (HARD LIMIT: count them), 7 to 9 lines of 4-9 words. A line is a CUT (1.5-3 s), not a sentence: split sentences at natural pauses.
+- 175 to 195 words in total (HARD LIMIT: count them), 24 to 32 lines of 4-10 words. A line is a CUT (1.5-3 s), not a sentence: split sentences at natural pauses.
 - Talk like telling a friend: flowing sentences with connecting words ("Well,", "so", "but", "which means").
-- Shape: a hook question or shocking first line -> escalation step by step -> a surprise -> a twist ("But...") -> a
-  punchy last line to camera that loops back to the hook.
+- Shape (retention): a hook in the first line (question or shocking fact) -> promise what they'll learn -> escalation
+  step by step, a new mini-reveal every ~10 seconds (an open loop: "but that's not the strangest part") -> a surprise ->
+  a twist ("But...") -> a punchy last line to camera that loops back to the hook. No filler, no "in this video".
 - Numbers written as said ("seven", "four thousand dollars"). Original writing, never copied from other creators.
 """ + ("""- FICTION: an original fair-play mini mystery (invented small-town people, no real crimes, no violence on screen);
   every clue needed is shown; the last line asks the viewer to solve it. "sources": ["original fiction"].
@@ -71,7 +72,7 @@ SCENES: every line has "scene": {{"type": ..., "prop": ..., "on": "<one word cop
 Types (fields in the description):
 """ + "\n".join(f"- {k}: {v}" for k, v in SCENES.items()) + f"""
 Props (pick the closest, or {{"name":"shape","shape":"circle|oval|square|blob","color":"#RRGGBB"}}): {", ".join(PROPS)}.
-The last line is "outro". Use at least 5 different types and never the same type on two lines in a row.
+The last line is "outro". Use at least 9 different types, change the picture on every line, and never the same type on two lines in a row.
 Labels are short UPPERCASE (max 14 chars). Never show real logos; a company name as plain text is fine.
 
 Also write YouTube metadata: "title" (max 70 chars, curiosity-driven but honest, no ALL CAPS), "description" (2 short
@@ -113,11 +114,11 @@ def fix_caps(text: str, caps: str) -> str:
 def validate(d: dict) -> list[str]:
     errs = []
     lines = d.get("lines") or []
-    if not 6 <= len(lines) <= 10:
-        errs.append(f"{len(lines)} lines (need 7-9)")
+    if not 20 <= len(lines) <= 36:
+        errs.append(f"{len(lines)} lines (need 24-32)")
     words = sum(len(l.get("text", "").split()) for l in lines)
-    if not 42 <= words <= 64:
-        errs.append(f"{words} words: rewrite with {'fewer' if words > 64 else 'more'} words, 48-56 in total, counting every word of every line")
+    if not 160 <= words <= 210:
+        errs.append(f"{words} words: rewrite with {'fewer' if words > 210 else 'more'} words, 175-195 in total, counting every word of every line")
     types = []
     for i, l in enumerate(lines):
         sc = l.setdefault("scene", {})
@@ -140,7 +141,7 @@ def validate(d: dict) -> list[str]:
         lines[-1]["scene"]["type"] = "outro"
     if any(a == b for a, b in zip(types, types[1:])):
         errs.append("same scene type on two lines in a row")
-    if len(set(types)) < 4:
+    if len(set(types)) < 7:
         errs.append("too few different scene types")
     if not FICCAO and len(d.get("sources") or []) < 2:
         errs.append("need 2 sources")
@@ -166,7 +167,14 @@ def main():
         if not fc.get("ok", False):
             feedback = "\n\nFact-check failed: " + "; ".join(fc.get("problems") or ["unclear"]) + ". Fix it (or pick another topic)."
             print(f"try {attempt + 1}: fact-check failed ({feedback.strip()})", flush=True); continue
-        script = {"title": d.get("title", "")[:95], "topic": d.get("topic", ""), "voice": CANAL.get("voz", "am_michael"),
+        vis = CANAL.get("visual", {})
+        variante = {"palette": {**vis.get("palette", {}), **random.choice(vis.get("acentos") or [{}])},
+                    "host": {**vis.get("host", {}), "room": random.choice(vis.get("salas") or ["window"])},
+                    "capY": vis.get("capY", 1400)}
+        mus = vis.get("musica", {})
+        script = {"visual": variante, "music": mus.get("tipo", "bed"), "tom": random.choice(mus.get("tons", [0, 2, -3])),
+                  "bpm": random.choice(mus.get("bpm", [92, 100, 108])),
+                  "title": d.get("title", "")[:95], "topic": d.get("topic", ""), "voice": CANAL.get("voz", "am_michael"),
                   "description": d.get("description", ""), "tags": d.get("tags", [])[:15],
                   "speed": 1.05, "lead": 0.4, "outro": 0.8, "gap": 0.22, "music": "bed", "sources": d.get("sources", []),
                   "lines": [{"text": l["text"], "caps": l["caps"], "scene": l["scene"]} for l in d["lines"]],
