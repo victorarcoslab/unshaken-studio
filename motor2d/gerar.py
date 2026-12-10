@@ -1,0 +1,181 @@
+"""Roteirista + diretor de cenas automático do motor 2D (Gemini grátis, nunca Claude).
+
+    python motor2d/gerar.py [--tema "texto"]      -> motor2d/script.json
+
+1. Gemini escolhe um tema novo (nicho do canal, fora de motor2d/feitos.json) e escreve ~19 s de narração em linhas
+   (uma linha = um corte), legendas e, para cada linha, uma cena do cardápio fixo (src/shots.js) com um objeto da
+   biblioteca (src/core/kit.js PROPS). Nenhum código é escrito pelo modelo: só escolhas validadas aqui.
+2. Um segundo pedido ao Gemini checa os fatos. Reprovou: refaz com o motivo (até 4 vezes).
+"""
+from __future__ import annotations
+import argparse, json, re, sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from llm import ask_json  # noqa: E402
+
+CANAL = json.loads((HERE / "canal.json").read_text())
+
+SCENES = {
+    "hook": "Room, the cartoon host holds the prop. action 'eat' = puts it in his mouth and gulps (only for swallowing topics); action 'show' = holds it up, shocked on 'on'.",
+    "react": "Room, the host reacts. mood 'shock'|'smirk'|'think'. Optional label = 1-2 word exclamation popping on 'on' (e.g. 'WAIT!'). Optional prop held.",
+    "think": "Room, the host thinking, a thought cloud with the prop and/or a short label (e.g. 'WHY?'). mood 'smirk' optional.",
+    "xray_swallow": "X-ray body, the prop travels from mouth down to the stomach (only body/food topics).",
+    "xray_heart": "X-ray body with a big beating heart. effect 'fast'|'slow'|'normal'. label = short pill (e.g. '150 BPM'). Only body topics.",
+    "stomach": "Inside the stomach, the prop floats in acid. effect 'acid'|'dissolve'|'none'. crack=true -> red X on 'on'; else label = tag. Only body/food topics.",
+    "gut": "X-ray intestine, the prop travels through it. Only body/food topics.",
+    "timer": "Stopwatch spinning, labels = 2-3 short time steps (e.g. ['DAY 1','DAY 30']). exit=true -> the prop zips away on 'on'.",
+    "myth": "ONLY for a popular belief that is FALSE (red X = not true). Tear-off card with big (<=4 chars) and small (<=8 chars).",
+    "danger": "The prop in a pulsing red ring with a warning sign; label = red pill (e.g. 'TOXIC', 'SCAM'). crack=true shows it broken.",
+    "number": "One huge value (big, <=8 chars, e.g. '$4,000', '37°C', '3X') pops on 'on', label = pill under it; optional prop above.",
+    "versus": "Two props side by side: prop (left, the wrong/worse one) and prop2 (right, the better one), label/label2 under them; on 'on' red X left, check right.",
+    "crunch": "Teeth bite three copies of the prop and crack/squash them; label = sound word. Only eating topics.",
+    "travel": "The prop flies across the screen along an arrow; label = pill (e.g. 'TO YOUR LIVER', 'OFFSHORE').",
+    "chart": "Bar chart: values = 3-5 numbers (relative heights); effect 'down' = the last bar is red with a falling arrow, 'up' = last bar yellow; big = value (<=8 chars) on 'on'; label = pill (e.g. '2008').",
+    "stack": "Copies of the prop (coin, bill...) pile up; big = amount (<=8 chars) on 'on', label = pill.",
+    "map": "Old paper map: a red pin at where ('north'|'south'|'east'|'west'|'center'|'island'), optional route to 'to' (same choices); big = gold ribbon text (a year or place, <=10 chars); label = red pill; optional prop near the pin.",
+    "phone": "A phone screen; labels = 2-3 short chat messages (<=18 chars each); the last turns red with a warning on 'on'; label = red pill above (e.g. 'SCAM').",
+    "building": "A tower (a company or a structure) rises floor by floor; label = its name on top (<=12 chars); effect 'fall' = it cracks and tips over on 'on', otherwise an up arrow.",
+    "clue": "Dark room, spotlight on the prop (the clue) and a magnifier slides in; label = tag (<=14 chars) on 'on'.",
+    "outro": "LAST line only. The host wags his finger at the camera, grins on 'on'. exit=true -> the prop flies away.",
+}
+PROPS = ["gum", "pit", "cherry", "coin", "ice", "drop", "tablet", "battery", "magnet", "bulb", "phone", "seed", "bean", "bone",
+         "apple", "egg", "coffee", "candy", "bubble", "brain", "lungs", "bacteria", "sun", "bill", "moneybag", "card", "house",
+         "car", "rocket", "globe", "gear", "lock", "key", "letter", "crown", "flag", "bridge", "plane", "ship", "magnifier",
+         "footprint", "clock", "question", "mask", "trophy", "heartprop", "shield", "mountain", "island"]
+BANNED = CANAL.get("evitar", [])
+FICCAO = bool(CANAL.get("ficcao"))
+
+SYSTEM = f"""You write and direct 19-second faceless YouTube Shorts for the channel "{CANAL['nome']}" ({CANAL['nicho']}).
+Look: flat 2D cartoon (one friendly cartoon host in a room, flat props, paper maps, charts, bold captions). No stick figures.
+What a video is about: {CANAL['formato']}
+Good scene types for this channel: {", ".join(CANAL.get('cenas', []))}. Good props: {", ".join(CANAL.get('props', []))}.
+
+NARRATION RULES
+- 48 to 56 words in total (HARD LIMIT: count them), 7 to 9 lines of 4-9 words. A line is a CUT (1.5-3 s), not a sentence: split sentences at natural pauses.
+- Talk like telling a friend: flowing sentences with connecting words ("Well,", "so", "but", "which means").
+- Shape: a hook question or shocking first line -> escalation step by step -> a surprise -> a twist ("But...") -> a
+  punchy last line to camera that loops back to the hook.
+- Numbers written as said ("seven", "four thousand dollars"). Original writing, never copied from other creators.
+""" + ("""- FICTION: an original fair-play mini mystery (invented small-town people, no real crimes, no violence on screen);
+  every clue needed is shown; the last line asks the viewer to solve it. "sources": ["original fiction"].
+""" if FICCAO else """- Every fact must be true and mainstream; cite 2 real reputable sources (encyclopedias, official sites, major
+  newspapers, universities). No made-up numbers, no defamation, no medical/financial advice beyond common sense.
+""") + f"""
+CAPTIONS ("caps"): chunks separated by " | ", 1-3 words each, UPPERCASE, exactly ONE word per chunk marked with *
+(the key word, goes yellow). Each chunk starts with the same word that is spoken at that moment. Example:
+"text": "Well, it slides right down into your stomach," -> "caps": "WELL, IT *SLIDES | INTO YOUR *STOMACH"
+
+SCENES: every line has "scene": {{"type": ..., "prop": ..., "on": "<one word copied from that line's text>", ...}}.
+Types (fields in the description):
+""" + "\n".join(f"- {k}: {v}" for k, v in SCENES.items()) + f"""
+Props (pick the closest, or {{"name":"shape","shape":"circle|oval|square|blob","color":"#RRGGBB"}}): {", ".join(PROPS)}.
+The last line is "outro". Use at least 5 different types and never the same type on two lines in a row.
+Labels are short UPPERCASE (max 14 chars). Never show real logos; a company name as plain text is fine.
+
+Also write YouTube metadata: "title" (max 70 chars, curiosity-driven but honest, no ALL CAPS), "description" (2 short
+sentences), "tags" (8-12 search phrases).
+Answer ONLY JSON: {{"title": "...", "topic": "short topic name", "description": "...", "tags": ["..."],
+"sources": ["...", "..."], "lines": [{{"text": "...", "caps": "...", "scene": {{...}}}}]}}"""
+
+CHECK = ("""You check the logic of a short fictional mystery video: the solution must follow from clues that are
+stated, nothing contradictory, nothing violent or disturbing. Answer ONLY JSON: {"ok": true|false, "problems": ["..."]}."""
+         if FICCAO else
+         """You are a strict fact-checker for short educational videos. Check every factual claim in the narration
+below. Answer ONLY JSON: {"ok": true|false, "problems": ["..."]}. ok=false if any claim is false, exaggerated enough
+to mislead, defamatory, or dangerous advice. Simplifications that stay true are fine.""")
+
+norm = lambda w: re.sub(r"[^a-z0-9']+", "", str(w).lower())
+
+
+def fix_caps(text: str, caps: str) -> str:
+    chunks = [c.strip() for c in (caps or "").split("|") if c.strip()]
+    if not chunks:
+        ws = text.upper().split()
+        chunks = [" ".join(ws[i:i + 3]) for i in range(0, len(ws), 3)]
+    out = []
+    for c in chunks:
+        ws = c.split()
+        while len(ws) > 3:
+            out.append(ws[:2]); ws = ws[2:]
+        out.append(ws)
+    res = []
+    for ws in out:
+        stars = [i for i, w in enumerate(ws) if w.startswith("*")]
+        ws = [w.lstrip("*") for w in ws]
+        k = stars[0] if stars else max(range(len(ws)), key=lambda i: len(re.sub(r"[^A-Z]", "", ws[i].upper())))
+        ws[k] = "*" + ws[k]
+        res.append(" ".join(w.upper() for w in ws))
+    return " | ".join(res)
+
+
+def validate(d: dict) -> list[str]:
+    errs = []
+    lines = d.get("lines") or []
+    if not 6 <= len(lines) <= 10:
+        errs.append(f"{len(lines)} lines (need 7-9)")
+    words = sum(len(l.get("text", "").split()) for l in lines)
+    if not 42 <= words <= 64:
+        errs.append(f"{words} words: rewrite with {'fewer' if words > 64 else 'more'} words, 48-56 in total, counting every word of every line")
+    types = []
+    for i, l in enumerate(lines):
+        sc = l.setdefault("scene", {})
+        if sc.get("type") not in SCENES:            # e.g. a prop name used as a type: show it in a thought cloud
+            if sc.get("type") in PROPS:
+                sc["prop"] = sc["prop"] if sc.get("prop") else sc["type"]
+            sc["type"] = "think" if i else "react"
+        types.append(sc.get("type"))
+        p = sc.get("prop")
+        if isinstance(p, str) and p not in PROPS:
+            sc["prop"] = {"name": "shape", "shape": "oval", "color": "#9C7046"}
+        lw = [norm(w) for w in l.get("text", "").split()]
+        if norm(sc.get("on", "")) not in lw:
+            sc["on"] = max(l.get("text", "x").split(), key=lambda w: len(norm(w)))
+        l["caps"] = fix_caps(l.get("text", ""), l.get("caps", ""))
+        for k in ("label", "label2", "big", "small"):
+            if k in sc and sc[k] is not None:
+                sc[k] = str(sc[k])[:14]
+    if types and types[-1] != "outro":
+        lines[-1]["scene"]["type"] = "outro"
+    if any(a == b for a, b in zip(types, types[1:])):
+        errs.append("same scene type on two lines in a row")
+    if len(set(types)) < 4:
+        errs.append("too few different scene types")
+    if not FICCAO and len(d.get("sources") or []) < 2:
+        errs.append("need 2 sources")
+    return errs
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--tema", default=""); a = ap.parse_args()
+    feitos = json.loads((HERE / "feitos.json").read_text()) if (HERE / "feitos.json").exists() else []
+    avoid = BANNED + feitos
+    ideias = CANAL.get("ideias", "")
+    user = (f"Topic: {a.tema}" if a.tema else f"Pick ONE fresh, surprising topic yourself. {ideias}") + \
+        "\nAlready made (never repeat, never the same kind of object or the same idea): " + "; ".join(avoid[-80:])
+    feedback = ""
+    for attempt in range(8):
+        d = ask_json(SYSTEM, user + feedback, temperature=0.75)
+        errs = validate(d)
+        if errs:
+            feedback = "\n\nYour previous answer was rejected: " + "; ".join(errs) + ". Write a new one that fixes this."
+            print(f"try {attempt + 1}: rejected ({'; '.join(errs)})", flush=True); continue
+        narr = " ".join(l["text"] for l in d["lines"])
+        fc = ask_json(CHECK, f"Channel: {CANAL['nome']}\nTopic: {d.get('topic')}\nNarration: {narr}\nSources given: {d.get('sources')}", temperature=0.1)
+        if not fc.get("ok", False):
+            feedback = "\n\nFact-check failed: " + "; ".join(fc.get("problems") or ["unclear"]) + ". Fix it (or pick another topic)."
+            print(f"try {attempt + 1}: fact-check failed ({feedback.strip()})", flush=True); continue
+        script = {"title": d.get("title", "")[:95], "topic": d.get("topic", ""), "voice": CANAL.get("voz", "am_michael"),
+                  "description": d.get("description", ""), "tags": d.get("tags", [])[:15],
+                  "speed": 1.05, "lead": 0.4, "outro": 0.8, "gap": 0.22, "music": "bed", "sources": d.get("sources", []),
+                  "lines": [{"text": l["text"], "caps": l["caps"], "scene": l["scene"]} for l in d["lines"]],
+                  "factcheck": fc}
+        (HERE / "script.json").write_text(json.dumps(script, indent=1, ensure_ascii=False))
+        print(f"script.json: {script['title']} ({sum(len(l['text'].split()) for l in d['lines'])} words, try {attempt + 1})")
+        return
+    raise SystemExit("gerar: no valid script after 8 tries")
+
+
+if __name__ == "__main__":
+    main()

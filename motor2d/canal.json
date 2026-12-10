@@ -1,0 +1,37 @@
+{
+ "nome": "Unshaken Tales",
+ "nicho": "everyday problems solved with one Stoic principle",
+ "formato": "a relatable everyday problem (traffic, a rude coworker, a failed exam) and how ONE named Stoic idea (from Marcus Aurelius, Epictetus or Seneca, explained in your own words, not a quote compilation) changes what the person does. Never a quotes video.",
+ "cenas": [
+  "react",
+  "think",
+  "timer",
+  "versus",
+  "number",
+  "phone",
+  "danger",
+  "travel",
+  "chart"
+ ],
+ "props": [
+  "phone",
+  "clock",
+  "coffee",
+  "car",
+  "letter",
+  "shield",
+  "mountain",
+  "brain",
+  "heartprop",
+  "key"
+ ],
+ "categoria": 27,
+ "hashtags": [
+  "#stoicism",
+  "#mindset",
+  "#unshakentales"
+ ],
+ "ideias": "Examples of the kind: the dichotomy of control in a traffic jam, premeditatio malorum before a job interview.",
+ "voz": "am_michael",
+ "evitar": []
+}
