@@ -1,0 +1,79 @@
+name: longo2d
+# Vídeo longo diário no estilo 2D raio-x (longo2d/): Gemini grátis + Kokoro + Whisper + Chrome headless. Nunca usa Claude.
+# Publica PÚBLICO no YouTube do canal. Liga/desliga em longo2d/modo.json (só vale para o agendamento).
+# Roda também num push cuja mensagem tenha [longo2d] (para soltar o de hoje de um ramo).
+on:
+  schedule:
+    - cron: "7 13 * * *"
+    - cron: "7 19 * * *"      # reserva: só faz algo se o de hoje ainda não saiu
+  workflow_dispatch:
+    inputs:
+      teste: {description: "1 = teste curto, não publica", default: "0"}
+  push:
+    paths: ["longo2d/**", ".github/workflows/longo2d.yml", "!longo2d/saida/**", "!longo2d/historico.json"]
+concurrency: {group: longo2d, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  longo:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[longo2d]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      PYTHONUNBUFFERED: "1"
+      HF_HUB_DISABLE_XET: "1"
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@v4
+      - name: gate
+        id: gate
+        run: |
+          ATIVO=$(python3 -c "import json;print(int(json.load(open('longo2d/modo.json'))['ativo']))")
+          if [ "${{ github.event_name }}" = schedule ] && [ "$ATIVO" != 1 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; echo "desligado"; fi
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.skip != '1'
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != '1'
+        with: {python-version: "3.12"}
+      - uses: actions/cache@v4
+        if: steps.gate.outputs.skip != '1'
+        with:
+          path: |
+            ~/.faceless-shorts/kokoro
+            ~/.cache/huggingface
+          key: longo2d-models-v1
+      - name: dependencies
+        if: steps.gate.outputs.skip != '1'
+        run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null 2>&1 || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q ffmpeg >/dev/null)
+          pip install -q numpy scipy kokoro-onnx faster-whisper requests pillow skia-python
+          sudo apt-get install -y -q libegl1 >/dev/null 2>&1 || true
+          python longo2d/voz.py --download
+      - name: secrets and state
+        if: steps.gate.outputs.skip != '1'
+        env:
+          ENV_FILES: ${{ secrets.ENV_FILES }}
+          LONGO_ENV: ${{ secrets.LONGO_ENV }}
+          GEMINI_SECRET: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$ENV_FILES" ]; then echo "$ENV_FILES" | base64 -d | tar xz; fi
+          if [ -n "$LONGO_ENV" ]; then printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env; fi
+          for f in */.env; do while IFS='=' read -r k v; do if [ -n "$v" ]; then echo "::add-mask::$v"; fi; done < "$f"; done
+          if [ -n "$GEMINI_SECRET" ]; then echo "::add-mask::$GEMINI_SECRET"; echo "GEMINI_API_KEY=$GEMINI_SECRET" >> "$GITHUB_ENV"; fi
+          K=$(grep -h '^GEMINI_API_KEY=' longo/.env nuvem/.env publicador/.env */.env 2>/dev/null | head -1 | cut -d= -f2- | tr -d '\r')
+          if [ -z "$GEMINI_SECRET" ] && [ -n "$K" ]; then echo "GEMINI_API_KEY=$K" >> "$GITHUB_ENV"; fi
+          if [ ! -f longo/.env ] && [ -f publicador/.env ]; then cp publicador/.env longo/.env; fi
+          [ -f nuvem/state.py ] && python nuvem/state.py restore || echo "sem estado privado (segue com longo2d/historico.json)"
+      - name: long video
+        if: steps.gate.outputs.skip != '1'
+        run: |
+          ARGS="--publicar"
+          [ "${{ inputs.teste }}" = "1" ] && ARGS="--teste"
+          python longo2d/longo2d.py $ARGS
+      - name: save result
+        if: always() && steps.gate.outputs.skip != '1'
+        run: |
+          git config user.name "studio-bot" && git config user.email "studio-bot@users.noreply.github.com"
+          git add -f longo2d/saida longo2d/historico.json 2>/dev/null || true
+          git commit -q -m "longo2d: resultado $(date -u +%FT%H%MZ)" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep $((i*5)); done
