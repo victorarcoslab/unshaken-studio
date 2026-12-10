@@ -1,0 +1,359 @@
+{
+ "visual": {
+  "palette": {
+   "bg": "#EFE6D8",
+   "wall": "#E8DCC6",
+   "floor": "#CDB894",
+   "capHi": "#F2A93B",
+   "hair": "#8C8C8C",
+   "hairHi": "#A8A8A8",
+   "skin": "#D9A383",
+   "skinShade": "#C08868",
+   "pants": "#4A3B2C",
+   "pantsShade": "#3A2E22",
+   "cyan": "#E8B04B",
+   "shirt": "#8C3B2E",
+   "shirtShade": "#733026"
+  },
+  "host": {
+   "hair": "bald",
+   "room": "shelf"
+  },
+  "capY": 1380
+ },
+ "music": "bed",
+ "tom": -5,
+ "bpm": 78,
+ "title": "Stuck in Traffic? Epictetus Has a Secret Fix",
+ "topic": "Traffic Jam Rage & Dichotomy of Control",
+ "voice": "bm_george",
+ "description": "Discover how Epictetus's Dichotomy of Control turns traffic frustration into mental strength. Learn how ancient Stoicism fixes modern daily rage.",
+ "tags": [
+  "stoicism",
+  "epictetus",
+  "traffic rage",
+  "dichotomy of control",
+  "overcoming anger",
+  "stoic wisdom",
+  "mindset shift",
+  "mental toughness"
+ ],
+ "speed": 1.115,
+ "lead": 0.4,
+ "outro": 0.8,
+ "gap": 0.22,
+ "sources": [
+  "Stanford Encyclopedia of Philosophy (Epictetus)",
+  "Internet Encyclopedia of Philosophy (Stoic Ethics)"
+ ],
+ "lines": [
+  {
+   "text": "You are stuck in gridlock, late for work.",
+   "caps": "YOU ARE *STUCK | IN *GRIDLOCK, | LATE FOR *WORK.",
+   "scene": {
+    "type": "hook",
+    "prop": "car",
+    "action": "show",
+    "on": "gridlock"
+   }
+  },
+  {
+   "text": "Your heart rate spikes as time ticks away.",
+   "caps": "YOUR HEART *RATE | SPIKES AS *TIME | TICKS *AWAY.",
+   "scene": {
+    "type": "xray_heart",
+    "effect": "fast",
+    "label": "140 BPM",
+    "on": "spikes"
+   }
+  },
+  {
+   "text": "You slam your steering wheel in pure frustration.",
+   "caps": "YOU *SLAM | YOUR STEERING *WHEEL | IN PURE *FRUSTRATION.",
+   "scene": {
+    "type": "react",
+    "mood": "shock",
+    "label": "RAGE!",
+    "prop": "car",
+    "on": "slam"
+   }
+  },
+  {
+   "text": "But raging at traffic never moves a car.",
+   "caps": "BUT *RAGING | AT *TRAFFIC | *NEVER MOVES | A *CAR.",
+   "scene": {
+    "type": "danger",
+    "prop": "car",
+    "label": "RED LIGHT",
+    "crack": false,
+    "on": "traffic"
+   }
+  },
+  {
+   "text": "Two thousand years ago, Epictetus faced worse.",
+   "caps": "TWO THOUSAND *YEARS | AGO, *EPICTETUS | FACED *WORSE.",
+   "scene": {
+    "type": "map",
+    "where": "east",
+    "to": "west",
+    "big": "50 AD",
+    "label": "ROME",
+    "prop": "letter",
+    "on": "Epictetus"
+   }
+  },
+  {
+   "text": "Born a slave, he owned almost nothing.",
+   "caps": "BORN A *SLAVE, | HE *OWNED | ALMOST *NOTHING.",
+   "scene": {
+    "type": "number",
+    "big": "0",
+    "label": "POSSESSIONS",
+    "prop": "lock",
+    "on": "nothing"
+   }
+  },
+  {
+   "text": "Yet he unlocked the key to freedom.",
+   "caps": "YET HE *UNLOCKED | *THE KEY | TO *FREEDOM.",
+   "scene": {
+    "type": "clue",
+    "prop": "key",
+    "label": "FREEDOM KEY",
+    "on": "unlocked"
+   }
+  },
+  {
+   "text": "He called it the Dichotomy of Control.",
+   "caps": "HE CALLED *IT | THE *DICHOTOMY | OF *CONTROL.",
+   "scene": {
+    "type": "think",
+    "mood": "smirk",
+    "label": "DICHOTOMY",
+    "prop": "brain",
+    "on": "Control"
+   }
+  },
+  {
+   "text": "It splits every problem into two piles.",
+   "caps": "IT SPLITS *EVERY | PROBLEM INTO *TWO | *PILES.",
+   "scene": {
+    "type": "versus",
+    "prop": "car",
+    "prop2": "brain",
+    "label": "OUTSIDE",
+    "label2": "INSIDE",
+    "on": "two"
+   }
+  },
+  {
+   "text": "What you can control, and what you cannot.",
+   "caps": "*WHAT YOU | CAN *CONTROL, | AND *WHAT | YOU *CANNOT.",
+   "scene": {
+    "type": "chart",
+    "values": [
+     90,
+     10
+    ],
+    "effect": "down",
+    "big": "2 PILES",
+    "label": "CONTROL",
+    "on": "control"
+   }
+  },
+  {
+   "text": "Traffic and weather belong in the outside pile.",
+   "caps": "TRAFFIC AND *WEATHER | *BELONG IN | THE *OUTSIDE | *PILE.",
+   "scene": {
+    "type": "travel",
+    "prop": "car",
+    "label": "OUTSIDE WORLD",
+    "on": "weather"
+   }
+  },
+  {
+   "text": "They are under the universe's command.",
+   "caps": "THEY ARE *UNDER | THE UNIVERSE'S *COMMAND.",
+   "scene": {
+    "type": "building",
+    "label": "UNIVERSE",
+    "effect": "none",
+    "on": "command"
+   }
+  },
+  {
+   "text": "Trying to change them creates pure agony.",
+   "caps": "TRYING TO *CHANGE | THEM *CREATES | PURE *AGONY.",
+   "scene": {
+    "type": "timer",
+    "labels": [
+     "10 MIN",
+     "30 MIN",
+     "60 MIN"
+    ],
+    "exit": false,
+    "on": "agony"
+   }
+  },
+  {
+   "text": "But here is the secret power.",
+   "caps": "BUT HERE *IS | THE SECRET *POWER.",
+   "scene": {
+    "type": "react",
+    "mood": "smirk",
+    "label": "AHA!",
+    "on": "power"
+   }
+  },
+  {
+   "text": "Your internal reaction is your choice.",
+   "caps": "YOUR INTERNAL *REACTION | IS YOUR *CHOICE.",
+   "scene": {
+    "type": "number",
+    "big": "100%",
+    "label": "YOUR CHOICE",
+    "prop": "shield",
+    "on": "choice"
+   }
+  },
+  {
+   "text": "Epictetus proved events never hurt us.",
+   "caps": "EPICTETUS PROVED *EVENTS | NEVER HURT *US.",
+   "scene": {
+    "type": "versus",
+    "prop": "heartprop",
+    "prop2": "shield",
+    "label": "PAIN",
+    "label2": "PEACE",
+    "on": "hurt"
+   }
+  },
+  {
+   "text": "Only our own judgments about them do.",
+   "caps": "*ONLY OUR | OWN *JUDGMENTS | ABOUT THEM *DO.",
+   "scene": {
+    "type": "think",
+    "mood": "think",
+    "label": "JUDGMENT",
+    "prop": "brain",
+    "on": "judgments"
+   }
+  },
+  {
+   "text": "So when traffic grinds to a halt,",
+   "caps": "SO WHEN *TRAFFIC | *GRINDS TO | A *HALT,",
+   "scene": {
+    "type": "timer",
+    "labels": [
+     "STOPPED",
+     "0 MPH"
+    ],
+    "exit": true,
+    "on": "halt"
+   }
+  },
+  {
+   "text": "losing your temper changes zero outcomes.",
+   "caps": "LOSING YOUR *TEMPER | CHANGES ZERO *OUTCOMES.",
+   "scene": {
+    "type": "danger",
+    "prop": "car",
+    "label": "ZERO EFFECT",
+    "crack": true,
+    "on": "temper"
+   }
+  },
+  {
+   "text": "Instead, switch focus to your mind.",
+   "caps": "INSTEAD, *SWITCH | *FOCUS TO | YOUR *MIND.",
+   "scene": {
+    "type": "travel",
+    "prop": "brain",
+    "label": "SHIFT FOCUS",
+    "on": "focus"
+   }
+  },
+  {
+   "text": "Listen to audiobooks or breathe deeply.",
+   "caps": "LISTEN TO *AUDIOBOOKS | OR BREATHE *DEEPLY.",
+   "scene": {
+    "type": "phone",
+    "labels": [
+     "PLAY PODCAST",
+     "DEEP BREATH"
+    ],
+    "label": "MINDSET",
+    "on": "audiobooks"
+   }
+  },
+  {
+   "text": "Thirty wasted minutes turn into quiet growth.",
+   "caps": "THIRTY WASTED *MINUTES | *TURN INTO | QUIET *GROWTH.",
+   "scene": {
+    "type": "stack",
+    "prop": "clock",
+    "big": "+30 MIN",
+    "label": "GROWTH",
+    "on": "growth"
+   }
+  },
+  {
+   "text": "You cannot speed up the highway today.",
+   "caps": "YOU CANNOT *SPEED | UP *THE | HIGHWAY *TODAY.",
+   "scene": {
+    "type": "chart",
+    "values": [
+     80,
+     80,
+     80,
+     20
+    ],
+    "effect": "down",
+    "big": "STUCK",
+    "label": "HIGHWAY",
+    "on": "highway"
+   }
+  },
+  {
+   "text": "But you can master your response.",
+   "caps": "BUT YOU *CAN | MASTER YOUR *RESPONSE.",
+   "scene": {
+    "type": "versus",
+    "prop": "car",
+    "prop2": "key",
+    "label": "NO CONTROL",
+    "label2": "FULL CONTROL",
+    "on": "response"
+   }
+  },
+  {
+   "text": "Stop fighting what you cannot change,",
+   "caps": "STOP *FIGHTING | *WHAT YOU | CANNOT *CHANGE,",
+   "scene": {
+    "type": "react",
+    "mood": "think",
+    "label": "LET GO",
+    "on": "change"
+   }
+  },
+  {
+   "text": "and you will never arrive angry again.",
+   "caps": "AND YOU *WILL | NEVER *ARRIVE | ANGRY *AGAIN.",
+   "scene": {
+    "type": "outro",
+    "prop": "shield",
+    "exit": true,
+    "on": "again"
+   }
+  }
+ ],
+ "factcheck": {
+  "ok": true,
+  "problems": []
+ },
+ "duracao": 70.162,
+ "qa_visual": {
+  "ok": true,
+  "problems": []
+ }
+}
