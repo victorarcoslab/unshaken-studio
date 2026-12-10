@@ -1,9 +1,10 @@
 // Boot: fonts → script + timing → captions → shots. Then draw(t) renders film time t (pure function of t).
 // window.OP is the API tools/capture.mjs drives: ready, bootError, duration(), draw(t), frame(t, q), cues(), shots().
-import { W, H, setCtx, ctx, clamp, eo, eio } from './core/lib.js';
+import { W, H, C, setCtx, ctx, clamp, eo, eio } from './core/lib.js';
 import { T, loadTiming } from './core/timing.js';
 import { buildCaptions, drawCaption, captionList } from './core/captions.js';
 import { buildShots, drawThumb } from './scenes.js';
+import { HOST } from './core/kit.js';
 
 const cv = document.getElementById('cv');
 setCtx(cv.getContext('2d'));
@@ -35,6 +36,8 @@ function draw(t) {
     await document.fonts.load('900 100px Inter');
     const script = await (await fetch('script.json', { cache: 'no-store' })).json();
     await loadTiming();
+    const vis = script.visual || {};               // channel identity (same as the channel's Shorts: motor2d/canal.json)
+    Object.assign(C, vis.palette || {}); Object.assign(HOST, vis.host || {}); if ((vis.acentos || [])[0]) Object.assign(C, vis.acentos[0]);
     buildCaptions(script);
     const { shots, cues } = buildShots(script);
     shots.sort((a, b) => a.at - b.at);

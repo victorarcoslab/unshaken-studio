@@ -15,7 +15,7 @@ const PLAIN = ['#1E2A44', '#2B2140', '#1F3A34', '#3A2A20', '#203040', '#33243A',
 const SHIRTS = ['#D62839', '#5BAE6A', '#8E5BD6', '#F2A93B', '#2FA3A0'];
 
 function room16(ch, t = 0) {
-  fillAll(WALLS[ch % WALLS.length]);
+  fillAll(ch % 2 === 0 && C.wall ? C.wall : WALLS[ch % WALLS.length]);
   ctx.fillStyle = C.floor; ctx.fillRect(-300, 820, W + 600, 600);
   ctx.fillStyle = 'rgba(0,0,0,0.05)'; ctx.fillRect(-300, 812, W + 600, 10);
   // window with drifting clouds (right)

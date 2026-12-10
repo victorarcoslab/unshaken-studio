@@ -86,7 +86,7 @@ def history() -> list[dict]:
 
 
 L.history = history
-L.WORDS_MAX = int(L.WORDS_MAX * 1.15)     # o roteirista passa um pouco da faixa às vezes; até ~2.000 palavras (~12 min) serve
+L.WORDS_MAX = int(L.WORDS_MAX * 1.08)     # o roteirista passa um pouco da faixa às vezes (Cold Front: 1.872 > 1.870)
 
 
 # ---------------------------------------------------------------- roteiro -> cortes
@@ -157,8 +157,16 @@ def clean_scene(sc: dict, ln: dict) -> dict:
     if re.sub(r"[^a-z0-9']", "", str(sc.get("on", "")).lower()) not in words:
         sc["on"] = max(ln["text"].split(), key=lambda w: len(re.sub(r"[^a-zA-Z]", "", w)))
     for k in ("label", "label2", "big", "small"):
-        if sc.get(k) is not None:
-            sc[k] = str(sc[k])[:60]
+        v = sc.get(k)
+        if isinstance(v, dict):                       # o modelo às vezes manda {"text": ...}: vira "[object Object]" na tela
+            v = next((x for x in v.values() if isinstance(x, (str, int, float))), "")
+        if isinstance(v, list):
+            v = " ".join(map(str, v))
+        if v is not None:
+            sc[k] = str(v)[:60]
+    for k in ("labels", "items"):
+        if isinstance(sc.get(k), list):
+            sc[k] = [str(x.get("text", next(iter(x.values()), "")) if isinstance(x, dict) else x)[:24] for x in sc[k]][:4]
     for k in ("figure", "value", "number", "amount"):        # o modelo às vezes troca o nome do campo
         if sc.get(k) and not sc.get("big"):
             sc["big"] = str(sc[k])[:10]
@@ -318,7 +326,9 @@ def main():
         for f in ENGINE:
             (shutil.copytree if (HERE / f).is_dir() else shutil.copy)(HERE / f, P / f)
         speed = float(CANAL.get("velocidade", 1.0))
-        js = {"title": script["title"], "voice": CANAL.get("voz", "am_michael"), "speed": speed, "lead": 0.5, "outro": 1.2,
+        ident = jload(ROOT / "motor2d" / "canal.json", {}) or {}     # mesma identidade dos Shorts 2D do canal (cores, apresentador, voz)
+        js = {"title": script["title"], "voice": ident.get("voz") or CANAL.get("voz", "am_michael"), "speed": speed,
+              "visual": {k: v for k, v in (ident.get("visual") or {}).items() if k in ("palette", "host", "acentos")}, "lead": 0.5, "outro": 1.2,
               "gap": 0.32, "music": "bed", "lines": [{"text": l["text"], "chapter": l["chapter"], "scene": l["scene"],
                                                        **({"gap": l["gap"]} if "gap" in l else {})} for l in lines]}
         (P / "script.json").write_text(json.dumps(js, indent=1, ensure_ascii=False))
@@ -326,11 +336,16 @@ def main():
         for _ in range(2):
             run([PY, "voz.py", "."], P, timeout=3600)
             dur = jload(P / "data/lines.json")["duration"]
-            if a.teste or dur >= 490 or js["speed"] <= 0.86:
+            if a.teste or 490 <= dur <= 850:
                 break
-            js["speed"] = round(max(0.86, js["speed"] * dur / 500), 3)      # curto demais para monetizar: fala mais devagar
+            if dur > 850:                                                   # canal sem verificação não sobe acima de 15 min
+                js["speed"] = round(min(1.3, js["speed"] * dur / 800), 3)
+            elif js["speed"] <= 0.86:
+                break
+            else:                                                           # curto demais para monetizar: fala mais devagar
+                js["speed"] = round(max(0.86, js["speed"] * dur / 500), 3)
             (P / "script.json").write_text(json.dumps(js, indent=1, ensure_ascii=False))
-            log(f"duração {dur:.0f}s < 8:10 -> velocidade {js['speed']}")
+            log(f"duração {dur:.0f}s fora de 8:10-14:10 -> velocidade {js['speed']}")
         log(f"voz: {dur:.0f}s")
         step = "palavras"
         run([PY, "palavras.py", "."], P, timeout=3600)

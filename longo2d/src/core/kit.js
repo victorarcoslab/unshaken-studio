@@ -2,6 +2,8 @@
 // All functions draw immediately with the shared ctx, in 1080x1920 canvas pixels unless a scale is given.
 import { ctx, C, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line, fillAll } from './lib.js';
 
+export const HOST = { hair: 'short', glasses: false, room: 'window' };
+
 // ═════════════════════════ PROPS ═════════════════════════
 /** a piece of gum (pill shape). s = scale (1 = 80x52 px) */
 export function gum(x, y, s, rot = 0, sx = 1, sy = 1) {
@@ -270,14 +272,24 @@ function skeletonTorso(pulse) {
 }
 function head(o) {
   ctx.save(); ctx.translate(0, -350);
-  ell(0, -34, 116, 94, C.hair);
+  const hs = HOST.hair || 'short';
+  if (hs === 'long') { rr(-128, -90, 256, 300, 90); ctx.fillStyle = C.hair; ctx.fill(); }
+  if (hs === 'bun') circle(0, -150, 52, C.hair);
+  if (hs !== 'bald') ell(0, -34, 116, 94, C.hair);
   for (const sd of [-1, 1]) { ell(sd * 104, 14, 22, 28, C.skin); ell(sd * 106, 14, 10, 15, C.skinShade); }
   ell(0, 12, 102, 112, C.skin);
   // fringe with side part
+  if (hs === 'curly') { for (let k = 0; k < 11; k++) { const a = Math.PI + k / 10 * Math.PI; circle(Math.cos(a) * 100, -20 + Math.sin(a) * 100, 34, C.hair); } }
+  else if (hs !== 'bald') {
   ctx.beginPath(); ctx.moveTo(-104, -6); ctx.quadraticCurveTo(-118, -112, -14, -124); ctx.quadraticCurveTo(96, -132, 112, -26);
   ctx.quadraticCurveTo(92, -70, 40, -74); ctx.quadraticCurveTo(-20, -76, -58, -50); ctx.quadraticCurveTo(-86, -34, -104, -6); ctx.closePath();
   ctx.fillStyle = C.hair; ctx.fill(); rr(-106, -40, 18, 46, 8); ctx.fill(); rr(88, -40, 18, 46, 8); ctx.fill();
   ctx.beginPath(); ctx.moveTo(-60, -98); ctx.quadraticCurveTo(0, -118, 62, -96); ctx.strokeStyle = C.hairHi; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.stroke();
+  }
+  if (hs === 'cap') {                                   // cap / hard hat in C.cap
+    ctx.beginPath(); ctx.ellipse(0, -60, 118, 92, 0, Math.PI, 0); ctx.fillStyle = C.cap || C.red; ctx.fill();
+    rr(-130, -66, 260, 26, 12); ctx.fill(); rr(-14, -150, 28, 84, 10); ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.fill();
+  }
   // brows: brow 0..1 raises them; smirk tilts
   const br = (o.brow || 0) * 16, tl = o.smirk ? 1 : 0, fr = o.frown ? 1 : 0;
   ctx.strokeStyle = C.hair; ctx.lineWidth = 12;
@@ -292,6 +304,7 @@ function head(o) {
     const look = o.look || 0;
     for (const sd of [-1, 1]) { ell(sd * 40 + look * 6, 6, 11, 14, C.ink); circle(sd * 40 + 4 + look * 6, 1, 4, C.white); }
   }
+  if (HOST.glasses) { ctx.save(); ctx.strokeStyle = C.ink; ctx.lineWidth = 7; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 40, 6, 32, 0, 7); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-8, 4); ctx.lineTo(8, 4); ctx.stroke(); ctx.restore(); }
   ctx.beginPath(); ctx.moveTo(4, 26); ctx.quadraticCurveTo(16, 44, 0, 48); ctx.strokeStyle = C.skinShade; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.stroke();
   ctx.globalAlpha = 0.3; for (const sd of [-1, 1]) ell(sd * 62, 46, 20, 12, C.pink); ctx.globalAlpha = 1;
   // mouth: 'smile' | 'smirk' | 'chew' | 'o' | 'flat' | 'grin'
