@@ -38,7 +38,9 @@ export function fillAll(color) { ctx.fillStyle = color; ctx.fillRect(-300, -300,
 /** outlined bold text (the caption look), centred at x, y */
 export function bigText(text, x, y, size, fill = C.white, rot = 0, sc = 1) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(sc, sc);
-  ctx.font = `900 ${size}px Inter`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.font = `900 ${size}px Inter`; const tw = ctx.measureText(text).width + size * 0.2;
+  if (tw > 940) ctx.scale(940 / tw, 940 / tw);                  // never wider than the frame
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   ctx.lineWidth = size * 0.2; ctx.strokeStyle = C.ink; ctx.strokeText(text, 0, 0); ctx.fillStyle = fill; ctx.fillText(text, 0, 0);
   ctx.restore();
 }

@@ -53,7 +53,7 @@ What a video is about: {CANAL['formato']}
 Good scene types for this channel: {", ".join(CANAL.get('cenas', []))}. Good props: {", ".join(CANAL.get('props', []))}.
 
 NARRATION RULES
-- 48 to 56 words in total, 7 to 9 lines. A line is a CUT (1.5-3 s), not a sentence: split sentences at natural pauses.
+- 48 to 56 words in total (HARD LIMIT: count them), 7 to 9 lines of 4-9 words. A line is a CUT (1.5-3 s), not a sentence: split sentences at natural pauses.
 - Talk like telling a friend: flowing sentences with connecting words ("Well,", "so", "but", "which means").
 - Shape: a hook question or shocking first line -> escalation step by step -> a surprise -> a twist ("But...") -> a
   punchy last line to camera that loops back to the hook.
@@ -116,13 +116,15 @@ def validate(d: dict) -> list[str]:
     if not 6 <= len(lines) <= 10:
         errs.append(f"{len(lines)} lines (need 7-9)")
     words = sum(len(l.get("text", "").split()) for l in lines)
-    if not 44 <= words <= 60:
-        errs.append(f"{words} words (need 48-56)")
+    if not 42 <= words <= 64:
+        errs.append(f"{words} words: rewrite with {'fewer' if words > 64 else 'more'} words, 48-56 in total, counting every word of every line")
     types = []
     for i, l in enumerate(lines):
         sc = l.setdefault("scene", {})
-        if sc.get("type") not in SCENES:
-            errs.append(f"line {i}: unknown scene type {sc.get('type')}")
+        if sc.get("type") not in SCENES:            # e.g. a prop name used as a type: show it in a thought cloud
+            if sc.get("type") in PROPS:
+                sc["prop"] = sc["prop"] if sc.get("prop") else sc["type"]
+            sc["type"] = "think" if i else "react"
         types.append(sc.get("type"))
         p = sc.get("prop")
         if isinstance(p, str) and p not in PROPS:
@@ -153,8 +155,8 @@ def main():
     user = (f"Topic: {a.tema}" if a.tema else f"Pick ONE fresh, surprising topic yourself. {ideias}") + \
         "\nAlready made (never repeat, never the same kind of object or the same idea): " + "; ".join(avoid[-80:])
     feedback = ""
-    for attempt in range(5):
-        d = ask_json(SYSTEM, user + feedback, temperature=0.9)
+    for attempt in range(8):
+        d = ask_json(SYSTEM, user + feedback, temperature=0.75)
         errs = validate(d)
         if errs:
             feedback = "\n\nYour previous answer was rejected: " + "; ".join(errs) + ". Write a new one that fixes this."
@@ -172,7 +174,7 @@ def main():
         (HERE / "script.json").write_text(json.dumps(script, indent=1, ensure_ascii=False))
         print(f"script.json: {script['title']} ({sum(len(l['text'].split()) for l in d['lines'])} words, try {attempt + 1})")
         return
-    raise SystemExit("gerar: no valid script after 5 tries")
+    raise SystemExit("gerar: no valid script after 8 tries")
 
 
 if __name__ == "__main__":

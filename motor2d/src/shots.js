@@ -53,7 +53,7 @@ export function buildShots(script) {
           K.man({ x: 540, y: 1260, s: 1.9, arm: mood === 'think' ? K.ARM.mouth : K.armPose(K.ARM.down, K.ARM.hip, eio(seg(lt, 0, 0.4))),
             mouth: mood === 'smirk' ? 'smirk' : mood === 'think' ? 'flat' : on ? 'o' : 'flat', smirk: mood === 'smirk', eyes: mood === 'shock' && on ? 'wide' : 'n',
             brow: on ? 1 : 0.3, look: mood === 'think' ? Math.sin(lt * 2) : 0, holding: sc.prop && mood !== 'think' ? (x, y) => K.prop(P, x, y, 0.6) : null });
-          if (sc.label && on) bigText(up(sc.label), 540, 300, 110, C.yellow, -0.06, eob(seg(lt, key, key + 0.15)));
+          if (sc.label && on) bigText(up(sc.label), 540, 215, 100, C.yellow, -0.06, eob(seg(lt, key, key + 0.15)));
           if (mood === 'shock') K.shockLines(540, 560, 360, on ? clamp((lt - key) * 5) : 0);
         } });
         cue(st + key, sc.label ? 'pop' : 'boing', { gain: 0.6 });
@@ -251,11 +251,11 @@ export function buildShots(script) {
         add({ ...base, cam: [540, 820], zoom: 0.1, draw(lt) {
           bg();
           rr(250, 300, 580, 980, 60); ctx.fillStyle = '#1E2A44'; ctx.fill(); rr(280, 360, 520, 860, 30); ctx.fillStyle = '#DDE7F0'; ctx.fill();
-          msgs.forEach((m, k) => { const t0 = 0.15 + k * Math.max(0.3, (key - 0.15) / msgs.length); K.bubble(m, k % 2 ? 780 : 300, 470 + k * 150, k % 2 === 1, eob(seg(lt, t0, t0 + 0.25)), k === msgs.length - 1 && lt > key); });
+          msgs.forEach((m, k) => { const t0 = 0.05 + k * Math.min(0.6, Math.max(0.25, (key - 0.05) / msgs.length)); K.bubble(m, k % 2 ? 780 : 300, 470 + k * 150, k % 2 === 1, eob(seg(lt, t0, t0 + 0.25)), k === msgs.length - 1 && lt > key); });
           K.warning(540, 1060, lt > key ? eob(seg(lt, key, key + 0.3)) * 0.7 : 0);
           if (sc.label) K.pill(up(sc.label), 540, 220, 56, C.red, C.white, lt > key ? eob(seg(lt, key, key + 0.3)) : 0);
         } });
-        msgs.forEach((m, k) => cue(st + 0.15 + k * Math.max(0.3, (key - 0.15) / msgs.length), 'pop', { gain: 0.5 })); cue(st + key, 'alarm', { dur: 0.8 });
+        msgs.forEach((m, k) => cue(st + 0.05 + k * Math.min(0.6, Math.max(0.25, (key - 0.05) / msgs.length)), 'pop', { gain: 0.5 })); cue(st + key, 'alarm', { dur: 0.8 });
         break;
       }
       case 'think': {          // room, hero thinking, thought cloud with the prop and/or a short label
@@ -305,9 +305,8 @@ export function buildShots(script) {
           K.room();
           const p = eio(seg(lt, 0, 0.5));
           K.man({ x: 540, y: 1290, s: 2.0, arm: K.armPose(K.ARM.down, K.ARM.point, p), finger: lt > 0.35 ? Math.sin(lt * 11) * 0.35 : 0, mouth: lt > key ? 'grin' : 'smirk', brow: 0.3, smirk: true });
-          if (sc.exit && lt > key) { const q = seg(lt, key + 0.1, key + 1.3); K.prop(P, lerp(560, 1150, eo(q)), lerp(800, 560, eo(q)) + q * q * 250, 1.2, q * 9); }
         } });
-        cue(st + key, sc.exit ? 'zip' : 'pop', { gain: 0.6 });
+        cue(st + key, 'pop', { gain: 0.6 });
       }
     }
   });

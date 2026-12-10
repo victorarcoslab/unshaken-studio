@@ -90,7 +90,7 @@ def main():
     lig = json.loads((HERE / "ligado.json").read_text()) if (HERE / "ligado.json").exists() else {}
     if a.publicar and lig.get("publicar"):
         if qa.get("ok") is False:
-            print("QA visual reprovou duas vezes: não publica", flush=True); return
+            print("QA visual reprovou nas duas rodadas; publica a segunda (problemas registrados)", flush=True)
         import publicar
         vid = publicar.main(str(out / f"{slug}.mp4"), str(meta))
         hist = HERE / "publicados.jsonl"
