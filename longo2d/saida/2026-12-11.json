@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-11",
+ "canal": "Unshaken Tales",
+ "status": "publicado",
+ "at": "2026-12-11T09:43:27+00:00",
+ "title": "When Life Isn't Fair: How to Turn a Career Setback Around",
+ "topic": "Turning career setbacks into fuel using Marcus Aurelius's obstacle principle",
+ "duration": 838.6,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "115.50: Sarah is depicted as a bald man with a mustache, contradicting the narration describing her with round glasses and a high ponytail",
+   "178.50: Sarah is depicted as a bald man with a mustache, contradicting the narration describing her with round glasses and a high ponytail",
+   "682.50: empty frame with missing character"
+  ]
+ },
+ "words": 1900,
+ "minutos_de_maquina": 42.7,
+ "video_id": "NVJrBO9SE7E",
+ "url": "https://youtu.be/NVJrBO9SE7E",
+ "capa": "ok",
+ "etapa": "fim"
+}
