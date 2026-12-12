@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-12",
+ "canal": "Unshaken Tales",
+ "status": "publicado",
+ "at": "2026-12-12T06:32:12+00:00",
+ "title": "How to stop replaying your past mistakes at 2 AM",
+ "topic": "Stopping late-night memory loops using Zeno's impressions rule",
+ "duration": 826.8,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "486.45: Graphic shows '2,300' and '2,300 years old', contradicting the narration's '$3,000' bonus and '14 months' timeframe.",
+   "610.65: Dan is not wearing the blue baseball cap described in the narration as his daily office attire."
+  ]
+ },
+ "words": 1861,
+ "minutos_de_maquina": 32.7,
+ "video_id": "QCczSbnfLeg",
+ "url": "https://youtu.be/QCczSbnfLeg",
+ "capa": "ok",
+ "etapa": "fim"
+}
