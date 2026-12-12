@@ -74,6 +74,9 @@ jobs:
           ls */.env
       - name: short
         if: steps.gate.outputs.skip != '1'
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          ZERNIO_TIKTOK_ACCOUNT_ID: ${{ secrets.ZERNIO_TIKTOK_ACCOUNT_ID }}
         run: python motor2d/linha.py ${{ steps.gate.outputs.pub }}
       - name: save history
         if: always() && steps.gate.outputs.skip != '1'
