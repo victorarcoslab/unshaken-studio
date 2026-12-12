@@ -6,7 +6,7 @@ Credenciais: YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN d
 ordem: publicador/.env, longo/.env, qualquer */.env (vêm do segredo do repo no workflow; nada é gravado no git).
 """
 from __future__ import annotations
-import json, sys
+import json, os, sys
 from pathlib import Path
 import requests
 
@@ -50,6 +50,9 @@ def main(mp4: str, meta: str):
                         "defaultLanguage": "en", "defaultAudioLanguage": "en"},
             "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "embeddable": True,
                        "license": "youtube", "containsSyntheticMedia": True}}
+    pa = os.environ.get("PUBLISH_AT", "").strip()
+    if pa:  # sai agendado no horário do dia (produção roda em sequência)
+        body["status"].update(privacyStatus="private", publishAt=pa)
     h = {"Authorization": f"Bearer {token(creds())}"}
     size = Path(mp4).stat().st_size
     r = requests.post("https://www.googleapis.com/upload/youtube/v3/videos", timeout=60,
@@ -64,7 +67,7 @@ def main(mp4: str, meta: str):
     if u.status_code not in (200, 201):
         raise SystemExit(f"publicar: upload {u.status_code} {u.text[:300]}")
     vid = u.json()["id"]
-    print(f"PUBLICADO https://youtube.com/shorts/{vid}")
+    print(f"PUBLICADO https://youtube.com/shorts/{vid}" + (f" (agendado {pa})" if pa else ""))
     return vid
 
 
