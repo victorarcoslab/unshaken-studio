@@ -93,9 +93,17 @@ def main():
             print("QA visual reprovou nas duas rodadas; publica a segunda (problemas registrados)", flush=True)
         import publicar
         vid = publicar.main(str(out / f"{slug}.mp4"), str(meta))
+        tt = ""
+        if lig.get("tiktok", True):
+            try:  # TikTok via Zernio; erro aqui nunca derruba o YouTube
+                import tiktok
+                tt = tiktok.main(str(out / f"{slug}.mp4"), str(meta))
+            except BaseException as e:  # SystemExit incluso
+                print(f"::warning::TikTok não agendado: {e}", flush=True)
         hist = HERE / "publicados.jsonl"
         with hist.open("a") as f:
-            f.write(json.dumps({"id": vid, "title": s["title"], "topic": s.get("topic", "")}, ensure_ascii=False) + "\n")
+            f.write(json.dumps({"id": vid, "title": s["title"], "topic": s.get("topic", ""), "tiktok": tt},
+                               ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
