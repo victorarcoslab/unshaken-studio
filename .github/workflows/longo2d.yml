@@ -12,7 +12,7 @@ on:
   push:
     paths: ["longo2d/**", ".github/workflows/longo2d.yml", "!longo2d/saida/**", "!longo2d/historico.json"]
 concurrency: {group: longo2d, cancel-in-progress: false}
-permissions: {contents: write}
+permissions: {contents: write, actions: write}
 jobs:
   longo:
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[longo2d]')
@@ -77,3 +77,20 @@ jobs:
           git add -f longo2d/saida longo2d/historico.json 2>/dev/null || true
           git commit -q -m "longo2d: resultado $(date -u +%FT%H%MZ)" || exit 0
           for i in 1 2 3 4; do git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; sleep $((i*5)); done
+      - name: encadear
+        # meta 100%: se o longo de hoje (UTC) não saiu, tenta de novo na hora (até 5 rodadas por dia); o cron fica de reserva
+        if: always() && steps.gate.outputs.skip != '1' && github.ref_name == 'main' && inputs.teste != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git pull -q --rebase origin main || true
+          OK=$(python3 -c "
+          import json,datetime
+          d=datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+          h=json.load(open('longo2d/historico.json'))
+          h=h.values() if isinstance(h,dict) else h
+          print(int(any(isinstance(x,dict) and x.get('date')==d and x.get('video_id') for x in h)))" 2>/dev/null || echo 0)
+          R=$(gh api "repos/$REPO/actions/workflows/longo2d.yml/runs?created=>=$(date -u +%F)" --jq .total_count)
+          echo "longo de hoje publicado: $OK, rodadas hoje: $R"
+          if [ "$OK" != 1 ] && [ "$R" -lt 5 ]; then gh api -X POST "repos/$REPO/actions/workflows/longo2d.yml/dispatches" -f ref=main && echo "nova tentativa disparada"; fi

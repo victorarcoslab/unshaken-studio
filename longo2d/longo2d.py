@@ -86,6 +86,28 @@ def history() -> list[dict]:
 
 
 L.history = history
+
+# Semente (Short vencedor): o mesmo Short virava o longo de vários dias seguidos (4% rule 3x, Brasil mais alto 3x),
+# porque o histórico do longo2d não guardava origem_short. Agora guarda, e a semente é recusada se já foi usada
+# ou se parece com um longo dos últimos 7 dias.
+_orig_seed = L.short_vencedor
+
+
+def short_vencedor(hist):
+    s = _orig_seed(hist)
+    if not s:
+        return s
+    h = history()
+    recentes = [x.get("title") or "" for x in h[-7:]] + [x.get("topic") or "" for x in h[-7:]]
+    t = L._tokens(s["title"])
+    parecido = any(t and L._tokens(o) and len(t & L._tokens(o)) / len(t | L._tokens(o)) >= 0.25 for o in recentes)
+    if s["id"] in {x.get("origem_short") for x in h} or parecido:
+        print(f"semente recusada (já virou longo): {s['title']}", flush=True)
+        return None
+    return s
+
+
+L.short_vencedor = short_vencedor
 L.WORDS_MAX = int(L.WORDS_MAX * 1.08)     # o roteirista passa um pouco da faixa às vezes (Cold Front: 1.872 > 1.870)
 
 
@@ -397,7 +419,8 @@ def main():
                 except Exception as e:
                     log("playlist:", e)
             hist.append({"date": day, "title": meta["title"], "topic": script.get("topic"), "video_id": vid,
-                         "duration": round(dur, 1), "motor": "inside2d"})
+                         "duration": round(dur, 1), "motor": "inside2d",
+                         **({"origem_short": script["origem_short"]["id"]} if script.get("origem_short") else {})})
             HIST.write_text(json.dumps(hist, indent=1, ensure_ascii=False))
         else:
             res["status"] = "pronto, sem publicar (teste)"
