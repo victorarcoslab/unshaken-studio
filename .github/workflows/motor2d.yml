@@ -10,7 +10,7 @@ on:
     branches: [main, claude/project-thread-dklzl5]
     paths: ["motor2d/**", "!motor2d/feitos.json", "!motor2d/publicados.jsonl", ".github/workflows/motor2d.yml"]
 concurrency: {group: motor2d, cancel-in-progress: false}
-permissions: {contents: write}
+permissions: {contents: write, actions: write}
 jobs:
   short:
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[motor2d]')
@@ -22,12 +22,25 @@ jobs:
       CHROME: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 100}
       - name: gate
         id: gate
         run: |
           A=$(python3 -c "import json;print(int(json.load(open('motor2d/ligado.json'))['ativo']))")
           if [ "$A" != 1 ]; then echo "motor2d desligado"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
           if [ "${{ github.ref_name }}" = main ]; then echo "pub=--publicar" >> "$GITHUB_OUTPUT"; fi
+          # cota do dia: 5 Shorts por dia UTC (linhas novas em publicados.jsonl hoje). O agendador do GitHub pula
+          # a maior parte dos horários, então cada rodada dispara a próxima (passo "encadear") e o vídeo sai
+          # agendado (publishAt) no horário certo do dia: 15 min depois de 02, 14, 17, 20 e 23 UTC.
+          N=$(git log --since="$(date -u +%F)T00:00:00Z" -p --format= -- motor2d/publicados.jsonl | grep -c '^+{' || true)
+          echo "Shorts já enviados hoje: $N"
+          if [ "${{ github.ref_name }}" = main ] && [ "$N" -ge 5 ]; then echo "cota do dia cumprida"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          PA=$(python3 -c "
+          import datetime as d
+          n=$N; now=d.datetime.now(d.timezone.utc)
+          s=[now.replace(hour=h,minute=15,second=0,microsecond=0) for h in (2,14,17,20,23)][min(n,4)]
+          print(s.strftime('%Y-%m-%dT%H:%M:%SZ') if s>now+d.timedelta(minutes=20) else '')")
+          echo "PUBLISH_AT=$PA" >> "$GITHUB_ENV"; echo "publishAt: ${PA:-agora}"
       - uses: actions/setup-node@v4
         if: steps.gate.outputs.skip != '1'
         with: {node-version: 22}
@@ -52,12 +65,12 @@ jobs:
         env:
           ENV_FILES: ${{ secrets.ENV_FILES }}
           LONGO_ENV: ${{ secrets.LONGO_ENV }}
-          GE15I_SECRET: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_SECRET: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -n "$ENV_FILES" ]; then echo "$ENV_FILES" | base64 -d | tar xz; fi
           if [ -n "$LONGO_ENV" ] && [ ! -f longo/.env ]; then mkdir -p longo; printf '%s\n' "$LONGO_ENV" | tr -d '\r' > longo/.env; fi
           { cat */.env 2>/dev/null || true; } | while IFS='=' read -r k v; do v=$(echo "$v" | tr -d '\r"'"'"); if [ ${#v} -ge 8 ]; then echo "::add-mask::$v"; fi; done
-          if [ -n "$GE15I_SECRET" ]; then echo "GEMINI_API_KEY=$GEMINI_SECRET" >> "$GITHUB_ENV"; fi
+          if [ -n "$GEMINI_SECRET" ]; then echo "GEMINI_API_KEY=$GEMINI_SECRET" >> "$GITHUB_ENV"; fi
           ls */.env
       - name: short
         if: steps.gate.outputs.skip != '1'
@@ -73,3 +86,15 @@ jobs:
           git commit -q -m "motor2d: histórico $(date -u +%FT%H%MZ)"
           ok=0; for i in 1 2 3 4; do git pull -q --rebase --autostash origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && ok=1 && break; sleep 7; done
           [ $ok = 1 ] || { echo "::error::histórico não foi salvo"; git status; exit 1; }
+      - name: encadear
+        # dispara a próxima rodada até fechar os 5 do dia (o cron fica só de reserva)
+        if: always() && steps.gate.outputs.skip != '1' && github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git pull -q --rebase origin main || true
+          N=$(git log --since="$(date -u +%F)T00:00:00Z" -p --format= -- motor2d/publicados.jsonl | grep -c '^+{' || true)
+          R=$(gh api "repos/$REPO/actions/workflows/motor2d.yml/runs?created=>=$(date -u +%F)" --jq .total_count)
+          echo "enviados hoje: $N, rodadas hoje: $R"
+          if [ "$N" -lt 5 ] && [ "$R" -lt 10 ]; then gh api -X POST "repos/$REPO/actions/workflows/motor2d.yml/dispatches" -f ref=main && echo "próxima rodada disparada"; fi
