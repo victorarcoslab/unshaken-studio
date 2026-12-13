@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-13",
+ "canal": "Unshaken Tales",
+ "status": "publicado",
+ "at": "2026-12-13T05:12:13+00:00",
+ "title": "How to Stop Explaining Yourself When Blamed Unfairly",
+ "topic": "Reclaiming peace by letting others be wrong",
+ "duration": 824.3,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "175.10: The text says 'FORTY-EIGHT HOURS PASSED' but the label indicates 'HOUR 1'.",
+   "545.90: The graphic shows '5 WORDS' while the narration specifies the first draft was 'three sentences'."
+  ]
+ },
+ "words": 1973,
+ "minutos_de_maquina": 47.5,
+ "video_id": "8g995PpfM08",
+ "url": "https://youtu.be/8g995PpfM08",
+ "capa": "ok",
+ "etapa": "fim"
+}
