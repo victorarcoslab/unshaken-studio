@@ -1,8 +1,9 @@
 {
  "nome": "Unshaken Tales",
  "nicho": "everyday problems solved with one Stoic principle",
- "formato": "a relatable everyday problem (traffic, a rude coworker, a failed exam) and how ONE named Stoic idea (from Marcus Aurelius, Epictetus or Seneca, explained in your own words, not a quote compilation) changes what the person does. Never a quotes video.",
+ "formato": "'What happens if you...?' about ONE everyday reaction the viewer has (replaying an insult, complaining in traffic, grabbing the phone on waking, saying yes to everyone) and what changes, step by step, when they try ONE Stoic idea instead, explained in your own words (what the Stoics taught, never invented statistics). The philosopher is named once inside the story, never in the title or the first two lines. Never a quotes video.",
  "cenas": [
+  "hook",
   "react",
   "think",
   "timer",
@@ -83,5 +84,25 @@
    ]
   }
  },
- "tiktok": "unshakentales"
+ "tiktok": "unshakentales",
+ "padrao": {
+  "medido_em": "2026-12-14",
+  "gancho": "Line 1 puts the viewer inside the everyday moment ('You just got insulted in front of everyone.'); scene 1 is hook with action 'show' or react with the object of that moment (phone, clock, coffee, car...).",
+  "titulos": [
+   "What Happens If You Stop Complaining for a Day?",
+   "What Happens If You Never Answer an Insult?",
+   "What Happens If You Expect the Worst First?"
+  ],
+  "titulo_max": 48,
+  "titulo_proibido": [
+   "seneca",
+   "epictetus",
+   "marcus",
+   "aurelius",
+   "secret",
+   "mind trick",
+   "fix"
+  ],
+  "fora": "psychology studies and named biases, money math, scams, the human body"
+ }
 }
