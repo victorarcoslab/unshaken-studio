@@ -100,4 +100,4 @@ jobs:
           N=$(git log --since="$(date -u +%F)T00:00:00Z" -p --format= -- motor2d/publicados.jsonl | grep -c '^+{' || true)
           R=$(gh api "repos/$REPO/actions/workflows/motor2d.yml/runs?created=>=$(date -u +%F)" --jq .total_count)
           echo "enviados hoje: $N, rodadas hoje: $R"
-          if [ "$N" -lt 5 ] && [ "$R" -lt 10 ]; then gh api -X POST "repos/$REPO/actions/workflows/motor2d.yml/dispatches" -f ref=main && echo "próxima rodada disparada"; fi
+          if [ "$N" -lt 5 ] && [ "$R" -lt 18 ]; then gh api -X POST "repos/$REPO/actions/workflows/motor2d.yml/dispatches" -f ref=main && echo "próxima rodada disparada"; fi

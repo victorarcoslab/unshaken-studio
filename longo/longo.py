@@ -120,7 +120,7 @@ def _iso_dur(s: str) -> int:
 
 
 def short_vencedor(hist: list[dict]) -> dict | None:
-    """Método das 4.000 horas, item 5: um Short do canal dos últimos 7 dias com views >= 3x a mediana dos últimos 30
+    """Método das 4.000 horas, item 5: um Short do canal dos últimos 7 dias com views >= a mediana (e >= 500) dos últimos 30
     Shorts públicos vira a semente do próximo longo (mesma pergunta no título e na capa). Sem vencedor: None."""
     try:
         ch = requests.get(f"{API}/channels", params={"part": "contentDetails", "mine": "true"}, headers=yt_headers(), timeout=30).json()
@@ -147,7 +147,7 @@ def short_vencedor(hist: list[dict]) -> dict | None:
         med = (views[len(views) // 2] + views[(len(views) - 1) // 2]) / 2
         used = {h.get("origem_short") for h in hist}
         cands = [v for v in shorts if v["id"] not in used
-                 and int(v["statistics"].get("viewCount", 0)) >= max(3 * med, 500)      # piso: 3x de quase nada não é sinal
+                 and int(v["statistics"].get("viewCount", 0)) >= max(med, 500)      # piso: 3x de quase nada não é sinal
                  and now - datetime.fromisoformat(v["snippet"]["publishedAt"].replace("Z", "+00:00")) <= timedelta(days=7)]
         if not cands:
             return None

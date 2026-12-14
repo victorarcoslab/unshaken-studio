@@ -70,6 +70,10 @@ def main():
                           images=[str(HERE / "review/all.jpg")], temperature=0.1)
         except Exception as e:                       # QA indisponível não derruba a linha; fica registrado
             qa = {"ok": None, "problems": [f"QA visual indisponível: {e}"[:300]]}
+        if isinstance(qa, list):                     # o Gemini às vezes devolve [{...}]: antes derrubava a rodada já renderizada
+            qa = next((x for x in qa if isinstance(x, dict)), {})
+        if not isinstance(qa, dict):
+            qa = {"ok": None, "problems": [str(qa)[:300]]}
         print("QA:", json.dumps(qa, ensure_ascii=False), flush=True)
         if qa.get("ok") is not False or a.sem_gerar:
             break
