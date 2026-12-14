@@ -46,11 +46,26 @@ PROPS = ["gum", "pit", "cherry", "coin", "ice", "drop", "tablet", "battery", "ma
          "footprint", "clock", "question", "mask", "trophy", "heartprop", "shield", "mountain", "island"]
 BANNED = CANAL.get("evitar", [])
 FICCAO = bool(CANAL.get("ficcao"))
+# Padrão vencedor (14/12): medido nos Shorts 2D mais vistos dos 10 canais. Canal sem "padrao" no canal.json fica como era.
+PADRAO = CANAL.get("padrao") or {}
+TITULO_MAX = int(PADRAO.get("titulo_max", 48))
+PADRAO_TXT = "" if not PADRAO else f"""
+WINNING PATTERN (measured on our most-viewed Shorts; follow it strictly)
+- The viewer is the main character: line 1 says "you" or "your" and is about something they did, own, use or could do today.
+- ONE concrete everyday thing in plain words. No jargon, no technical name and no person the viewer must already know
+  in the title or in the first two lines (names come later, inside the story).
+- Line 1 is 6-10 words and states the action and what is at stake, as a question or a flat shocking fact. The first
+  scene shows the thing itself in action, never the host just talking. {PADRAO.get('gancho', '')}
+- Then the consequences in order of time, step by step (use "timer" and "number"): every step has a number or a visible change.
+- Title: at most {TITULO_MAX} characters, one simple idea, no colon, no parentheses, no channel name, no subtitle.
+  Same STRUCTURE as these examples but about your new topic (never reuse their topics): {" / ".join(PADRAO.get('titulos', []))}
+- Stay inside this channel's niche. Never make a video about: {PADRAO.get('fora', 'topics of other niches')}.
+"""
 
 SYSTEM = f"""You write and direct 65-to-73-second faceless YouTube Shorts for the channel "{CANAL['nome']}" ({CANAL['nicho']}).
 Look: flat 2D cartoon (one friendly cartoon host in a room, flat props, paper maps, charts, bold captions). No stick figures.
 What a video is about: {CANAL['formato']}
-Good scene types for this channel: {", ".join(CANAL.get('cenas', []))}. Good props: {", ".join(CANAL.get('props', []))}.
+{PADRAO_TXT}Good scene types for this channel: {", ".join(CANAL.get('cenas', []))}. Good props: {", ".join(CANAL.get('props', []))}.
 
 NARRATION RULES
 - 175 to 195 words in total (HARD LIMIT: count them), 24 to 32 lines of 4-10 words. A line is a CUT (1.5-3 s), not a sentence: split sentences at natural pauses.
@@ -75,7 +90,7 @@ Props (pick the closest, or {{"name":"shape","shape":"circle|oval|square|blob","
 The last line is "outro". Use at least 9 different types, change the picture on every line, and never the same type on two lines in a row.
 Labels are short UPPERCASE (max 14 chars). Never show real logos; a company name as plain text is fine.
 
-Also write YouTube metadata: "title" (max 70 chars, curiosity-driven but honest, no ALL CAPS), "description" (2 short
+Also write YouTube metadata: "title" (max {TITULO_MAX if PADRAO else 70} chars, curiosity-driven but honest, no ALL CAPS), "description" (2 short
 sentences), "tags" (8-12 search phrases).
 Answer ONLY JSON: {{"title": "...", "topic": "short topic name", "description": "...", "tags": ["..."],
 "sources": ["...", "..."], "lines": [{{"text": "...", "caps": "...", "scene": {{...}}}}]}}"""
@@ -111,8 +126,23 @@ def fix_caps(text: str, caps: str) -> str:
     return " | ".join(res)
 
 
-def validate(d: dict) -> list[str]:
+def titulo_erros(t: str) -> list[str]:
+    """Título no padrão vencedor: curto, uma ideia, sem dois-pontos, sem palavras gastas do canal."""
+    if not PADRAO:
+        return []
     errs = []
+    if len(t) > TITULO_MAX:
+        errs.append(f"title has {len(t)} characters: rewrite it with at most {TITULO_MAX}")
+    if re.search(r"[:()]", t):
+        errs.append("title must not have a colon or parentheses: one simple idea")
+    bad = [w for w in PADRAO.get("titulo_proibido", []) if w.lower() in t.lower()]
+    if bad:
+        errs.append("title must not use: " + ", ".join(bad))
+    return errs
+
+
+def validate(d: dict, estrito: bool = True) -> list[str]:
+    errs = titulo_erros(str(d.get("title", ""))) if estrito else []
     lines = d.get("lines") or []
     if not 20 <= len(lines) <= 36:
         errs.append(f"{len(lines)} lines (need 24-32)")
@@ -158,7 +188,7 @@ def main():
     feedback = ""
     for attempt in range(8):
         d = ask_json(SYSTEM, user + feedback, temperature=0.75)
-        errs = validate(d)
+        errs = validate(d, attempt < 5)   # depois de 5 tentativas o título deixa de barrar (meta diária primeiro)
         if errs:
             feedback = "\n\nYour previous answer was rejected: " + "; ".join(errs) + ". Write a new one that fixes this."
             print(f"try {attempt + 1}: rejected ({'; '.join(errs)})", flush=True); continue
