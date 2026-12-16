@@ -1,10 +1,10 @@
 name: motor2d
 # Shorts 2D automáticos (motor2d/): Gemini grátis escreve, Kokoro narra, Chrome desenha, a API do YouTube publica.
-# Nunca usa Claude. 5 Shorts por dia (um por rodada). Liga/desliga em motor2d/ligado.json (ativo / publicar).
+# Nunca usa Claude. Quantos Shorts por dia: "por_dia" em motor2d/ligado.json (1 desde 2026-12-15, pedido do Victor;
+# era 5). Liga/desliga em motor2d/ligado.json (ativo / publicar).
 on:
   schedule:
     - cron: "15 14,17,20,23 * * *"
-    - cron: "15 2 * * *"
   workflow_dispatch:
   push:
     branches: [main, claude/project-thread-dklzl5]
@@ -29,16 +29,18 @@ jobs:
           A=$(python3 -c "import json;print(int(json.load(open('motor2d/ligado.json'))['ativo']))")
           if [ "$A" != 1 ]; then echo "motor2d desligado"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
           if [ "${{ github.ref_name }}" = main ]; then echo "pub=--publicar" >> "$GITHUB_OUTPUT"; fi
-          # cota do dia: 5 Shorts por dia UTC (linhas novas em publicados.jsonl hoje). O agendador do GitHub pula
-          # a maior parte dos horários, então cada rodada dispara a próxima (passo "encadear") e o vídeo sai
-          # agendado (publishAt) no horário certo do dia: 15 min depois de 02, 14, 17, 20 e 23 UTC.
+          # cota do dia: "por_dia" Shorts por dia UTC (linhas novas em publicados.jsonl hoje). O agendador do GitHub
+          # pula a maior parte dos horários, então cada rodada dispara a próxima (passo "encadear") até fechar a cota
+          # e o vídeo sai agendado (publishAt): com 1 por dia, às 20:15 UTC; com mais, 02, 14, 17, 20 e 23 UTC.
+          Q=$(python3 -c "import json;print(max(1,int(json.load(open('motor2d/ligado.json')).get('por_dia',1))))")
+          echo "POR_DIA=$Q" >> "$GITHUB_ENV"
           N=$(git log --since="$(date -u +%F)T00:00:00Z" -p --format= -- motor2d/publicados.jsonl | grep -c '^+{' || true)
           echo "Shorts já enviados hoje: $N"
-          if [ "${{ github.ref_name }}" = main ] && [ "$N" -ge 5 ]; then echo "cota do dia cumprida"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.ref_name }}" = main ] && [ "$N" -ge "$Q" ]; then echo "cota do dia cumprida"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
           PA=$(python3 -c "
           import datetime as d
-          n=$N; now=d.datetime.now(d.timezone.utc)
-          s=[now.replace(hour=h,minute=15,second=0,microsecond=0) for h in (2,14,17,20,23)][min(n,4)]
+          n=$N; q=$Q; now=d.datetime.now(d.timezone.utc)
+          s=[now.replace(hour=h,minute=15,second=0,microsecond=0) for h in ((20,) if q==1 else (2,14,17,20,23))][min(n,0 if q==1 else 4)]
           print(s.strftime('%Y-%m-%dT%H:%M:%SZ') if s>now+d.timedelta(minutes=20) else '')")
           echo "PUBLISH_AT=$PA" >> "$GITHUB_ENV"; echo "publishAt: ${PA:-agora}"
       - uses: actions/setup-node@v4
@@ -90,7 +92,7 @@ jobs:
           ok=0; for i in 1 2 3 4; do git pull -q --rebase --autostash origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && ok=1 && break; sleep 7; done
           [ $ok = 1 ] || { echo "::error::histórico não foi salvo"; git status; exit 1; }
       - name: encadear
-        # dispara a próxima rodada até fechar os 5 do dia (o cron fica só de reserva)
+        # dispara a próxima rodada até fechar a cota do dia (o cron fica só de reserva)
         if: always() && steps.gate.outputs.skip != '1' && github.ref_name == 'main'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -100,4 +102,4 @@ jobs:
           N=$(git log --since="$(date -u +%F)T00:00:00Z" -p --format= -- motor2d/publicados.jsonl | grep -c '^+{' || true)
           R=$(gh api "repos/$REPO/actions/workflows/motor2d.yml/runs?created=>=$(date -u +%F)" --jq .total_count)
           echo "enviados hoje: $N, rodadas hoje: $R"
-          if [ "$N" -lt 5 ] && [ "$R" -lt 18 ]; then gh api -X POST "repos/$REPO/actions/workflows/motor2d.yml/dispatches" -f ref=main && echo "próxima rodada disparada"; fi
+          if [ "$N" -lt "${POR_DIA:-1}" ] && [ "$R" -lt 18 ]; then gh api -X POST "repos/$REPO/actions/workflows/motor2d.yml/dispatches" -f ref=main && echo "próxima rodada disparada"; fi

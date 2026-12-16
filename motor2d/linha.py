@@ -4,7 +4,7 @@
 
 gerar.py (Gemini: roteiro + cenas + checagem de fatos) -> voz.py (Kokoro) -> palavras.py (Whisper, tempos das palavras)
 -> capture check -> mix -> folha de quadros -> QA visual do Gemini -> vídeo. Saída em motor2d/saida/.
-Duração alvo: 69 s (65-73 s; ajusta a velocidade da voz se sair disso).
+Duração alvo: canal.json "alvo_s" (padrão 69 s, mais ou menos 4 s; ajusta a velocidade da voz se sair disso).
 """
 from __future__ import annotations
 import argparse, json, os, shutil, subprocess, sys
@@ -13,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PY = os.environ.get("MOTOR2D_PY", sys.executable)
 sys.path.insert(0, str(HERE))
-ALVO = float(os.environ.get("MOTOR2D_ALVO", "69"))
+ALVO = float(os.environ.get("MOTOR2D_ALVO") or json.loads((HERE / "canal.json").read_text()).get("alvo_s", 69))
 
 QA = """You are the quality reviewer of a 9:16 flat 2D cartoon short. This is a contact sheet: one frame every second,
 time-stamped, left to right, top to bottom; captions are the big white/yellow words. Narration lines:
@@ -106,7 +106,8 @@ def main():
                 print(f"::warning::TikTok não agendado: {e}", flush=True)
         hist = HERE / "publicados.jsonl"
         with hist.open("a") as f:
-            f.write(json.dumps({"id": vid, "title": s["title"], "topic": s.get("topic", ""), "tiktok": tt},
+            f.write(json.dumps({"id": vid, "title": s["title"], "topic": s.get("topic", ""), "tiktok": tt,
+                                "dur": round(dur, 1), "gancho": " ".join(x["text"] for x in s["lines"][:3])},
                                ensure_ascii=False) + "\n")
 
 

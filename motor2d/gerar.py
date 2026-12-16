@@ -38,7 +38,7 @@ SCENES = {
     "phone": "A phone screen; labels = 2-3 short chat messages (<=18 chars each); the last turns red with a warning on 'on'; label = red pill above (e.g. 'SCAM').",
     "building": "A tower (a company or a structure) rises floor by floor; label = its name on top (<=12 chars); effect 'fall' = it cracks and tips over on 'on', otherwise an up arrow.",
     "clue": "Dark room, spotlight on the prop (the clue) and a magnifier slides in; label = tag (<=14 chars) on 'on'.",
-    "outro": "LAST line only. The host wags his finger at the camera, grins on 'on'. exit=true -> the prop flies away.",
+    "outro": "Optional, LAST line only. The host wags his finger at the camera, grins on 'on'. exit=true -> the prop flies away.",
 }
 PROPS = ["gum", "pit", "cherry", "coin", "ice", "drop", "tablet", "battery", "magnet", "bulb", "phone", "seed", "bean", "bone",
          "apple", "egg", "coffee", "candy", "bubble", "brain", "lungs", "bacteria", "sun", "bill", "moneybag", "card", "house",
@@ -49,6 +49,11 @@ FICCAO = bool(CANAL.get("ficcao"))
 # Padrão vencedor (14/12): medido nos Shorts 2D mais vistos dos 10 canais. Canal sem "padrao" no canal.json fica como era.
 PADRAO = CANAL.get("padrao") or {}
 TITULO_MAX = int(PADRAO.get("titulo_max", 48))
+# Duração alvo do canal (canal.json "alvo_s", padrão 69 s). Medição de 15/12: a curva de retenção cai até o fim em quase
+# todos os canais, então vídeo mais curto sobe a % média assistida. A voz sai a ~2,55 palavras por segundo.
+ALVO = float(CANAL.get("alvo_s", 69))
+W_MIN, W_MAX = int(ALVO * 2.5), int(ALVO * 2.8)
+L_MIN, L_MAX = max(12, int(ALVO / 2.9)), int(ALVO / 2.15)
 PADRAO_TXT = "" if not PADRAO else f"""
 WINNING PATTERN (measured on our most-viewed Shorts; follow it strictly)
 - The viewer is the main character: line 1 says "you" or "your" and is about something they did, own, use or could do today.
@@ -62,17 +67,31 @@ WINNING PATTERN (measured on our most-viewed Shorts; follow it strictly)
 - Stay inside this channel's niche. Never make a video about: {PADRAO.get('fora', 'topics of other niches')}.
 """
 
-SYSTEM = f"""You write and direct 65-to-73-second faceless YouTube Shorts for the channel "{CANAL['nome']}" ({CANAL['nicho']}).
+SYSTEM = f"""You write and direct {ALVO - 4:.0f}-to-{ALVO + 4:.0f}-second faceless YouTube Shorts for the channel "{CANAL['nome']}" ({CANAL['nicho']}).
 Look: flat 2D cartoon (one friendly cartoon host in a room, flat props, paper maps, charts, bold captions). No stick figures.
 What a video is about: {CANAL['formato']}
 {PADRAO_TXT}Good scene types for this channel: {", ".join(CANAL.get('cenas', []))}. Good props: {", ".join(CANAL.get('props', []))}.
 
 NARRATION RULES
-- 175 to 195 words in total (HARD LIMIT: count them), 24 to 32 lines of 4-10 words. A line is a CUT (1.5-3 s), not a sentence: split sentences at natural pauses.
+- {W_MIN} to {W_MAX} words in total (HARD LIMIT: count them), {L_MIN} to {L_MAX} lines of 4-10 words. A line is a CUT (1.5-3 s), not a sentence: split sentences at natural pauses.
 - Talk like telling a friend: flowing sentences with connecting words ("Well,", "so", "but", "which means").
-- Shape (retention): a hook in the first line (question or shocking fact) -> promise what they'll learn -> escalation
-  step by step, a new mini-reveal every ~10 seconds (an open loop: "but that's not the strangest part") -> a surprise ->
-  a twist ("But...") -> a punchy last line to camera that loops back to the hook. No filler, no "in this video".
+  Plain spoken words a 12-year-old follows (never textbook or medical-report wording) and "you" whenever the story allows.
+- THE FIRST 10 SECONDS decide everything (our retention curves: most viewers who leave do it between second 4 and
+  second 12, right after the hook, while the video is still "getting started"):
+  * Line 1 (at most 9 words) is a cold open: the single most surprising concrete fact or moment of the whole story,
+    already happening. Never a greeting, a setting, a date or a warm-up ("Imagine", "Did you know", "Have you ever",
+    "Picture this", "Let me tell you", "What if I told you", "In nineteen...").
+  * Lines 2 and 3 never explain, promise or announce ("here is what happens", "let's find out", "you won't believe",
+    "here's the thing"): each adds one NEW concrete detail that raises the stakes (a number, a danger, who is affected).
+  * By line 4 at the latest, plant ONE specific open question that only the last three lines answer (for example
+    "But one of the three had already lied." or "The real damage only shows up on day thirty."). Never answer it early.
+- ONE story with a spine, not a list: setup -> it gets worse step by step -> a turn ("But ...") near the middle -> the
+  answer to the open question in the last three lines. Every line adds a new fact AND a new picture: never restate,
+  never summarize, no filler, no "in this video". Keep the best detail for the end and tease it with a SPECIFIC hint,
+  never with a stock phrase ("but that's not the strangest part", "but it gets worse", "and that's not all").
+- THE END: the last line is the final reveal itself, short, a complete sentence (never an unfinished one ending in
+  "..."), written so that line 1 sounds like its natural next sentence when the Short loops. No moral, no advice paragraph, no "so next time", no
+  "remember", no "follow for more", no goodbye.
 - Numbers written as said ("seven", "four thousand dollars"). Original writing, never copied from other creators.
 """ + ("""- FICTION: an original fair-play mini mystery (invented small-town people, no real crimes, no violence on screen);
   every clue needed is shown; the last line asks the viewer to solve it. "sources": ["original fiction"].
@@ -87,7 +106,8 @@ SCENES: every line has "scene": {{"type": ..., "prop": ..., "on": "<one word cop
 Types (fields in the description):
 """ + "\n".join(f"- {k}: {v}" for k, v in SCENES.items()) + f"""
 Props (pick the closest, or {{"name":"shape","shape":"circle|oval|square|blob","color":"#RRGGBB"}}): {", ".join(PROPS)}.
-The last line is "outro". Use at least 9 different types, change the picture on every line, and never the same type on two lines in a row.
+Line 1's scene uses a prop from the list that the viewer recognizes at once (never a custom shape). The first four lines each show a thing or an event, in four different types, and are never "react", "think" or "outro" (the host just standing there loses the viewer).
+The last line shows the final reveal itself (use "outro" only if the story truly ends on the host). Use at least {min(9, max(6, L_MIN // 2))} different types, change the picture on every line, and never the same type on two lines in a row.
 Labels are short UPPERCASE (max 14 chars). Never show real logos; a company name as plain text is fine.
 
 Also write YouTube metadata: "title" (max {TITULO_MAX if PADRAO else 70} chars, curiosity-driven but honest, no ALL CAPS), "description" (2 short
@@ -141,14 +161,47 @@ def titulo_erros(t: str) -> list[str]:
     return errs
 
 
+ABERTURA_FRACA = re.compile(r"^(imagine|did you know|have you ever|picture this|let me tell you|what if i told you|welcome|hey|hi|hello|"
+                            r"today|in this (video|short)|here'?s|here is|this is the story|once upon|so,? )\b", re.I)
+FRASE_GASTA = ["strangest part", "weirdest part", "craziest part", "it gets worse", "that's not all", "that is not all", "in this video",
+               "let's find out", "let us find out", "here's what happens", "here is what happens", "you won't believe",
+               "next time you", "follow for more", "stay tuned", "don't forget to"]
+
+
+def retencao_erros(lines: list[dict]) -> list[str]:
+    """Regras medidas em 15/12 (curvas de retenção dos 10 canais): a queda grande é entre 4 s e 12 s, logo depois do gancho,
+    e os vídeos em forma de lista perdem gente até o fim. Barra só nas primeiras tentativas (a meta diária vem antes)."""
+    errs = []
+    if not lines:
+        return errs
+    t0 = str(lines[0].get("text", "")).strip()
+    if len(t0.split()) > 10:
+        errs.append(f"line 1 has {len(t0.split())} words: a cold open of at most 9 words")
+    if ABERTURA_FRACA.search(t0):
+        errs.append("line 1 is a warm-up: open on the most surprising concrete moment itself, already happening")
+    parado = [i + 1 for i, l in enumerate(lines[:4]) if (l.get("scene") or {}).get("type") in ("react", "think", "outro")]
+    if parado:
+        errs.append(f"lines {parado} show only the host (react/think): the first four lines must each show a thing or an event")
+    ini = [(l.get("scene") or {}).get("type") for l in lines[:4]]
+    if len(set(ini)) < min(4, len(ini)):
+        errs.append("the first four lines must use four different scene types")
+    texto = " ".join(str(l.get("text", "")) for l in lines).lower().replace("\u2019", "'")
+    gastas = [f for f in FRASE_GASTA if f in texto]
+    if gastas:
+        errs.append("stock phrases are banned (" + "; ".join(gastas) + "): replace each with a specific detail of this story")
+    return errs
+
+
 def validate(d: dict, estrito: bool = True) -> list[str]:
     errs = titulo_erros(str(d.get("title", ""))) if estrito else []
     lines = d.get("lines") or []
-    if not 20 <= len(lines) <= 36:
-        errs.append(f"{len(lines)} lines (need 24-32)")
+    if not L_MIN - 3 <= len(lines) <= L_MAX + 3:
+        errs.append(f"{len(lines)} lines (need {L_MIN}-{L_MAX})")
     words = sum(len(l.get("text", "").split()) for l in lines)
-    if not 160 <= words <= 210:
-        errs.append(f"{words} words: rewrite with {'fewer' if words > 210 else 'more'} words, 175-195 in total, counting every word of every line")
+    if not W_MIN - 12 <= words <= W_MAX + 12:
+        errs.append(f"{words} words: rewrite with {'fewer' if words > W_MAX else 'more'} words, {W_MIN}-{W_MAX} in total, counting every word of every line")
+    if estrito:
+        errs += retencao_erros(lines)
     types = []
     for i, l in enumerate(lines):
         sc = l.setdefault("scene", {})
@@ -167,11 +220,12 @@ def validate(d: dict, estrito: bool = True) -> list[str]:
         for k in ("label", "label2", "big", "small"):
             if k in sc and sc[k] is not None:
                 sc[k] = str(sc[k])[:14]
-    if types and types[-1] != "outro":
-        lines[-1]["scene"]["type"] = "outro"
+    for i, t in enumerate(types[:-1]):               # "outro" só serve na última linha
+        if t == "outro":
+            lines[i]["scene"]["type"] = types[i] = "react"
     if any(a == b for a, b in zip(types, types[1:])):
         errs.append("same scene type on two lines in a row")
-    if len(set(types)) < 7:
+    if len(set(types)) < min(7, max(5, L_MIN // 2)):
         errs.append("too few different scene types")
     if not FICCAO and len(d.get("sources") or []) < 2:
         errs.append("need 2 sources")
@@ -204,9 +258,9 @@ def main():
         mus = vis.get("musica", {})
         script = {"visual": variante, "music": mus.get("tipo", "bed"), "tom": random.choice(mus.get("tons", [0, 2, -3])),
                   "bpm": random.choice(mus.get("bpm", [92, 100, 108])),
-                  "title": d.get("title", "")[:95], "topic": d.get("topic", ""), "voice": CANAL.get("voz", "am_michael"),
+                  "alvo_s": ALVO, "title": d.get("title", "")[:95], "topic": d.get("topic", ""), "voice": CANAL.get("voz", "am_michael"),
                   "description": d.get("description", ""), "tags": d.get("tags", [])[:15],
-                  "speed": 1.05, "lead": 0.4, "outro": 0.8, "gap": 0.22, "music": "bed", "sources": d.get("sources", []),
+                  "speed": 1.05, "lead": 0.08, "outro": 0.3, "gap": 0.2, "music": "bed", "sources": d.get("sources", []),
                   "lines": [{"text": l["text"], "caps": l["caps"], "scene": l["scene"]} for l in d["lines"]],
                   "factcheck": fc}
         (HERE / "script.json").write_text(json.dumps(script, indent=1, ensure_ascii=False))
