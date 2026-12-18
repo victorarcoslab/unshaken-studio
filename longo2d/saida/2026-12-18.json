@@ -1,0 +1,25 @@
+{
+ "date": "2026-12-18",
+ "canal": "Unshaken Tales",
+ "status": "publicado",
+ "at": "2026-12-18T18:05:06+00:00",
+ "title": "When your main source of income disappears overnight",
+ "topic": "Handling sudden income loss by treating roles as borrowed goods",
+ "duration": 827.2,
+ "qa_visual": {
+  "ok": false,
+  "problems": [
+   "113.85: Julian's stressed/sweating expression contradicts the narration 'proudly turned them away'",
+   "134.55: the mug is white, but the narration specifies a 'chipped yellow mug'",
+   "175.95: the checklist contains garbled text with brackets and quotes (['IN-HOUSE WORK', 'C)",
+   "258.75: the checklist contains garbled text with brackets and quotes (['SHAKING HANDS', 'X)",
+   "279.45: the graphic displays '3 HOURS' while the narration says 'four hours'"
+  ]
+ },
+ "words": 1873,
+ "minutos_de_maquina": 74.9,
+ "video_id": "JJ8Y109Pftg",
+ "url": "https://youtu.be/JJ8Y109Pftg",
+ "capa": "ok",
+ "etapa": "fim"
+}
